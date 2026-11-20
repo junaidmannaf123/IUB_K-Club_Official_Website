@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUB Korean Club (IUB K-Club) | Culture. Community. Celebration.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Korean & Futuristic Geometric Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kred: '#F5271E',
+            'kred-deep': '#D41911',
+            kyellow: '#FFE100',
+            'kyellow-gold': '#E5C800',
+            hanji: '#FAF8F3',
+            'hanji-warm': '#F3EFE6',
+            ink: '#0B0B0F',
+            'ink-soft': '#24242E',
+            slateink: '#525260',
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'Noto Sans KR', 'sans-serif'],
+            korean: ['Noto Sans KR', 'sans-serif'],
+            kdisplay: ['Black Han Sans', 'Noto Sans KR', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --kred: #F5271E;
+      --kyellow: #FFE100;
+      --hanji: #FAF8F3;
+      --ink: #0B0B0F;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0B0B0F;
+      font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       KOREAN ARCHITECTURAL BACKGROUND MOTIFS (WHITE & HANJI CANVAS)
+       ===================================================================== */
+
+    /* 1. Hanok Changhoji (Korean Lattice Window Grid Pattern) */
+    .hanok-changhoji {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(11, 11, 15, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 11, 15, 0.045) 1px, transparent 1px),
+        linear-gradient(to right, rgba(245, 39, 30, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 200, 0, 0.06) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    }
+
+    /* 2. Korean Hanji Paper Texture with Warm Gold & Crimson Ambient Aura */
+    .hanji-surface {
+      background-color: #FAF8F3;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 39, 30, 0.065) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(255, 225, 0, 0.14) 0%, transparent 45%),
+        linear-gradient(to right, rgba(11, 11, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 11, 15, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* 3. Dancheong Temple Eaves Lotus Wave Pattern */
+    .dancheong-border-top {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #F5271E 0px,
+        #F5271E 28px,
+        #FFE100 28px,
+        #FFE100 56px,
+        #0B0B0F 56px,
+        #0B0B0F 64px,
+        #FFFFFF 64px,
+        #FFFFFF 72px
+      );
+      height: 5px;
+    }
+
+    /* Luminous White Glassmorphic Cards */
+    .hanji-glass {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(11, 11, 15, 0.09);
+      box-shadow: 0 12px 35px -12px rgba(11, 11, 15, 0.08);
+    }
+
+    .hanji-glass-elevated {
+      background: rgba(250, 248, 243, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(11, 11, 15, 0.1);
+      box-shadow: 0 18px 42px -14px rgba(11, 11, 15, 0.1);
+    }
+
+    /* Laser Gradient Scroll Progress Bar */
+    #scroll-laser {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #F5271E 0%, #FFE100 55%, #F5271E 100%);
+      box-shadow: 0 0 12px rgba(245, 39, 30, 0.6);
+      transition: width 0.1s linear;
+    }
+
+    /* Keyframe Animations */
+    @keyframes orbitClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCounter {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+    @keyframes petalDrift {
+      0% { transform: translateY(-10%) translateX(0px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(115vh) translateX(65px) rotate(320deg); opacity: 0; }
+    }
+    @keyframes tickerFlow {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 39, 30, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 39, 30, 0); }
+    }
+
+    .animate-orbit-cw {
+      animation: orbitClockwise 34s linear infinite;
+    }
+    .animate-orbit-ccw {
+      animation: orbitCounter 44s linear infinite;
+    }
+    .animate-float-soft {
+      animation: floatSoft 7.5s ease-in-out infinite;
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerFlow 36s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+    .animate-badge-pulse {
+      animation: badgePulse 2.6s infinite;
+    }
+
+    /* 3D Magnetic Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .tilt-card:hover {
+      border-color: #F5271E;
+      box-shadow: 0 22px 44px -16px rgba(245, 39, 30, 0.2), 0 0 0 1px rgba(255, 225, 0, 0.55);
+    }
+
+    /* Korean Dojang (Traditional Red Ink Seal Stamp) */
+    .korean-dojang {
+      border: 1.5px solid #F5271E;
+      color: #F5271E;
+      background-color: rgba(245, 39, 30, 0.06);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    /* Geon-Gon-Gam-Li (건곤감리) Corner Trigram Styling */
+    .trigram-bar {
+      background-color: #0B0B0F;
+      border-radius: 1px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Light Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #F5271E, #FFE100);
+      border-radius: 9999px;
+      border: 2px solid #FAF8F3;
+    }
+  
+    /* ===== Official logo (single embedded copy, reused everywhere) ===== */
+    .kclub-logo {
+      background: url(data:image/webp;base64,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) center / contain no-repeat;
+      aspect-ratio: 469 / 560;
+    }
+    .w-14 { width: 3.5rem; }
+
+    /* ===== Intro: hanok doors open on page load ===== */
+    #intro { position: fixed; inset: 0; z-index: 100; animation: introGone 0s 3s forwards; }
+    @keyframes introGone { to { visibility: hidden; pointer-events: none; } }
+    #intro .door {
+      position: absolute; top: 0; bottom: 0; width: 50.2%;
+      background-color: #FAF8F3;
+      background-image:
+        linear-gradient(to right, rgba(11,11,15,.10) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(11,11,15,.10) 2px, transparent 2px);
+      background-size: 56px 56px;
+      border: 0 solid #0B0B0F;
+      animation: doorOpen 1s cubic-bezier(.77,0,.18,1) 1.9s forwards;
+    }
+    #intro .door-l { left: 0; border-right-width: 6px; --dir: -101%; }
+    #intro .door-r { right: 0; border-left-width: 6px; --dir: 101%; }
+    @keyframes doorOpen { to { transform: translateX(var(--dir)); } }
+    #intro .intro-core {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.25rem;
+      animation: coreOut .5s ease 1.7s forwards;
+    }
+    @keyframes coreOut { to { opacity: 0; transform: scale(.94); } }
+    #intro .intro-logo { width: min(34vw, 150px); opacity: 0; animation: logoIn .8s cubic-bezier(.2,.8,.2,1) .15s forwards; }
+    @keyframes logoIn { from { opacity: 0; transform: translateY(18px) scale(.9); } to { opacity: 1; transform: none; } }
+    #intro .intro-hangul { display: flex; gap: .15em; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: clamp(1.6rem, 6vw, 2.4rem); color: #0B0B0F; }
+    #intro .intro-hangul span { opacity: 0; transform: translateY(14px); animation: hangulIn .5s ease forwards; }
+    #intro .intro-hangul span:nth-child(odd) { color: #F5271E; }
+    #intro .intro-hangul span:nth-child(1) { animation-delay: .7s; }
+    #intro .intro-hangul span:nth-child(2) { animation-delay: .82s; }
+    #intro .intro-hangul span:nth-child(3) { animation-delay: .94s; }
+    #intro .intro-hangul span:nth-child(4) { animation-delay: 1.06s; }
+    #intro .intro-hangul span:nth-child(5) { animation-delay: 1.18s; }
+    @keyframes hangulIn { to { opacity: 1; transform: none; } }
+
+    /* ===== Dancheong stripe slowly flows ===== */
+    .dancheong-border-top { background-size: 72px 100%; animation: dancheongFlow 6s linear infinite; }
+    @keyframes dancheongFlow { to { background-position-x: 72px; } }
+
+    /* ===== Logo card shimmer ===== */
+    .logo-shine { overflow: hidden; }
+    .logo-shine::after {
+      content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+      background: linear-gradient(100deg, transparent, rgba(255,225,0,.35), rgba(255,255,255,.7), transparent);
+      transform: skewX(-18deg); animation: shineSweep 5.5s ease-in-out 3.2s infinite; pointer-events: none;
+    }
+    @keyframes shineSweep { 0%, 55% { left: -60%; } 100% { left: 140%; } }
+
+    /* ===== Hangul marquee band ===== */
+    .hangul-band { background: #0B0B0F; overflow: hidden; border-block: 4px solid #F5271E; }
+    .hangul-band .track { display: flex; width: max-content; animation: tickerFlow 40s linear infinite reverse; }
+    .hangul-band:hover .track { animation-play-state: paused; }
+    .hangul-band .word {
+      font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif; font-size: clamp(2.4rem, 8vw, 5rem);
+      line-height: 1.25; padding: 0 1.4rem; color: transparent; -webkit-text-stroke: 1.5px #FFE100; white-space: nowrap;
+    }
+    .hangul-band .word.fill { color: #F5271E; -webkit-text-stroke: 0; }
+    .hangul-band .gem { align-self: center; width: 14px; height: 14px; background: #FFE100; transform: rotate(45deg); flex: none; }
+
+    /* ===== Cursor spotlight ===== */
+    #glow {
+      position: fixed; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px;
+      border-radius: 50%; pointer-events: none; z-index: 30; opacity: 0; transition: opacity .4s;
+      background: radial-gradient(circle, rgba(245,39,30,.10) 0%, rgba(255,225,0,.10) 40%, transparent 70%);
+      mix-blend-mode: multiply; will-change: transform;
+    }
+
+    /* ===== Falling petals + Hangul click pop ===== */
+    #petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 35; }
+    .petal {
+      position: absolute; top: 0; border-radius: 150% 0 150% 0; opacity: 0;
+      animation: petalDrift linear infinite;
+    }
+    .jamo-pop {
+      position: fixed; z-index: 90; pointer-events: none; font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+      font-size: 1.6rem; animation: jamoPop .95s ease-out forwards;
+    }
+    @keyframes jamoPop {
+      from { opacity: 1; transform: translate(0, 0) scale(.6) rotate(0); }
+      to { opacity: 0; transform: translate(var(--dx), -80px) scale(1.25) rotate(var(--rot)); }
+    }
+
+    /* ===== Floating section dock ===== */
+    #dock {
+      position: fixed; left: 50%; bottom: 16px; z-index: 45; display: flex; gap: 2px; padding: 6px;
+      max-width: calc(100vw - 20px); border-radius: 9999px; background: rgba(255,255,255,.82);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(11,11,15,.12);
+      box-shadow: 0 16px 40px -12px rgba(11,11,15,.25);
+      transform: translate(-50%, 140%); opacity: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s;
+    }
+    #dock.show { transform: translate(-50%, 0); opacity: 1; }
+    #dock a {
+      display: flex; align-items: center; gap: 0; height: 42px; min-width: 42px; justify-content: center;
+      border-radius: 9999px; color: #24242E; font-size: 13px; font-weight: 700; overflow: hidden; white-space: nowrap;
+      transition: background-color .25s, color .25s, gap .25s, padding .25s;
+    }
+    #dock a span { max-width: 0; opacity: 0; transition: max-width .3s ease, opacity .25s; }
+    #dock a:hover { background: rgba(245,39,30,.1); }
+    #dock a.active { background: #0B0B0F; color: #fff; padding: 0 14px; gap: 8px; }
+    #dock a.active span { max-width: 90px; opacity: 1; }
+    #dock a:focus-visible { outline: 3px solid #F5271E; outline-offset: 2px; }
+    footer { padding-bottom: 5.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #intro, #petals, #glow, .jamo-pop { display: none !important; }
+      .dancheong-border-top, .logo-shine::after, .hangul-band .track { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-kyellow selection:text-ink">
+  <div id="intro" aria-hidden="true">
+    <div class="door door-l"></div><div class="door door-r"></div>
+    <div class="intro-core">
+      <div class="kclub-logo intro-logo"></div>
+      <p class="intro-hangul"><span>환</span><span>영</span><span>합</span><span>니</span><span>다</span></p>
+    </div>
+  </div>
+  <div id="glow"></div>
+  <div id="petals"></div>
+
+
+  <!-- Laser Gradient Scroll Progress Bar -->
+  <div id="scroll-laser"></div>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="kclub-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-ink text-white border-l-4 border-kyellow px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3.5">
+      <span class="w-8 h-8 rounded-xl bg-kred text-white font-korean font-black text-sm flex items-center justify-center">한</span>
+      <div>
+        <p class="text-[10px] font-mono uppercase tracking-widest text-kyellow">IUB K-CLUB // DISPATCH</p>
+        <p id="kclub-toast-msg" class="text-sm font-semibold text-white">Action completed</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY GLASSMORPHIC NAVBAR                                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-ink/10">
+    <div class="dancheong-border-top w-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Official IUB K-Club logo (embedded from the uploaded PNG) -->
+        <a href="#hero" class="flex items-center gap-3.5 group focus:outline-none" aria-label="IUB Korean Club Home">
+          <div class="w-11 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <div class="kclub-logo w-full" role="img" aria-label="IUB K-Club logo"></div>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-ink text-base sm:text-lg tracking-tight leading-none">IUB K-CLUB</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold rounded-md bg-kyellow text-ink border border-ink/15">EST. 2015</span>
+            </div>
+            <span class="text-[11px] font-korean font-bold text-kred tracking-wider mt-1">한국 클럽 &bull; SEOUL &harr; IUB DHAKA</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-ink-soft">
+          <a href="#about" class="hover:text-kred transition-colors py-2">About</a>
+          <a href="#pillars" class="hover:text-kred transition-colors py-2">Pillars</a>
+          <a href="#board" class="hover:text-kred transition-colors py-2">Board 26–27</a>
+          <a href="#events" class="hover:text-kred transition-colors py-2">Events</a>
+          <a href="#partners" class="hover:text-kred transition-colors py-2">Partners</a>
+          <a href="#media" class="hover:text-kred transition-colors py-2">Media</a>
+          <a href="#connect" class="hover:text-kred transition-colors py-2">Connect</a>
+        </nav>
+
+        <!-- CTA -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#events" class="px-4 py-2.5 rounded-xl bg-ink hover:bg-kred text-white font-bold text-xs font-mono uppercase tracking-wider transition-all duration-300 shadow-md">
+            Event Posts
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-toggle" type="button" class="lg:hidden p-2.5 rounded-xl bg-hanji border border-ink/15 text-ink hover:border-kred focus:outline-none" aria-label="Open Navigation">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-white border-t border-ink/10 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+      <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-ink hover:bg-hanji hover:text-kred">About &amp; 10-Year Magazine</a>
+      <a href="#pillars" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-ink hover:bg-hanji hover:text-kred">Signature Activities (What We Do)</a>
+      <a href="#board" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-ink hover:bg-hanji hover:text-kred">Executive Board 2026–2027</a>
+      <a href="#events" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-ink hover:bg-hanji hover:text-kred">2025–2026 Events &amp; Post Links</a>
+      <a href="#partners" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-ink hover:bg-hanji hover:text-kred">Trusted Partnerships</a>
+      <a href="#media" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-ink hover:bg-hanji hover:text-kred">Media Coverage</a>
+      <a href="#connect" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-ink hover:bg-hanji hover:text-kred">Connect &amp; Contact</a>
+      <div class="pt-3 flex gap-2">
+        <a href="#events" class="mobile-link flex-1 text-center py-3 rounded-xl bg-kred text-white font-mono font-extrabold text-xs">ALL POST LINKS</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FUTURISTIC WHITE-HANJI HERO SECTION                                -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-[92vh] flex flex-col justify-between hanok-changhoji overflow-hidden pt-10 sm:pt-16">
+    
+    <!-- Delicate Dancheong Lotus Mandala SVG Watermark (Top Right) -->
+    <svg aria-hidden="true" class="pointer-events-none select-none absolute -top-24 -right-24 w-[460px] h-[460px] sm:w-[640px] sm:h-[640px] opacity-[0.11] animate-orbit-cw" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="190" stroke="#F5271E" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <circle cx="200" cy="200" r="165" stroke="#0B0B0F" stroke-width="1"/>
+      <circle cx="200" cy="200" r="140" stroke="#E5C800" stroke-width="2.5"/>
+      <circle cx="200" cy="200" r="105" stroke="#F5271E" stroke-width="1.5"/>
+      <polygon points="200,15 245,155 385,200 245,245 200,385 155,245 15,200 155,155" stroke="#F5271E" stroke-width="1.2"/>
+      <polygon points="69,69 200,136 331,69 264,200 331,331 200,264 69,331 136,200" stroke="#E5C800" stroke-width="1.5"/>
+    </svg>
+
+    <!-- Geon-Gon-Gam-Li (건곤감리) Korean Trigram Architectural Corner Markers -->
+    <div aria-hidden="true" class="hidden md:flex flex-col gap-1.5 absolute top-8 left-8 opacity-25 pointer-events-none">
+      <!-- Geon (건) -->
+      <div class="w-10 h-1 trigram-bar"></div>
+      <div class="w-10 h-1 trigram-bar"></div>
+      <div class="w-10 h-1 trigram-bar"></div>
+      <span class="font-mono text-[9px] text-ink mt-1">건 // HEAVEN</span>
+    </div>
+    <div aria-hidden="true" class="hidden md:flex flex-col gap-1.5 absolute bottom-24 right-8 opacity-25 pointer-events-none items-end">
+      <!-- Gon (곤) -->
+      <div class="flex gap-1.5"><div class="w-4 h-1 trigram-bar"></div><div class="w-4 h-1 trigram-bar"></div></div>
+      <div class="flex gap-1.5"><div class="w-4 h-1 trigram-bar"></div><div class="w-4 h-1 trigram-bar"></div></div>
+      <div class="flex gap-1.5"><div class="w-4 h-1 trigram-bar"></div><div class="w-4 h-1 trigram-bar"></div></div>
+      <span class="font-mono text-[9px] text-ink mt-1">곤 // EARTH</span>
+    </div>
+
+    <!-- Kinetic Hangul Calligraphy Background Watermarks (Parallax-ready) -->
+    <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden">
+      <span data-parallax="0.12" class="parallax-hangul font-kdisplay text-[130px] sm:text-[220px] text-kred/[0.05] absolute top-6 left-4 leading-none">한국클럽</span>
+      <span data-parallax="-0.1" class="parallax-hangul font-kdisplay text-[110px] sm:text-[190px] text-kyellow-gold/[0.12] bottom-24 left-12 absolute leading-none">함께</span>
+      <span data-parallax="0.08" class="parallax-hangul font-kdisplay text-[110px] sm:text-[180px] text-ink/[0.035] top-36 right-10 absolute leading-none">문화</span>
+    </div>
+
+    <!-- Floating Light Prism / Cherry Blossom Motifs -->
+    <div aria-hidden="true" class="pointer-events-none select-none">
+      <span class="w-3 h-3 rounded-full bg-kred/20 absolute top-1/4 left-1/3 animate-float-soft"></span>
+      <span class="w-4 h-4 rotate-45 bg-kyellow/45 absolute top-1/3 right-1/3 animate-float-soft" style="animation-delay: 1.8s;"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-kred/30 absolute bottom-1/3 left-1/4 animate-float-soft" style="animation-delay: 3.1s;"></span>
+    </div>
+
+    <!-- Main Hero Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full my-auto pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left 7 Columns: Luminous Display Typography & Institutional Subtitle -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-hanji border border-ink/15 shadow-sm mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-kred animate-ping"></span>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-ink">INDEPENDENT UNIVERSITY, BANGLADESH</span>
+            <span class="text-ink/30">|</span>
+            <span class="font-korean text-xs font-extrabold text-kred">한국 클럽</span>
+          </div>
+
+          <p class="font-mono text-sm sm:text-base font-extrabold tracking-[0.22em] text-kred uppercase mb-3">
+            CULTURE. COMMUNITY. CELEBRATION.
+          </p>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight text-ink leading-[1.05] mb-6">
+            IUB KOREAN CLUB
+            <span class="block mt-2 text-2xl sm:text-4xl font-bold text-ink-soft">
+              <span class="bg-kyellow px-3 py-0.5 rounded-xl text-ink inline-block mr-2">IUB K-Club</span>
+            </span>
+          </h1>
+
+          <p class="text-slateink text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Founded in <strong class="text-ink">2015</strong> at <strong class="text-ink">Independent University, Bangladesh</strong>, IUB K-Club bridges Dhaka and Seoul through Korean cinema, K-pop artistry, Hangul workshops, traditional cuisine, and diplomatic cultural exchange.
+          </p>
+
+          <!-- Primary Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#events" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-kred hover:bg-kred-deep text-white font-bold text-base shadow-lg shadow-kred/25 transition-all flex items-center justify-center gap-3">
+              <span>Explore 2025–26 Events</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+            </a>
+            <a href="#board" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-kyellow text-ink border-2 border-ink font-bold text-base transition-all flex items-center justify-center gap-3">
+              <i class="fa-solid fa-users text-kred"></i>
+              <span>Executive Board 2026–27</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Official IUB K-Club Logo Centerpiece inside Taegeuk Orbital HUD -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-76 h-76 sm:w-[400px] sm:h-[400px] flex items-center justify-center">
+            
+            <!-- Outer Korean Gold Dashed Orbital Ring -->
+            <div class="absolute inset-0 rounded-full border-2 border-dashed border-kyellow-gold/70 animate-orbit-cw"></div>
+            
+            <!-- Middle Crimson & Ink Orbital Telemetry Ring -->
+            <div class="absolute inset-5 rounded-full border border-kred/45 animate-orbit-ccw flex items-center justify-between">
+              <span class="w-3.5 h-3.5 rounded-full bg-kred shadow-md -ml-1.5"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-kyellow border border-ink/30 shadow-md -mr-1.5"></span>
+            </div>
+
+            <!-- Luminous White Hanji Centerpiece Card with Official Logo -->
+            <div class="logo-shine relative w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-white border-2 border-ink/10 shadow-[0_25px_60px_-15px_rgba(11,11,15,0.16)] flex flex-col items-center justify-center p-7">
+              <div class="w-36 sm:w-44">
+                <div class="kclub-logo w-full" role="img" aria-label="IUB K-Club logo"></div>
+              </div>
+            </div>
+
+            <!-- Floating Korean Satellite Pills -->
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-kred text-white text-xs font-korean font-bold shadow-md">
+              문화 Culture
+            </div>
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-kyellow text-ink border border-ink/15 text-xs font-korean font-bold shadow-md">
+              축제 Celebration
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Interactive Quick Stats Bar (4 Key Metrics) -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="hanji-glass rounded-2xl p-5 border-t-4 border-t-kred">
+          <p class="font-mono text-[11px] font-bold text-slateink uppercase mb-1">Year Founded</p>
+          <p class="text-3xl font-extrabold text-ink">2015</p>
+          <p class="text-xs font-semibold text-kred mt-1">Independent University, Bangladesh</p>
+        </div>
+
+        <div class="hanji-glass rounded-2xl p-5 border-t-4 border-t-kyellow">
+          <p class="font-mono text-[11px] font-bold text-slateink uppercase mb-1">Decade Milestone</p>
+          <p class="text-3xl font-extrabold text-ink">10+ Years</p>
+          <p class="text-xs font-semibold text-ink-soft mt-1">Celebrated 26 June 2025</p>
+        </div>
+
+        <div class="hanji-glass rounded-2xl p-5 border-t-4 border-t-kred">
+          <p class="font-mono text-[11px] font-bold text-slateink uppercase mb-1">2025–26 Archive</p>
+          <p class="text-3xl font-extrabold text-ink">12+ Events</p>
+          <p class="text-xs font-semibold text-kred mt-1">Signature Workshops &amp; Showcases</p>
+        </div>
+
+        <div class="hanji-glass rounded-2xl p-5 border-t-4 border-t-kyellow">
+          <p class="font-mono text-[11px] font-bold text-slateink uppercase mb-1">Leadership</p>
+          <p class="text-3xl font-extrabold text-ink">9 EB Members</p>
+          <p class="text-xs font-semibold text-ink-soft mt-1">Executive Board 2026–2027</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Luminous Korean Marquee Ticker -->
+    <div class="w-full bg-ink text-white py-3.5 overflow-hidden border-t border-ink">
+      <div class="animate-ticker font-mono text-xs sm:text-sm font-bold tracking-wider uppercase flex items-center gap-8">
+        <span class="text-kyellow">&#9733; IUB KOREAN CLUB (IUB K-CLUB)</span>
+        <span class="text-white/40">&bull;</span>
+        <span>CULTURE. COMMUNITY. CELEBRATION.</span>
+        <span class="text-white/40">&bull;</span>
+        <span class="text-kred font-korean">한국 클럽 &mdash; 10 YEARS OF HEART, HERITAGE &amp; HOME</span>
+        <span class="text-white/40">&bull;</span>
+        <span>HAMKKE: INTO THE WAVE CULTURAL SHOWCASE</span>
+        <span class="text-white/40">&bull;</span>
+        <span class="text-kyellow">WINDOW ON KOREA @ IUB LIBRARY (~3,000 BOOKS)</span>
+        <span class="text-white/40">&bull;</span>
+        <span>EMBASSY OF THE REPUBLIC OF KOREA COLLABORATIONS</span>
+        <span class="text-white/40">&bull;</span>
+        <!-- Seamless Repeat -->
+        <span class="text-kyellow">&#9733; IUB KOREAN CLUB (IUB K-CLUB)</span>
+        <span class="text-white/40">&bull;</span>
+        <span>CULTURE. COMMUNITY. CELEBRATION.</span>
+        <span class="text-white/40">&bull;</span>
+        <span class="text-kred font-korean">한국 클럽 &mdash; 10 YEARS OF HEART, HERITAGE &amp; HOME</span>
+        <span class="text-white/40">&bull;</span>
+        <span>HAMKKE: INTO THE WAVE CULTURAL SHOWCASE</span>
+        <span class="text-white/40">&bull;</span>
+        <span class="text-kyellow">WINDOW ON KOREA @ IUB LIBRARY (~3,000 BOOKS)</span>
+        <span class="text-white/40">&bull;</span>
+        <span>EMBASSY OF THE REPUBLIC OF KOREA COLLABORATIONS</span>
+        <span class="text-white/40">&bull;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ABOUT & MISSION + 10 YEAR MAGAZINE SHOWCASE                        -->
+  <!-- ===================================================================== -->
+  <!-- Hangul band: 문화 culture, 공동체 community, 축제 celebration -->
+  <div class="hangul-band" aria-hidden="true"><div class="track"><span class="word fill">문화</span><span class="gem"></span><span class="word ">공동체</span><span class="gem"></span><span class="word fill">축제</span><span class="gem"></span><span class="word ">한국 클럽</span><span class="gem"></span><span class="word fill">문화</span><span class="gem"></span><span class="word ">공동체</span><span class="gem"></span><span class="word fill">축제</span><span class="gem"></span><span class="word ">한국 클럽</span><span class="gem"></span><span class="word fill">문화</span><span class="gem"></span><span class="word ">공동체</span><span class="gem"></span><span class="word fill">축제</span><span class="gem"></span><span class="word ">한국 클럽</span><span class="gem"></span><span class="word fill">문화</span><span class="gem"></span><span class="word ">공동체</span><span class="gem"></span><span class="word fill">축제</span><span class="gem"></span><span class="word ">한국 클럽</span><span class="gem"></span></div></div>
+
+  <section id="about" class="py-24 hanji-surface relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kred/10 border border-kred/30 text-kred font-mono text-xs font-extrabold uppercase mb-3">
+          <span>01 // ABOUT &amp; LEGACY</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+          A Decade of <span class="text-kred">Heart, Heritage</span> &amp; Home
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left 7 Columns: About IUB K-Club, Campus Context & Mission -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="reveal hanji-glass rounded-3xl p-7 sm:p-9 tilt-card">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-2xl bg-kred text-white font-kdisplay text-2xl flex items-center justify-center shadow-md">한</span>
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-ink">About IUB Korean Club</h3>
+                  <p class="font-mono text-xs font-bold text-slateink">BASHUNDHARA R/A, DHAKA &bull; EST. 2015</p>
+                </div>
+              </div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">10주년</span>
+            </div>
+            <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+              Founded in <strong class="text-ink">2015</strong>, <strong class="text-ink">IUB Korean Club (IUB K-Club)</strong> is one of the most distinguished and active student organizations among the <strong class="text-ink">48 student clubs</strong> at <strong class="text-ink">Independent University, Bangladesh</strong> (Bashundhara R/A, Dhaka — a vibrant campus of <strong class="text-ink">10,000+ students</strong>).
+            </p>
+            <p class="text-ink-soft text-base leading-relaxed mt-4">
+              We are dedicated to promoting and celebrating Korean culture, providing a dynamic platform for students and youth to explore the language, traditions, and vibrant spirit of Korea—including direct academic engagement with the <strong class="text-kred">Window on Korea</strong> corner in the IUB Library housing <strong class="text-ink">~3,000 Korean books</strong>.
+            </p>
+          </div>
+
+          <!-- Mission Statement Card -->
+          <div class="reveal hanji-glass rounded-3xl p-7 sm:p-9 border-l-4 border-l-kred tilt-card">
+            <div class="flex items-center gap-3.5 mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-kyellow text-ink font-kdisplay text-2xl flex items-center justify-center border border-ink/15">국</span>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Our Mission</h3>
+                <p class="font-mono text-xs font-bold text-kred">EDUCATE &bull; INSPIRE &bull; CONNECT</p>
+              </div>
+            </div>
+            <p class="text-ink-soft text-base sm:text-lg leading-relaxed">
+              We exist to <strong class="text-ink">educate and inspire</strong>, fostering open dialogue, artistic expression, and professional development among passionate minds. We connect our members to the global community through leadership and participation beyond the classroom.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Interactive 3D-Tilt 10 Year Magazine Preview Card (Dark Obsidian Accent Card) -->
+        <div id="magazine" class="lg:col-span-5 reveal flex">
+          <div class="w-full rounded-3xl bg-ink text-white p-7 sm:p-9 border-2 border-ink shadow-2xl tilt-card flex flex-col justify-between relative overflow-hidden">
+            <div aria-hidden="true" class="absolute -right-8 -bottom-10 font-kdisplay text-[130px] text-white/[0.05] pointer-events-none select-none">10년</div>
+            
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="px-3 py-1 rounded-full bg-kyellow text-ink font-mono text-xs font-extrabold uppercase tracking-wider">
+                  ANNIVERSARY EDITION
+                </span>
+                <span class="font-mono text-xs text-white/70">06 AUG 2026</span>
+              </div>
+
+              <!-- Magazine Cover Visual -->
+              <div class="rounded-2xl bg-white/5 border border-white/15 p-6 mb-6 relative overflow-hidden">
+                <p class="font-mono text-[10px] tracking-[0.24em] text-kyellow uppercase mb-2">OFFICIAL PUBLICATION</p>
+                <h4 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                  IUB K-Club<br/>
+                  <span class="text-kred">10 Year</span> Magazine
+                </h4>
+                <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/75">
+                  <span>2015 — 2025 DECADE</span>
+                  <span class="text-kyellow font-korean font-bold">한국 클럽</span>
+                </div>
+              </div>
+
+              <p class="text-white/80 text-sm sm:text-base leading-relaxed mb-6">
+                Officially launched at <strong class="text-kyellow">Hamkke: Into the Wave</strong> on <strong class="text-white">6 August 2026</strong> at the IUB Auditorium, the <strong class="text-white">IUB K-Club 10 Year Magazine</strong> celebrates a decade of cultural milestones and was presented to IUB senior authorities, the Embassy of the Republic of Korea, and community leaders.
+              </p>
+            </div>
+
+            <button type="button" onclick="openMagazineModal()" class="w-full py-3.5 px-5 rounded-xl bg-kyellow hover:bg-kred text-ink hover:text-white font-extrabold text-sm transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Preview 10 Year Magazine</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SIGNATURE ACTIVITIES (WHAT WE DO — 6 INTERACTIVE CARDS)            -->
+  <!-- ===================================================================== -->
+  <section id="pillars" class="py-24 bg-white border-y border-ink/10 hanok-changhoji relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kyellow/40 border border-kyellow-gold text-ink font-mono text-xs font-extrabold uppercase mb-3">
+            <span>02 // WHAT WE DO</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+            Six Signature <span class="text-kred">Pillars</span>
+          </h2>
+        </div>
+        <p class="text-slateink text-sm sm:text-base max-w-md">
+          Interactive workshops, member-voted screenings, and flagship cultural festivals crafted for the IUB community.
+        </p>
+      </div>
+
+      <!-- 6 Interactive Activity Cards with Korean Hangul Stamps -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 1. Film Screenings -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-film"></i>
+              </div>
+              <span class="korean-dojang px-3 py-1 rounded text-xs">매학기 영화 상영</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-3">Film Screenings</h3>
+            <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+              Acclaimed Korean cinema that opens a window into culture and society. Screenings are held every semester, and films are chosen based on member opinion.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-kred">
+            <span>EVERY SEMESTER</span>
+            <span>MEMBER OPINION</span>
+          </div>
+        </div>
+
+        <!-- 2. K-POP Dance Workshops -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink border border-ink/15 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <span class="korean-dojang px-3 py-1 rounded text-xs">케이팝 댄스</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-3">K-POP Dance Workshops</h3>
+            <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+              Discipline and artistry guided by experienced, renowned instructors—including K-pop World Festival winner Onkon Rahman (Zeke).
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-ink">
+            <span>CHOREOGRAPHY LAB</span>
+            <span>STAGE ARTISTRY</span>
+          </div>
+        </div>
+
+        <!-- 3. Korean Language Workshops -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-language"></i>
+              </div>
+              <span class="korean-dojang px-3 py-1 rounded text-xs">한국어 워크숍</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-3">Korean Language Workshops</h3>
+            <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+              Hands-on immersion in the linguistic beauty of Hangul and Korean conversation, complemented by Window on Korea library collections.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-kred">
+            <span>HANGUL IMMERSION</span>
+            <span>TOPIK SUPPORT</span>
+          </div>
+        </div>
+
+        <!-- 4. Korean Pop Culture & Gaming -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink border border-ink/15 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <span class="korean-dojang px-3 py-1 rounded text-xs">K-컬처 &amp; 게임</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-3">Korean Pop Culture &amp; Gaming</h3>
+            <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+              Competitive gaming tournaments, interactive K-culture quizzes, and lively K-pop celebrations bringing youth together across campus.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-ink">
+            <span>GAMING &amp; QUIZZES</span>
+            <span>YOUTH COMMUNITY</span>
+          </div>
+        </div>
+
+        <!-- 5. Korean Food Workshops -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-bowl-rice"></i>
+              </div>
+              <span class="korean-dojang px-3 py-1 rounded text-xs">한식 워크숍</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-3">Korean Food Workshops</h3>
+            <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+              Hands-on culinary sessions exploring Korean cuisine and food culture—from making authentic kimchi with Koryori to tteokbokki, bibimbap, and kimbap.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-kred">
+            <span>AUTHENTIC HANSIK</span>
+            <span>HANDS-ON CRAFT</span>
+          </div>
+        </div>
+
+        <!-- 6. Korean Festivals -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-ink text-kyellow flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-masks-theater"></i>
+              </div>
+              <span class="korean-dojang px-3 py-1 rounded text-xs">한국 문화 축제</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-3">Korean Festivals</h3>
+            <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+              Traditional performances, authentic cuisine, skincare showcases, and cultural exhibitions like Hamkke: Into the Wave that draw crowds year after year.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between font-mono text-xs font-bold text-ink">
+            <span>FLAGSHIP SHOWCASES</span>
+            <span>CULTURAL EXHIBITS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. EXECUTIVE BOARD 2026–2027 (ALL 9 MEMBERS)                          -->
+  <!-- ===================================================================== -->
+  <section id="board" class="py-24 hanji-surface relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kred/10 border border-kred/30 text-kred font-mono text-xs font-extrabold uppercase mb-3">
+            <span>03 // LEADERSHIP ROSTER</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+            Executive Board <span class="text-kred">2026–2027</span>
+          </h2>
+        </div>
+        <p class="text-slateink text-sm sm:text-base max-w-md">
+          Announced at <strong class="text-ink">HAMKKE: Into the Wave</strong>, leading the club’s events, partnerships, creative work, and community for the 2026–2027 term.
+        </p>
+      </div>
+
+      <!-- 9 Executive Board Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 1. Rupa Bala — President -->
+        <div class="reveal bg-ink text-white rounded-3xl p-7 border-2 border-ink shadow-xl tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-kred text-white font-extrabold text-lg flex items-center justify-center">RB</div>
+              <span class="px-2.5 py-1 rounded bg-kyellow text-ink font-korean font-black text-xs">회장 &bull; 01</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kyellow font-bold mb-1">President</p>
+            <h3 class="text-2xl font-extrabold text-white">Rupa Bala</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-mono text-white/75">
+            <span>EB BOARD 2026–2027</span>
+            <a href="mailto:rupabala16@gmail.com" class="text-kyellow hover:underline">CONTACT &nearr;</a>
+          </div>
+        </div>
+
+        <!-- 2. Afrin Neera — General Secretary -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink font-extrabold text-lg flex items-center justify-center border border-ink/15">AN</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">총무 &bull; 02</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">General Secretary</p>
+            <h3 class="text-xl font-extrabold text-ink">Afrin Neera</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            OPERATIONS &amp; GOVERNANCE
+          </div>
+        </div>
+
+        <!-- 3. Rufaida Sarwar — Head of Digital Media -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white font-extrabold text-lg flex items-center justify-center">RS</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">미디어 &bull; 03</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">Head of Digital Media</p>
+            <h3 class="text-xl font-extrabold text-ink">Rufaida Sarwar</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            DIGITAL CONTENT &amp; ARCHIVES
+          </div>
+        </div>
+
+        <!-- 4. Sadnan Yasar Tanvir — Event Manager -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink font-extrabold text-lg flex items-center justify-center border border-ink/15">SYT</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">기획 &bull; 04</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">Event Manager</p>
+            <h3 class="text-xl font-extrabold text-ink">Sadnan Yasar Tanvir</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            SHOWCASES &amp; WORKSHOPS
+          </div>
+        </div>
+
+        <!-- 5. Junaid Mannaf — Creative Director -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white font-extrabold text-lg flex items-center justify-center">JM</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">디자인 &bull; 05</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">Creative Director</p>
+            <h3 class="text-xl font-extrabold text-ink">Junaid Mannaf</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            VISUAL IDENTITY &amp; DESIGN
+          </div>
+        </div>
+
+        <!-- 6. Rishad Amin — Logistic Secretary -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink font-extrabold text-lg flex items-center justify-center border border-ink/15">RA</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">물류 &bull; 06</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">Logistic Secretary</p>
+            <h3 class="text-xl font-extrabold text-ink">Rishad Amin</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            STAGE &amp; CAMPUS LOGISTICS
+          </div>
+        </div>
+
+        <!-- 7. Ishrat Jahan Aurpy — Head of Decor -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white font-extrabold text-lg flex items-center justify-center">IJA</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">장식 &bull; 07</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">Head of Decor</p>
+            <h3 class="text-xl font-extrabold text-ink">Ishrat Jahan Aurpy</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            EXHIBITION &amp; VENUE AESTHETICS
+          </div>
+        </div>
+
+        <!-- 8. Nadia Islam — PR Secretary -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink font-extrabold text-lg flex items-center justify-center border border-ink/15">NI</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">홍보 &bull; 08</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">PR Secretary</p>
+            <h3 class="text-xl font-extrabold text-ink">Nadia Islam</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            PUBLIC RELATIONS &amp; OUTREACH
+          </div>
+        </div>
+
+        <!-- 9. Anika Tabassum Shimu — Performing Arts Director -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white font-extrabold text-lg flex items-center justify-center">ATS</div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">공연 &bull; 09</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-kred font-bold mb-1">Performing Arts Director</p>
+            <h3 class="text-xl font-extrabold text-ink">Anika Tabassum Shimu</h3>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            K-POP &amp; CULTURAL PERFORMANCES
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. COMPLETE EVENT TRACK RECORD (2025 & 2026) WITH EVERY POST LINK     -->
+  <!-- ===================================================================== -->
+  <section id="events" class="py-24 bg-white border-t border-ink/10 hanok-changhoji relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kyellow/45 border border-kyellow-gold text-ink font-mono text-xs font-extrabold uppercase mb-3">
+          <span>04 // COMPLETE EVENT TRACK RECORD</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mb-4">
+          2025 &amp; 2026 Events <span class="text-kred">Archive</span>
+        </h2>
+        <p class="text-slateink text-base sm:text-lg">
+          Explore every workshop, screening, Embassy cultural evening, and flagship showcase across 2025 and 2026—complete with official social post links for every single event.
+        </p>
+      </div>
+
+      <!-- Filter Tabs + Live Search Input -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 reveal bg-hanji p-4 rounded-2xl border border-ink/10">
+        <!-- Year Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Filter Events by Year">
+          <button type="button" data-year-filter="ALL" class="year-filter-btn active px-5 py-2.5 rounded-xl font-mono text-xs font-extrabold uppercase bg-ink text-white transition-all cursor-pointer">
+            All Events (12)
+          </button>
+          <button type="button" data-year-filter="2025" class="year-filter-btn px-5 py-2.5 rounded-xl font-mono text-xs font-extrabold uppercase bg-white text-ink border border-ink/15 hover:border-kred transition-all cursor-pointer">
+            2025 (8)
+          </button>
+          <button type="button" data-year-filter="2026" class="year-filter-btn px-5 py-2.5 rounded-xl font-mono text-xs font-extrabold uppercase bg-white text-ink border border-ink/15 hover:border-kred transition-all cursor-pointer">
+            2026 (4)
+          </button>
+        </div>
+
+        <!-- Search / Keyword Filter -->
+        <div class="relative w-full md:w-80">
+          <i class="fa-solid fa-magnifying-glass text-slateink text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="event-search" type="text" placeholder="Search event, Embassy, Koryori, Zeke..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-ink/15 focus:border-kred focus:outline-none text-xs sm:text-sm text-ink placeholder-slateink" />
+        </div>
+      </div>
+
+      <!-- 12 Event Cards Grid (Every Single Event Has Clickable View Post ↗ Button(s)) -->
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- EVENT 01: 26 Feb 2025 -->
+        <article data-year="2025" data-keywords="kimchi workshop koryori food culinary 2025" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-bold">26 FEB 2025</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">CULINARY</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">Kimchi Workshop (in collaboration with Koryori)</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Held with Koryori, a Korean food shop, teaching the club’s Korean food enthusiasts how to make authentic kimchi hands-on with an immense response.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/1Bq993ayWw/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: Kimchi Workshop (26 Feb 2025)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#KORYORI</span>
+          </div>
+        </article>
+
+        <!-- EVENT 02: 19 Apr 2025 -->
+        <article data-year="2025" data-keywords="film screening midnight runners cinema movie 2025" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-bold">19 APR 2025</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">FILM SCREENING</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">Film Screening: Midnight Runners</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Semester Korean action-comedy screening chosen by member vote as part of the club’s regular film screenings held every semester.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/1T7Y8WMMia/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: Film Screening Midnight Runners (19 Apr 2025)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#K-CINEMA</span>
+          </div>
+        </article>
+
+        <!-- EVENT 03: 24 Apr 2025 -->
+        <article data-year="2025" data-keywords="k-culture lovers night ambassador residence embassy 2025" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-bold">24 APR 2025</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">EMBASSY NIGHT</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">K-Culture Lovers’ Night: An Evening of Culture, Connection and Celebration</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Selected members invited to the Korean Ambassador’s residence at the Embassy of the Republic of Korea for cultural exchange and quality time with the Ambassador.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/1HKk8ShaYS/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: K-Culture Lovers' Night (24 Apr 2025)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#EMBASSY</span>
+          </div>
+        </article>
+
+        <!-- EVENT 04: 26 Jun 2025 (DUAL POST LINKS: View Post 1 ↗ & View Post 2 ↗) -->
+        <article data-year="2025" data-keywords="decade heart heritage home 10 years anniversary milestone 2025" class="event-card bg-hanji rounded-3xl p-6 border-2 border-kyellow-gold shadow-lg tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kyellow text-ink font-mono text-xs font-extrabold">26 JUN 2025</span>
+              <span class="px-2 py-0.5 rounded bg-kred/10 text-kred font-mono text-[10px] font-extrabold uppercase">10 YEARS</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">A Decade of Heart, Heritage, and Home! 10 Years of IUB Korean Club</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Tenth-year milestone celebration marking a decade of IUB Korean Club together with existing and newly recruited members.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/15 flex flex-wrap items-center gap-2">
+            <a href="https://www.facebook.com/share/p/19NQNeW5Nb/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post 1: A Decade of Heart, Heritage, and Home! (26 Jun 2025)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post 1 &nearr;</span>
+            </a>
+            <a href="https://www.facebook.com/share/1DaRUHh4Nv/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post 2: A Decade of Heart, Heritage, and Home! (26 Jun 2025)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-kyellow hover:bg-kred text-ink hover:text-white border border-ink/15 font-mono text-xs font-bold transition-colors">
+              <span>View Post 2 &nearr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- EVENT 05: 10 Jul 2025 -->
+        <article data-year="2025" data-keywords="meet greet window on korea library books 3000 2025" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-bold">10 JUL 2025</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">LIBRARY TOUR</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">Meet &amp; Greet 2025 and Visit to Window on Korea</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              One-to-one ice-breaking session for new members followed by a visit to the Window on Korea corner (~3,000 Korean books) in IUB Library.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/1GePN8LWvS/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: Meet & Greet 2025 and Visit to Window on Korea (10 Jul 2025)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#WINDOWONKOREA</span>
+          </div>
+        </article>
+
+        <!-- EVENT 06: 19 Jul 2025 -->
+        <article data-year="2025" data-keywords="changwon k-pop world festival bangladesh global audition embassy kwf 2025" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-bold">19 JUL 2025</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">GLOBAL AUDITION</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">2025 Changwon K-pop World Festival: Bangladesh Global Audition</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Hosted by the Embassy of the Republic of Korea, co-organized with IUB K-Club volunteer support across the Bangladesh Global Audition.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/19XDmUkMX2/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: 2025 Changwon K-pop World Festival Bangladesh Global Audition (19 Jul 2025)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#KWF2025</span>
+          </div>
+        </article>
+
+        <!-- EVENT 07: 3 Aug 2025 -->
+        <article data-year="2025" data-keywords="korean food workshop embassy tteokbokki bibimbap 2025" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-bold">03 AUG 2025</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">EMBASSY CULINARY</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">Korean Food Workshop (Embassy of the Republic of Korea)</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Executive members and advisors were invited by the Embassy of the Republic of Korea and learned to cook authentic tteokbokki and bibimbap.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/1M7QZpSWpu/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: Korean Food Workshop with Embassy (3 Aug 2025)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#HANSIK</span>
+          </div>
+        </article>
+
+        <!-- EVENT 08: 9 Aug 2025 -->
+        <article data-year="2025" data-keywords="evening of cultural exchange friendship ambassador residence volunteers 2025" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-bold">09 AUG 2025</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">DIPLOMATIC HONOR</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">An Evening of Cultural Exchange &amp; Friendship</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Embassy invitation at the Korean Ambassador’s residence celebrating IUB K-Club’s volunteer support at the KWF Bangladesh Global Audition.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/191A3FfL9g/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: An Evening of Cultural Exchange & Friendship (9 Aug 2025)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#FRIENDSHIP</span>
+          </div>
+        </article>
+
+        <!-- EVENT 09: 6 Mar 2026 -->
+        <article data-year="2026" data-keywords="noor-e-ramadan iftar night community 2026" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kyellow text-ink border border-ink/15 font-mono text-xs font-extrabold">06 MAR 2026</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">COMMUNITY</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">Noor-e-Ramadan: IUB K-Club Iftar Night</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Community evening celebrating the greatness of Ramadan and sharing memorable moments together with club members.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/19Cs3h9wUG/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: Noor-e-Ramadan IUB K-Club Iftar Night (6 Mar 2026)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#RAMADAN2026</span>
+          </div>
+        </article>
+
+        <!-- EVENT 10: 19 Jun 2026 -->
+        <article data-year="2026" data-keywords="k-goods festa 2026 embassy kotra kimbap workshop 2026" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kyellow text-ink border border-ink/15 font-mono text-xs font-extrabold">19 JUN 2026</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">EMBASSY &amp; KOTRA</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">K-GOODS FESTA 2026 (Embassy of the Republic of Korea &amp; KOTRA)</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Club participation in the showcase organized by the Embassy and KOTRA, including an interactive kimbap workshop with Embassy representatives.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/iubkclub/posts/pfbid0284B25R6nPo1tdxuH5pxgCw88h6SZr1BYUEtseoKQBAQQxs438Gd4phcpypRA1VVzl" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: K-GOODS FESTA 2026 (19 Jun 2026)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#KOTRA</span>
+          </div>
+        </article>
+
+        <!-- EVENT 11: 20 Jul 2026 -->
+        <article data-year="2026" data-keywords="dance workshop onkon rahman zeke k-pop kwf winner 2026" class="event-card hanji-glass rounded-3xl p-6 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kyellow text-ink border border-ink/15 font-mono text-xs font-extrabold">20 JUL 2026</span>
+              <span class="font-mono text-[11px] font-bold text-slateink uppercase">DANCE WORKSHOP</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">Dance Workshop</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              K-pop dance techniques taught by Onkon Rahman (Zeke), winner of the Embassy-organized K-pop World Festival in 2018 and 2021.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.facebook.com/share/p/18Z1k7sCFg/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post: K-pop Dance Workshop with Onkon Rahman Zeke (20 Jul 2026)" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post &nearr;</span>
+            </a>
+            <span class="font-mono text-[10px] text-slateink">#KPOPDANCE</span>
+          </div>
+        </article>
+
+        <!-- EVENT 12: 6 Aug 2026 (DUAL POST LINKS: View Post 1 ↗ & View Post 2 ↗) -->
+        <article data-year="2026" data-keywords="hamkke into the wave cultural showcase magazine eb announcement 2026" class="event-card bg-hanji rounded-3xl p-6 border-2 border-kred shadow-lg tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg bg-kred text-white font-mono text-xs font-extrabold">06 AUG 2026</span>
+              <span class="px-2 py-0.5 rounded bg-kyellow text-ink font-mono text-[10px] font-extrabold uppercase">FLAGSHIP</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink mb-2.5">Hamkke: Into the Wave — IUB K-Club Cultural Showcase</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Flagship 10-year cultural exchange showcase at IUB Auditorium featuring the 10 Year Magazine launch and 2026–2027 EB announcement.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/15 flex flex-wrap items-center gap-2">
+            <a href="https://www.facebook.com/share/p/1FaFbqV4wD/" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post 1: Hamkke: Into the Wave Cultural Showcase (6 Aug 2026)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors">
+              <span>View Post 1 &nearr;</span>
+            </a>
+            <a href="https://www.facebook.com/iub.edu/posts/pfbid02C9Vj3kaANSvDkJvjGckH3PstPnb5EVgGHkUfJG5JRYfKmqBJqPwNUeZEWWH2c6QAl" target="_blank" rel="noopener noreferrer" title="Official IUB K-Club Post 2: Hamkke: Into the Wave Cultural Showcase (6 Aug 2026)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-kyellow hover:bg-kred text-ink hover:text-white border border-ink/15 font-mono text-xs font-bold transition-colors">
+              <span>View Post 2 &nearr;</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="no-events-msg" class="hidden text-center py-12 bg-hanji rounded-3xl border border-ink/10 mt-6">
+        <p class="font-bold text-ink text-lg mb-2">No matching events found</p>
+        <p class="text-sm text-slateink mb-4">Try clearing your search filter or switching back to All Events (12).</p>
+        <button type="button" onclick="resetEventFilters()" class="px-5 py-2.5 rounded-xl bg-kred text-white font-mono text-xs font-bold uppercase cursor-pointer">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. TRUSTED PARTNERSHIPS & DIPLOMATIC TIES                             -->
+  <!-- ===================================================================== -->
+  <section id="partners" class="py-24 hanji-surface border-t border-ink/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kred/10 border border-kred/30 text-kred font-mono text-xs font-extrabold uppercase mb-3">
+          <span>05 // DIPLOMATIC &amp; CULTURAL ALLIANCES</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mb-4">
+          Trusted <span class="text-kred">Partnerships</span>
+        </h2>
+        <p class="text-slateink text-base sm:text-lg">
+          Proudly collaborating with diplomatic missions, trade agencies, national libraries, and cultural institutions bridging Korea and Bangladesh.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 1. Embassy of the Republic of Korea -->
+        <div class="reveal bg-ink text-white rounded-3xl p-8 shadow-xl tilt-card lg:col-span-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-kred text-white flex items-center justify-center text-xl">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-kyellow text-ink font-mono text-[11px] font-extrabold uppercase">DIPLOMATIC PARTNER</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-3">Embassy of the Republic of Korea</h3>
+            <p class="text-white/80 text-sm sm:text-base leading-relaxed">
+              Our long-standing collaboration has powered landmark events including the <strong class="text-kyellow">Changwon World K-pop Festival (2022 &amp; 2025)</strong>, <strong class="text-white">Korean Film X Tourism Festival 2021</strong>, <strong class="text-white">TOPIK examinations</strong>, Korean Food Workshops, and cultural exchange evenings at the Ambassador’s residence.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/15 font-mono text-xs text-kyellow">
+            DHAKA &harr; SEOUL CULTURAL EXCHANGE
+          </div>
+        </div>
+
+        <!-- 2. KOTRA -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink border border-ink/15 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-1">KOTRA</h3>
+            <p class="font-mono text-xs font-bold text-kred mb-3">Korea Trade-Investment Promotion Agency</p>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Co-organizer of <strong class="text-ink">K-GOODS FESTA 2026</strong> alongside the Embassy, featuring interactive kimbap workshops and cultural showcases with IUB K-Club.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            K-GOODS FESTA 2026
+          </div>
+        </div>
+
+        <!-- 3. National Library of Korea -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-kred text-white flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-2">National Library of Korea</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Supported the <strong class="text-ink">Window on Korea</strong> grant establishing a dedicated ~3,000-book Korea knowledge corner at the IUB Library.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-kred">
+            WINDOW ON KOREA @ IUB
+          </div>
+        </div>
+
+        <!-- 4. King Sejong Institute Dhaka 2 -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-kyellow text-ink border border-ink/15 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-2">King Sejong Institute Dhaka 2</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Collaborative student community at IUB whose performers won 1st and 2nd prizes at the 2024 K-Culture Lovers’ Night Talent Show.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-slateink">
+            KOREAN LANGUAGE &amp; ARTS
+          </div>
+        </div>
+
+        <!-- 5. Koryori -->
+        <div class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-kred text-white flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ink mb-2">Koryori</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Authentic Korean food shop partnering with IUB K-Club to deliver the hands-on 2025 Kimchi Workshop for student culinary enthusiasts.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-[11px] font-bold text-kred">
+            2025 KIMCHI WORKSHOP
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. MEDIA COVERAGE (5 VERIFIED PRESS HIGHLIGHTS)                       -->
+  <!-- ===================================================================== -->
+  <section id="media" class="py-24 bg-white border-t border-ink/10 hanok-changhoji relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kyellow/45 border border-kyellow-gold text-ink font-mono text-xs font-extrabold uppercase mb-3">
+            <span>06 // PRESS &amp; RECOGNITION</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+            Media <span class="text-kred">Coverage</span>
+          </h2>
+        </div>
+        <p class="text-slateink text-sm sm:text-base max-w-md">
+          Our cultural showcases, diplomatic visits, and academic milestones consistently earn recognition on and off campus.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Press 1: IUB Official Website (8 August 2026) -->
+        <article class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-kred text-white font-mono text-[11px] font-bold">IUB OFFICIAL WEBSITE</span>
+              <span class="font-mono text-xs font-bold text-slateink">8 AUG 2026</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-3">
+              “IUB K-Club hosts HAMKKE Cultural Showcase”
+            </h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Coverage of “HAMKKE: Into the Wave” at the IUB Auditorium on 6 August 2026, including the launch of the 10 Years Anniversary Magazine and the 2026–2027 Executive Board announcement.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-xs font-bold text-kred">
+            UNIVERSITY ARCHIVE
+          </div>
+        </article>
+
+        <!-- Press 2: The New Age -->
+        <article class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-kyellow text-ink border border-ink/15 font-mono text-[11px] font-extrabold">THE NEW AGE</span>
+              <span class="font-mono text-xs font-bold text-slateink">NATIONAL PRESS</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-3">
+              “IUB students shine at 2024 K-culture lovers’ night talent show”
+            </h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Students from King Sejong Institute Dhaka 2 and IUB won first and second prizes in dance and musical performances at the Korean Ambassador’s residence in Dhaka.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-xs font-bold text-ink">
+            TALENT SHOW WINNERS
+          </div>
+        </article>
+
+        <!-- Press 3: The Business Standard -->
+        <article class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-kred text-white font-mono text-[11px] font-bold">THE BUSINESS STANDARD</span>
+              <span class="font-mono text-xs font-bold text-slateink">NATIONAL PRESS</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-3">
+              “IUB becomes first Bangladeshi private university to receive ‘Window on Korea’ grant”
+            </h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Supported by the Government of the Republic of Korea through the National Library of Korea to establish a dedicated Korea collection at the IUB Library.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-xs font-bold text-kred">
+            NATIONAL LIBRARY GRANT
+          </div>
+        </article>
+
+        <!-- Press 4: Campus & National Press -->
+        <article class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-ink text-kyellow font-mono text-[11px] font-bold">CAMPUS &amp; NATIONAL PRESS</span>
+              <span class="font-mono text-xs font-bold text-slateink">2020 FEATURE</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-3">
+              “IUB Korean Club to organize ‘Korean Festival 2020’”
+            </h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Spotlight on the two-day flagship festival featuring authentic Korean food stalls, skincare products, and cultural exhibits at IUB.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-xs font-bold text-ink">
+            FLAGSHIP FESTIVAL
+          </div>
+        </article>
+
+        <!-- Press 5: Diplomatic News -->
+        <article class="reveal hanji-glass rounded-3xl p-7 tilt-card flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-kyellow text-ink border border-ink/15 font-mono text-[11px] font-extrabold">DIPLOMATIC NEWS</span>
+              <span class="font-mono text-xs font-bold text-slateink">AMBASSADOR VISIT</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-3">
+              “Korean Ambassador Lee Jang-keun Visits IUB Campus”
+            </h3>
+            <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+              H.E. Lee Jang-keun visited Independent University, Bangladesh to strengthen academic and cultural collaboration between IUB and leading Korean universities.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ink/10 font-mono text-xs font-bold text-kred">
+            ACADEMIC &amp; CULTURAL DIPLOMACY
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. CONNECT HUB & OFFICIAL FOOTER                                      -->
+  <!-- ===================================================================== -->
+  <section id="connect" class="py-24 hanji-surface border-t border-ink/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left 6 Columns: Official Contact Details & Campus Location -->
+        <div class="lg:col-span-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kred/10 border border-kred/30 text-kred font-mono text-xs font-extrabold uppercase mb-3">
+            <span>07 // CONNECT WITH US</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mb-4">
+            Get in <span class="text-kred">Touch</span>
+          </h2>
+          <p class="text-slateink text-base sm:text-lg leading-relaxed mb-8">
+            Connect with <strong class="text-ink">IUB Korean Club (IUB K-Club)</strong> for student membership, cultural workshops, Embassy programs, and campus activities.
+          </p>
+
+          <!-- Official Leadership Card -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ink/15 shadow-lg space-y-5">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-kred text-white font-extrabold text-xl flex items-center justify-center shadow-md">
+                RB
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xl font-extrabold text-ink">Rupa Bala</h3>
+                  <span class="korean-dojang px-2 py-0.5 rounded text-[11px]">회장</span>
+                </div>
+                <p class="text-sm font-bold text-kred">President, IUB K-Club</p>
+                <p class="text-xs text-slateink">Independent University, Bangladesh</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-ink/10 space-y-3">
+              <!-- Phone -->
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-phone text-kred"></i>
+                  <a href="tel:+8801715079133" class="font-mono text-sm sm:text-base font-extrabold text-ink hover:text-kred transition-colors">+8801715-079133</a>
+                </div>
+                <button type="button" onclick="copyText('+8801715-079133', 'Phone number copied!')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors cursor-pointer">
+                  COPY
+                </button>
+              </div>
+
+              <!-- Email -->
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-envelope text-kred"></i>
+                  <a href="mailto:rupabala16@gmail.com" class="font-mono text-sm sm:text-base font-extrabold text-ink hover:text-kred transition-colors">rupabala16@gmail.com</a>
+                </div>
+                <button type="button" onclick="copyText('rupabala16@gmail.com', 'Email address copied!')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors cursor-pointer">
+                  COPY
+                </button>
+              </div>
+
+              <!-- Official Facebook Page -->
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
+                <div class="flex items-center gap-3">
+                  <i class="fa-brands fa-facebook text-kred text-lg"></i>
+                  <a href="https://www.facebook.com/iubkclub" target="_blank" rel="noopener noreferrer" class="font-mono text-sm sm:text-base font-extrabold text-ink hover:text-kred transition-colors">facebook.com/iubkclub</a>
+                </div>
+                <a href="https://www.facebook.com/iubkclub" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-kyellow hover:bg-kred text-ink hover:text-white border border-ink/15 font-mono text-xs font-bold transition-colors">
+                  OPEN &nearr;
+                </a>
+              </div>
+
+              <!-- Campus Address -->
+              <div class="flex items-start gap-3 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
+                <i class="fa-solid fa-location-dot text-kred mt-1"></i>
+                <div>
+                  <p class="font-bold text-sm text-ink">Independent University, Bangladesh (IUB)</p>
+                  <p class="text-xs text-slateink">Plot 16, Block B, Bashundhara R/A, Dhaka, Bangladesh</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Columns: Interactive Student & Community Message Form -->
+        <div class="lg:col-span-6 reveal">
+          <form id="contact-form" class="bg-white rounded-3xl p-7 sm:p-9 border border-ink/15 shadow-lg space-y-5">
+            <div class="flex items-center justify-between border-b border-ink/10 pb-4">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Message IUB K-Club</h3>
+                <p class="font-mono text-xs text-slateink mt-0.5">DIRECT STUDENT &amp; CULTURAL INQUIRY</p>
+              </div>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs">문의</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Full Name</label>
+                <input id="sender-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink" />
+              </div>
+              <div>
+                <label for="sender-id" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">IUB Student ID / Affiliation</label>
+                <input id="sender-id" type="text" placeholder="e.g., 2410XXX or Institution" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-email" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Email Address</label>
+                <input id="sender-email" type="email" required placeholder="you@iub.edu.bd" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink" />
+              </div>
+              <div>
+                <label for="sender-topic" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Topic</label>
+                <select id="sender-topic" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink font-medium">
+                  <option value="Club Membership">Student Club Membership</option>
+                  <option value="Workshops & Film Screenings">Workshops &amp; Film Screenings</option>
+                  <option value="Cultural Exchange & Embassy Events">Cultural Exchange &amp; Embassy Events</option>
+                  <option value="Media & Press">Media &amp; Press</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-msg" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Message</label>
+              <textarea id="sender-msg" rows="4" required placeholder="How can IUB Korean Club assist you?" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-kred hover:bg-ink text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-kred/20 transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Send Message</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Footer with Crisp White Logo Sign-Off -->
+  <footer class="bg-ink text-white border-t border-ink">
+    <div class="dancheong-border-top w-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-14 flex-shrink-0 bg-white rounded-xl p-1.5">
+          <div class="kclub-logo w-full" role="img" aria-label="IUB K-Club logo"></div>
+        </div>
+        <div>
+          <p class="font-extrabold text-white text-base">IUB Korean Club (IUB K-Club)</p>
+          <p class="text-xs text-white/70">Independent University, Bangladesh &bull; Plot 16, Block B, Bashundhara R/A, Dhaka</p>
+        </div>
+      </div>
+
+      <div class="font-mono text-xs text-kyellow font-bold text-center">
+        감사합니다 &bull; CULTURE. COMMUNITY. CELEBRATION.
+      </div>
+
+      <p class="text-xs font-mono text-white/60">
+        &copy; 2026 IUB K-CLUB. ALL RIGHTS RESERVED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10 YEAR MAGAZINE PREVIEW MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="magazine-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white border-2 border-ink rounded-3xl max-w-xl w-full p-7 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeMagazineModal()" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-hanji hover:bg-kred text-ink hover:text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="inline-block px-3 py-1 rounded-full bg-kyellow text-ink font-mono text-xs font-extrabold uppercase mb-3">
+        LAUNCHED 6 AUGUST 2026 &bull; IUB AUDITORIUM
+      </span>
+      <h3 class="text-2xl font-extrabold text-ink mb-3">IUB K-Club 10 Year Magazine</h3>
+      <p class="text-ink-soft text-sm sm:text-base leading-relaxed mb-5">
+        Unveiled during <strong class="text-ink">Hamkke: Into the Wave</strong> on 6 August 2026 alongside the announcement of the <strong class="text-ink">2026–2027 Executive Board</strong>, this commemorative publication chronicles ten years of IUB K-Club (2015–2025), diplomatic collaborations with the <strong class="text-ink">Embassy of the Republic of Korea</strong>, and campus milestones at <strong class="text-ink">Independent University, Bangladesh</strong>.
+      </p>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-ink/10">
+        <a href="https://www.facebook.com/iubkclub" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-kred text-white font-mono text-xs font-bold uppercase">
+          View Launch Post &nearr;
+        </a>
+        <button type="button" onclick="closeMagazineModal()" class="px-5 py-2.5 rounded-xl bg-ink text-white font-mono text-xs font-bold uppercase cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT INTERACTIVITY                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // Laser Scroll Progress Bar & Subtle Hangul Parallax
+    const scrollLaser = document.getElementById('scroll-laser');
+    const parallaxNodes = document.querySelectorAll('.parallax-hangul');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollLaser.style.width = `${progress}%`;
+
+      parallaxNodes.forEach(node => {
+        const speed = parseFloat(node.getAttribute('data-parallax')) || 0.08;
+        node.style.transform = `translateY(${scrollTop * speed}px)`;
+      });
+    }, { passive: true });
+
+    // Mobile Menu Drawer Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileToggle.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+      });
+    });
+
+    // Scroll Reveal Observer
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Events Filter (Year Tabs + Live Search)
+    const yearFilterBtns = document.querySelectorAll('.year-filter-btn');
+    const eventCards = document.querySelectorAll('.event-card');
+    const eventSearchInput = document.getElementById('event-search');
+    const noEventsMsg = document.getElementById('no-events-msg');
+
+    let currentYearFilter = 'ALL';
+    let currentQuery = '';
+
+    function applyEventFilters() {
+      let visibleCount = 0;
+
+      eventCards.forEach(card => {
+        const cardYear = card.getAttribute('data-year');
+        const keywords = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+
+        const yearMatches = currentYearFilter === 'ALL' || cardYear === currentYearFilter;
+        const queryMatches = !currentQuery || keywords.includes(currentQuery);
+
+        if (yearMatches && queryMatches) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (visibleCount === 0) {
+        noEventsMsg.classList.remove('hidden');
+      } else {
+        noEventsMsg.classList.add('hidden');
+      }
+    }
+
+    yearFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentYearFilter = btn.getAttribute('data-year-filter');
+
+        yearFilterBtns.forEach(b => {
+          b.classList.remove('bg-ink', 'text-white');
+          b.classList.add('bg-white', 'text-ink', 'border', 'border-ink/15');
+        });
+        btn.classList.remove('bg-white', 'text-ink', 'border', 'border-ink/15');
+        btn.classList.add('bg-ink', 'text-white');
+
+        applyEventFilters();
+      });
+    });
+
+    eventSearchInput.addEventListener('input', (e) => {
+      currentQuery = e.target.value.trim().toLowerCase();
+      applyEventFilters();
+    });
+
+    function resetEventFilters() {
+      currentYearFilter = 'ALL';
+      currentQuery = '';
+      eventSearchInput.value = '';
+      yearFilterBtns.forEach((b, idx) => {
+        if (idx === 0) {
+          b.classList.remove('bg-white', 'text-ink', 'border', 'border-ink/15');
+          b.classList.add('bg-ink', 'text-white');
+        } else {
+          b.classList.remove('bg-ink', 'text-white');
+          b.classList.add('bg-white', 'text-ink', 'border', 'border-ink/15');
+        }
+      });
+      applyEventFilters();
+    }
+
+    // 10 Year Magazine Modal Controls
+    const magazineModal = document.getElementById('magazine-modal');
+
+    function openMagazineModal() {
+      magazineModal.classList.remove('hidden');
+      magazineModal.classList.add('flex');
+    }
+
+    function closeMagazineModal() {
+      magazineModal.classList.add('hidden');
+      magazineModal.classList.remove('flex');
+    }
+
+    magazineModal.addEventListener('click', (e) => {
+      if (e.target === magazineModal) closeMagazineModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !magazineModal.classList.contains('hidden')) {
+        closeMagazineModal();
+      }
+    });
+
+    // Toast Helper (Replaces alert())
+    function showKClubToast(text) {
+      const toast = document.getElementById('kclub-toast');
+      const msgEl = document.getElementById('kclub-toast-msg');
+      msgEl.textContent = text;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // One-Click Clipboard Copy (document.execCommand('copy'))
+    function copyText(value, successMsg) {
+      const helper = document.createElement('input');
+      helper.value = value;
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showKClubToast(successMsg);
+      } catch (err) {
+        showKClubToast('Could not copy automatically.');
+      }
+      document.body.removeChild(helper);
+    }
+
+    // Contact Form Submission
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      showKClubToast(`감사합니다, ${name}! Your message has been sent to IUB K-Club.`);
+      e.target.reset();
+    });
+  </script>
+<nav id="dock" aria-label="Jump to section"><a href="#hero" data-sec="hero" aria-label="Home"><i class="fa-solid fa-house"></i><span>Home</span></a><a href="#about" data-sec="about" aria-label="About"><i class="fa-solid fa-circle-info"></i><span>About</span></a><a href="#pillars" data-sec="pillars" aria-label="Pillars"><i class="fa-solid fa-landmark"></i><span>Pillars</span></a><a href="#board" data-sec="board" aria-label="Board"><i class="fa-solid fa-users"></i><span>Board</span></a><a href="#events" data-sec="events" aria-label="Events"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a><a href="#partners" data-sec="partners" aria-label="Partners"><i class="fa-solid fa-handshake"></i><span>Partners</span></a><a href="#media" data-sec="media" aria-label="Media"><i class="fa-solid fa-photo-film"></i><span>Media</span></a><a href="#connect" data-sec="connect" aria-label="Contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></nav>
+
+  <script>
+    // Modern layer: dock, spotlight, petals, Hangul click pop
+    (function () {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Dock: appears after the hero, highlights the section in view
+      const dock = document.getElementById('dock');
+      const links = [...dock.querySelectorAll('a')];
+      const toggleDock = () => dock.classList.toggle('show', window.scrollY > 320);
+      window.addEventListener('scroll', toggleDock, { passive: true }); toggleDock();
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          links.forEach(a => a.classList.toggle('active', a.dataset.sec === e.target.id));
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      links.forEach(a => { const s = document.getElementById(a.dataset.sec); if (s) spy.observe(s); });
+
+      if (reduce) return;
+
+      // Cursor spotlight (fine pointers only)
+      const glow = document.getElementById('glow');
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let x = 0, y = 0, raf = null;
+        window.addEventListener('pointermove', (e) => {
+          x = e.clientX; y = e.clientY; glow.style.opacity = 1;
+          if (!raf) raf = requestAnimationFrame(() => { glow.style.transform = `translate(${x}px, ${y}px)`; raf = null; });
+        }, { passive: true });
+        document.addEventListener('pointerleave', () => { glow.style.opacity = 0; });
+      }
+
+      // Falling petals
+      const layer = document.getElementById('petals');
+      const colors = ['rgba(245,39,30,.38)', 'rgba(255,140,150,.45)', 'rgba(229,200,0,.42)'];
+      const count = window.innerWidth < 640 ? 8 : 16;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        const s = 8 + Math.random() * 10;
+        p.className = 'petal';
+        p.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s * 1.3}px;background:${colors[i % 3]};` +
+          `animation-duration:${14 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
+        layer.appendChild(p);
+      }
+
+      // Hangul pop on click
+      const letters = ['한', '국', '클', '럽', 'ㅎ', 'ㄱ', 'ㅋ', 'ㅂ', 'ㅏ', 'ㅣ'];
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('input, textarea, select, button, #dock, #magazine-modal')) return;
+        for (let i = 0; i < 3; i++) {
+          const el = document.createElement('span');
+          el.className = 'jamo-pop';
+          el.textContent = letters[Math.floor(Math.random() * letters.length)];
+          el.style.left = (e.clientX - 12 + (i - 1) * 22) + 'px';
+          el.style.top = (e.clientY - 12) + 'px';
+          el.style.color = i % 2 ? '#E5C800' : '#F5271E';
+          el.style.setProperty('--dx', ((i - 1) * 26) + 'px');
+          el.style.setProperty('--rot', ((i - 1) * 24) + 'deg');
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1000);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
