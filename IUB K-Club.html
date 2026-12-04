@@ -2460,13 +2460,15 @@
         return `<article class="${revealCls(rid)} eb-card ${f ? 'bg-ink text-white border-2 border-ink shadow-xl' : 'hanji-glass'} rounded-3xl p-2.5 sm:p-3.5 tilt-card flex flex-col" data-reveal-id="${esc(rid)}">
           <div class="media-ph relative aspect-[4/5] rounded-2xl overflow-hidden">
             ${photoLayers(m, m.roleKo)}
-            <span class="eb-tag${f ? ' is-featured' : ''}">${num}</span>
             ${photoAdmin(m)}
           </div>
           <div class="px-1.5 sm:px-2 pt-3.5 pb-1 flex-1 flex flex-col">
-            <div class="flex flex-wrap items-center gap-2 mb-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
               <p class="font-mono text-[10px] sm:text-xs uppercase tracking-wider ${f ? 'text-kyellow' : 'text-kred'} font-bold">${esc(m.role)}</p>
-              ${m.roleKo ? `<span class="px-2 py-0.5 rounded ${f ? 'bg-kyellow text-ink' : 'bg-kred text-white'} font-korean font-black text-xs">${esc(m.roleKo)}</span>` : ''}
+              <span class="flex items-center gap-2 ml-auto">
+                ${m.roleKo ? `<span class="px-2 py-0.5 rounded ${f ? 'bg-kyellow text-ink' : 'bg-kred text-white'} font-korean font-black text-xs">${esc(m.roleKo)}</span>` : ''}
+                <span class="font-mono text-[10px] sm:text-xs font-bold ${f ? 'text-white/70' : 'text-slateink'}">${num}</span>
+              </span>
             </div>
             <h3 class="text-base sm:text-xl font-extrabold ${f ? 'text-white' : 'text-ink'} leading-snug">${esc(m.name)}</h3>
             ${(m.tagline || m.email) ? `<div class="mt-auto pt-3"><div class="pt-3 border-t ${f ? 'border-white/15 text-white/75' : 'border-ink/10 text-slateink'} flex flex-wrap items-center justify-between gap-x-2 gap-y-1 font-mono text-[10px] sm:text-[11px] font-bold">
