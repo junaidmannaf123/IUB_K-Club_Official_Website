@@ -607,8 +607,8 @@
 
     /* ---- Executive Board photos ---- */
     .eb-role {
-      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-      min-height: 2.5rem; line-height: 1rem;
+      display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+      height: 2rem; line-height: 1rem;
     }
     .eb-avatar .ph-glyph { font-size: 2.6rem; }
     .eb-avatar .ph-initials { font-size: 1.9rem; }
@@ -2451,8 +2451,16 @@
           </div>
         </div>`;
       }
-      function memberHTML(m, i) {
-        const f = m.featured, num = String(i + 1).padStart(2, '0');
+      function memberHTML(m) {
+        const f = m.featured, roleWords = m.role.trim().split(/\s+/);
+        let roleSplit = roleWords.length, closestSplit = Infinity;
+        for (let split = 1; split < roleWords.length; split++) {
+          const firstLength = roleWords.slice(0, split).join(' ').length;
+          const secondLength = roleWords.slice(split).join(' ').length;
+          const distance = Math.abs(firstLength - secondLength);
+          if (distance < closestSplit) { roleSplit = split; closestSplit = distance; }
+        }
+        const roleFirst = roleWords.slice(0, roleSplit).join(' '), roleSecond = roleWords.slice(roleSplit).join(' ');
         const rid = 'eb-' + m.id;
         return `<article class="${revealCls(rid)} eb-card ${f ? 'bg-ink text-white border-2 border-ink shadow-xl' : 'hanji-glass'} rounded-3xl p-2.5 sm:p-3.5 tilt-card flex flex-col" data-reveal-id="${esc(rid)}">
           <div class="media-ph relative aspect-[4/5] rounded-2xl overflow-hidden">
@@ -2460,13 +2468,13 @@
             ${photoAdmin(m)}
           </div>
           <div class="px-1.5 sm:px-2 pt-3.5 pb-1 flex-1 flex flex-col">
-            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 min-h-10 mb-1">
-              <p class="eb-role font-mono text-[10px] sm:text-xs uppercase tracking-wider ${f ? 'text-kyellow' : 'text-kred'} font-bold" aria-label="${esc(m.role)}" title="${esc(m.role)}">${esc(m.role)}</p>
-              <span class="flex items-center gap-2">
-                ${m.roleKo ? `<span class="px-2 py-0.5 rounded ${f ? 'bg-kyellow text-ink' : 'bg-kred text-white'} font-korean font-black text-xs">${esc(m.roleKo)}</span>` : ''}
-                <span class="font-mono text-[10px] sm:text-xs font-bold ${f ? 'text-white/70' : 'text-slateink'}">${num}</span>
+            <p class="eb-role font-mono text-[10px] sm:text-xs uppercase tracking-wider ${f ? 'text-kyellow' : 'text-kred'} font-bold" aria-label="${esc(m.role)}" title="${esc(m.role)}">
+              <span class="flex items-center justify-between gap-2">
+                <span class="min-w-0 truncate">${esc(roleFirst)}</span>
+                ${m.roleKo ? `<span class="shrink-0 px-2 py-0 rounded ${f ? 'bg-kyellow text-ink' : 'bg-kred text-white'} font-korean font-black text-xs">${esc(m.roleKo)}</span>` : ''}
               </span>
-            </div>
+              <span>${esc(roleSecond) || '&nbsp;'}</span>
+            </p>
             <h3 class="text-base sm:text-xl font-extrabold ${f ? 'text-white' : 'text-ink'} leading-snug">${esc(m.name)}</h3>
             ${(m.tagline || m.email) ? `<div class="mt-auto pt-3"><div class="pt-3 border-t ${f ? 'border-white/15 text-white/75' : 'border-ink/10 text-slateink'} flex flex-wrap items-center justify-between gap-x-2 gap-y-1 font-mono text-[10px] sm:text-[11px] font-bold">
               <span>${esc(m.tagline)}</span>
