@@ -3,23 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/png" href="IUB_K-Club_Logo_TB.png" />
-  <!-- Apply the saved / system theme before first paint (prevents a white flash in dark mode) -->
-  <script>
-    (function () {
-      var root = document.documentElement, saved = null;
-      try { saved = localStorage.getItem('kclub-theme'); } catch (e) {}
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (dark) {
-        root.classList.add('dark');
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', '#0D0D12');
-      }
-    })();
-  </script>
-  <title>IUB Korean Club (IUB K-Club) | Culture. Community. Celebration.</title>
+  <title>IUB Korean Club (IUB K-Club)</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Korean & Futuristic Geometric Typography -->
@@ -568,7 +555,7 @@
     }
 
     /* =====================================================================
-       CONTENT MANAGER: EB PHOTOS, EVENT GALLERY, MODALS, ADMIN TOOLS
+       EVENT GALLERY AND PHOTO VIEWERS
        ===================================================================== */
     /* placeholder canvas used behind every photo (shows when no photo yet) */
     .media-ph {
@@ -647,9 +634,9 @@
     }
     .event-card:hover .ev-hint, .event-card:focus-within .ev-hint { opacity: 1; transform: none; }
 
-    /* ---- Shared overlay layers (event modal, lightbox, cropper) ---- */
-    .cms-layer { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 1rem; }
-    .cms-layer.open { display: flex; }
+    /* ---- Shared overlay layers (event modal, lightbox) ---- */
+    .modal-layer { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-layer.open { display: flex; }
     #event-modal { z-index: 70; background: rgba(11, 11, 15, 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     #event-modal .em-panel {
       position: relative; width: 100%; max-width: 76rem; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
@@ -717,104 +704,6 @@
     #lb-img { max-width: 100%; max-height: calc(100vh - 8.5rem); max-height: calc(100dvh - 8.5rem); width: auto; height: auto; object-fit: contain; border-radius: .5rem; transition: opacity .3s ease; }
     #lightbox.is-single .em-nav { display: none; }
     .lb-caption { min-height: 3rem; padding: .5rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px)); text-align: center; color: rgba(255, 255, 255, 0.8); font-size: .9rem; }
-
-    /* cropper */
-    #cropper { z-index: 90; background: rgba(11, 11, 15, 0.8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-    .cr-panel { width: 100%; max-width: 26rem; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; }
-    html.dark .cr-panel { border-color: rgba(255, 255, 255, 0.18); }
-    .cr-view { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 1.25rem; overflow: hidden; background: #0B0B0F; cursor: grab; touch-action: none; }
-    .cr-view:active { cursor: grabbing; }
-    .cr-view:focus-visible { outline: 3px solid #F5271E; outline-offset: 3px; }
-    #cr-img { position: absolute; left: 0; top: 0; max-width: none !important; transform-origin: 0 0; pointer-events: none; -webkit-user-select: none; user-select: none; }
-    .cr-grid {
-      position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255, 225, 0, 0.85);
-      background-image:
-        linear-gradient(to right, transparent calc(33.33% - .5px), rgba(255,255,255,.35) calc(33.33% - .5px), rgba(255,255,255,.35) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.35) calc(66.66% - .5px), rgba(255,255,255,.35) calc(66.66% + .5px), transparent calc(66.66% + .5px)),
-        linear-gradient(to bottom, transparent calc(33.33% - .5px), rgba(255,255,255,.35) calc(33.33% - .5px), rgba(255,255,255,.35) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.35) calc(66.66% - .5px), rgba(255,255,255,.35) calc(66.66% + .5px), transparent calc(66.66% + .5px));
-    }
-
-    /* ---- Admin-only controls ---- */
-    [data-admin] { display: none !important; }
-    html.is-admin [data-admin] { display: flex !important; }
-    html.is-admin [data-admin="block"] { display: block !important; }
-    .eb-admin { position: absolute; left: .5rem; right: .5rem; bottom: .5rem; z-index: 3; gap: .35rem; justify-content: center; flex-wrap: wrap; }
-    .eb-avatar .eb-admin { left: .25rem; right: .25rem; bottom: .25rem; gap: .25rem; }
-    .eb-avatar .eb-admin .cms-btn { padding: .45rem .55rem; }
-    .eb-avatar .eb-admin .cms-btn span { display: none; }
-    .cms-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .5rem .75rem; border-radius: .65rem;
-      font: 700 11px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .04em; cursor: pointer;
-      background: #0B0B0F; color: #fff; border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s;
-    }
-    .cms-btn:hover { background: #F5271E; color: #fff; }
-    .cms-btn:focus-visible, .cms-icon:focus-visible, .em-drop:focus-visible { outline: 3px solid #F5271E; outline-offset: 2px; }
-    .cms-btn.is-light { background: #fff; color: #0B0B0F; border-color: rgba(11, 11, 15, 0.15); }
-    .cms-btn.is-light:hover { background: #FFE100; color: #0B0B0F; }
-    .cms-btn.is-danger { background: #fff; color: #D41911; border-color: rgba(212, 25, 17, 0.35); }
-    .cms-btn.is-danger:hover, .cms-btn.is-armed, .cms-icon.is-armed { background: #D41911 !important; color: #fff !important; border-color: #D41911 !important; }
-    html.dark .cms-btn.is-light, html.dark .cms-btn.is-danger { background: #262633; color: #F2EFE8; border-color: rgba(255, 255, 255, 0.16); }
-    html.dark .cms-btn.is-danger { color: #FF5047; }
-    html.dark .cms-btn.is-light:hover { background: #FFE100; color: #0B0B0F; }
-    .cms-icon {
-      width: 34px; height: 34px; display: grid; place-items: center; border-radius: .55rem; cursor: pointer; font-size: 13px;
-      background: #fff; color: #24242E; border: 1px solid rgba(11, 11, 15, 0.14); transition: background-color .2s, color .2s, border-color .2s;
-    }
-    .cms-icon:hover:not([disabled]) { background: #0B0B0F; color: #fff; }
-    .cms-icon.is-on { background: #FFE100; color: #0B0B0F; border-color: #E5C800; }
-    .cms-icon.is-danger { color: #D41911; }
-    .cms-icon[disabled] { opacity: .35; cursor: not-allowed; }
-    html.dark .cms-icon { background: #262633; color: #D3D0C8; border-color: rgba(255, 255, 255, 0.14); }
-    html.dark .cms-icon.is-on { background: #FFE100; color: #0B0B0F; }
-    .cms-label { display: block; margin-bottom: .35rem; font: 700 11px/1.2 'JetBrains Mono', monospace; text-transform: uppercase; color: #0B0B0F; }
-    html.dark .cms-label { color: #F2EFE8; }
-    .cms-input {
-      width: 100%; padding: .6rem .8rem; border-radius: .75rem; font-size: .875rem; color: #0B0B0F;
-      background: #fff; border: 1px solid rgba(11, 11, 15, 0.15); transition: border-color .2s;
-    }
-    .cms-input:focus { outline: none; border-color: #F5271E; box-shadow: 0 0 0 3px rgba(245, 39, 30, 0.15); }
-    .cms-input.is-sm { padding: .4rem .6rem; font-size: .8rem; }
-    html.dark .cms-input { background: #181821; color: #F2EFE8; border-color: rgba(255, 255, 255, 0.16); }
-    .em-drop {
-      border: 2px dashed rgba(11, 11, 15, 0.25); border-radius: 1rem; padding: 1.25rem; text-align: center; cursor: pointer;
-      background: rgba(255, 255, 255, 0.6); transition: border-color .2s, background-color .2s;
-    }
-    .em-drop:hover, .em-drop.is-over { border-color: #F5271E; background: rgba(245, 39, 30, 0.06); }
-    html.dark .em-drop { border-color: rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.03); }
-    .em-tile { display: flex; flex-direction: column; gap: .5rem; padding: .5rem; border-radius: 1rem; background: #fff; border: 1px solid rgba(11, 11, 15, 0.1); }
-    .em-tile.is-cover { border-color: #E5C800; box-shadow: 0 0 0 2px rgba(255, 225, 0, 0.6); }
-    html.dark .em-tile { background: #181821; border-color: rgba(255, 255, 255, 0.1); }
-    .em-tile-view { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: .7rem; overflow: hidden; background: #0B0B0F; cursor: zoom-in; }
-    .em-tile-view img { width: 100%; height: 100%; object-fit: cover; }
-    .cover-flag { position: absolute; top: .4rem; left: .4rem; padding: .15rem .45rem; border-radius: .4rem; background: #FFE100; color: #0B0B0F; font: 800 10px/1.3 'JetBrains Mono', monospace; text-transform: uppercase; }
-
-    /* floating content manager panel */
-    #admin-bar {
-      position: fixed; left: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 46;
-      width: min(320px, calc(100vw - 24px)); border-radius: 1.25rem; overflow: hidden; color: #fff;
-      background: #0B0B0F; border: 1px solid rgba(255, 225, 0, 0.4); box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.55);
-    }
-    #admin-bar[hidden] { display: none; }
-    .ab-head { display: flex; align-items: center; gap: .65rem; padding: .7rem .75rem; }
-    .ab-logo { flex: none; width: 34px; height: 34px; border-radius: .6rem; display: grid; place-items: center; background: #F5271E; font: 900 13px 'Noto Sans KR', sans-serif; }
-    .ab-icon { flex: none; width: 34px; height: 34px; border-radius: .6rem; display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); cursor: pointer; border: 0; color: #fff; transition: transform .25s, background-color .2s; }
-    .ab-icon:hover { background: rgba(255, 255, 255, 0.2); }
-    #admin-bar.is-collapsed .ab-icon { transform: rotate(180deg); }
-    .ab-body { padding: 0 .75rem .8rem; }
-    #admin-bar.is-collapsed .ab-body { display: none; }
-    .ab-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .6rem .5rem; border-radius: .7rem; cursor: pointer;
-      background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.1); font: 700 11px/1.2 'JetBrains Mono', monospace; text-transform: uppercase;
-      transition: background-color .2s, color .2s;
-    }
-    .ab-btn:hover:not([disabled]) { background: #F5271E; }
-    .ab-btn.is-primary { background: #FFE100; color: #0B0B0F; border-color: #FFE100; }
-    .ab-btn.is-primary:hover { background: #F5271E; color: #fff; }
-    .ab-btn[disabled] { opacity: .4; cursor: not-allowed; }
-    .ab-btn:focus-visible, .ab-icon:focus-visible { outline: 3px solid #FFE100; outline-offset: 2px; }
-    .ab-help { margin-top: .6rem; font-size: 11px; line-height: 1.45; color: rgba(255, 255, 255, 0.62); }
-    .ab-help code { color: #FFE100; }
-    #admin-bar.is-viewer .ab-admin, #admin-bar:not(.is-viewer) .ab-viewer { display: none; }
-    @media (max-width: 639px) { #admin-bar { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); } }
 
     @media (prefers-reduced-motion: reduce) {
       .media-img, .em-slide, #lb-img, .ev-hint { transition: none !important; }
@@ -1361,7 +1250,7 @@
       </div>
 
       <!-- Faculty coordinator + board cards are rendered from the content data
-           (see the IUB K-CLUB CONTENT MANAGER script at the end of the page). -->
+           in the page script at the end of the document. -->
       <div id="faculty-slot" class="mb-6"></div>
       <div id="board-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
     </div>
@@ -1792,7 +1681,6 @@
 
       <div class="text-center md:text-right">
         <p class="text-xs font-mono text-white/60">&copy; 2026 IUB K-CLUB. ALL RIGHTS RESERVED.</p>
-        <a href="#admin" class="inline-block mt-1.5 font-mono text-[10px] uppercase tracking-wider text-white/40 hover:text-kyellow transition-colors">Content manager</a>
       </div>
     </div>
   </footer>
@@ -1826,7 +1714,7 @@
   <!-- ===================================================================== -->
   <!-- EVENT DETAILS MODAL + SLIDESHOW                                        -->
   <!-- ===================================================================== -->
-  <div id="event-modal" class="cms-layer" role="dialog" aria-modal="true" aria-labelledby="em-title" aria-hidden="true">
+  <div id="event-modal" class="modal-layer" role="dialog" aria-modal="true" aria-labelledby="em-title" aria-hidden="true">
     <div class="em-panel bg-white border-2 border-ink shadow-2xl">
       <div class="sticky top-0 z-10 bg-white/85 backdrop-blur-xl border-b border-ink/10">
         <div class="dancheong-border-top w-full"></div>
@@ -1857,12 +1745,11 @@
         </div>
         <div id="em-info" class="p-5 pt-1 sm:p-7 sm:pt-2 lg:pl-3 lg:pt-6 flex flex-col"></div>
       </div>
-      <div id="em-admin" data-admin="block" class="bg-hanji border-t-2 border-dashed border-kred/40 p-5 sm:p-7"></div>
     </div>
   </div>
 
   <!-- Full-size photo viewer -->
-  <div id="lightbox" class="cms-layer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <div id="lightbox" class="modal-layer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
     <div class="lb-bar">
       <span id="lb-counter" class="font-mono text-xs font-bold text-white/80">1 / 1</span>
       <button type="button" id="lb-close" class="lb-close" aria-label="Close photo viewer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
@@ -1875,57 +1762,6 @@
     <p id="lb-caption" class="lb-caption"></p>
   </div>
 
-  <!-- Profile photo cropper (admin) -->
-  <div id="cropper" class="cms-layer" role="dialog" aria-modal="true" aria-labelledby="cr-title" aria-hidden="true">
-    <div class="cr-panel bg-white border-2 border-ink rounded-3xl p-5 sm:p-6 shadow-2xl">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="korean-dojang px-2.5 py-1 rounded text-xs whitespace-nowrap shrink-0">사진</span>
-        <div>
-          <h3 id="cr-title" class="text-lg font-extrabold text-ink">Crop profile photo</h3>
-          <p class="text-xs text-slateink">Drag to position. Zoom with the slider, mouse wheel or + / − keys.</p>
-        </div>
-      </div>
-      <div id="cr-view" class="cr-view" tabindex="0" aria-label="Crop area. Arrow keys move the photo.">
-        <img id="cr-img" alt="" draggable="false">
-        <div class="cr-grid" aria-hidden="true"></div>
-      </div>
-      <label class="flex items-center gap-3 mt-4">
-        <i class="fa-solid fa-magnifying-glass-minus text-slateink" aria-hidden="true"></i>
-        <span class="sr-only">Zoom</span>
-        <input id="cr-zoom" type="range" min="1" max="3" step="0.01" value="1" class="flex-1 accent-[#F5271E]">
-        <i class="fa-solid fa-magnifying-glass-plus text-slateink" aria-hidden="true"></i>
-      </label>
-      <div class="flex gap-2 justify-end mt-5">
-        <button type="button" id="cr-cancel" class="cms-btn is-light">Cancel</button>
-        <button type="button" id="cr-save" class="cms-btn"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Save photo</span></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating content manager (visible in admin mode, or when this browser holds unpublished edits) -->
-  <div id="admin-bar" role="region" aria-label="Content manager" hidden>
-    <div class="ab-head">
-      <span class="ab-logo" aria-hidden="true">관리</span>
-      <div class="min-w-0 flex-1">
-        <p class="font-extrabold text-sm leading-tight">Content manager</p>
-        <p id="ab-status" class="font-mono text-[10px] text-white/65 truncate">Loading…</p>
-      </div>
-      <button type="button" id="ab-collapse" class="ab-icon" aria-expanded="true" aria-controls="ab-body" aria-label="Collapse content manager"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-    </div>
-    <div id="ab-body" class="ab-body">
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" data-ab="add-event" class="ab-btn ab-admin"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add event</button>
-        <button type="button" data-ab="export" class="ab-btn is-primary ab-admin"><i class="fa-solid fa-file-export" aria-hidden="true"></i>Export</button>
-        <button type="button" data-ab="import" class="ab-btn ab-admin"><i class="fa-solid fa-file-import" aria-hidden="true"></i>Import</button>
-        <button type="button" data-ab="discard" class="ab-btn"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Discard</button>
-        <button type="button" data-ab="enter" class="ab-btn is-primary ab-viewer"><i class="fa-solid fa-pen" aria-hidden="true"></i>Edit</button>
-        <button type="button" data-ab="exit" class="ab-btn col-span-2 ab-admin"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Exit admin mode</button>
-      </div>
-      <p class="ab-help ab-admin">Uploads are resized and saved in this browser. To publish for everyone, <strong>Export</strong> <code>kclub-content.json</code> and upload it next to this page.</p>
-      <p class="ab-help ab-viewer">This browser is showing local edits that are not published yet.</p>
-    </div>
-  </div>
-
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT INTERACTIVITY                                              -->
   <!-- ===================================================================== -->
@@ -1933,15 +1769,16 @@
     // Theme (light / dark) toggle
     const themeToggle = document.getElementById('theme-toggle');
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    function readSavedTheme() { try { return localStorage.getItem('kclub-theme'); } catch (e) { return null; } }
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
     function syncThemeUi() {
       const dark = document.documentElement.classList.contains('dark');
       const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
       themeToggle.setAttribute('aria-label', label);
       themeToggle.title = label;
       if (themeMeta) themeMeta.setAttribute('content', dark ? '#0D0D12' : '#FFFFFF');
+      if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', dark ? 'dark' : 'light');
     }
-    function setTheme(mode, persist) {
+    function setTheme(mode) {
       const root = document.documentElement;
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         root.classList.add('theme-anim');
@@ -1950,16 +1787,10 @@
       }
       root.classList.toggle('dark', mode === 'dark');
       syncThemeUi();
-      if (persist) { try { localStorage.setItem('kclub-theme', mode); } catch (e) {} }
     }
     themeToggle.addEventListener('click', () => {
-      setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark', true);
+      setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
     });
-    // Follow the OS setting until the visitor picks one themselves
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-    const onSystemTheme = (e) => { if (!readSavedTheme()) setTheme(e.matches ? 'dark' : 'light', false); };
-    if (systemTheme.addEventListener) systemTheme.addEventListener('change', onSystemTheme);
-    else if (systemTheme.addListener) systemTheme.addListener(onSystemTheme);
     syncThemeUi();
 
     // Laser Scroll Progress Bar & Subtle Hangul Parallax (one update per frame)
@@ -2016,7 +1847,7 @@
 
     revealEls.forEach(el => revealObserver.observe(el));
 
-    // Events filter + gallery now live in the IUB K-CLUB CONTENT MANAGER script below.
+    // Events filter and gallery are rendered by the data script below.
 
     // 10 Year Magazine Modal Controls
     const magazineModal = document.getElementById('magazine-modal');
@@ -2130,7 +1961,7 @@
       // Hangul pop on click
       const letters = ['한', '국', '클', '럽', 'ㅎ', 'ㄱ', 'ㅋ', 'ㅂ', 'ㅏ', 'ㅣ'];
       document.addEventListener('click', (e) => {
-        if (e.target.closest('input, textarea, select, button, #dock, #magazine-modal, #event-modal, #lightbox, #cropper, #admin-bar, .event-card')) return;
+        if (e.target.closest('input, textarea, select, button, #dock, #magazine-modal, #event-modal, #lightbox, .event-card')) return;
         for (let i = 0; i < 3; i++) {
           const el = document.createElement('span');
           el.className = 'jamo-pop';
@@ -2148,29 +1979,15 @@
   </script>
   <script>
     /* =========================================================================
-       IUB K-CLUB CONTENT MANAGER
+       IUB K-CLUB BOARD AND EVENT GALLERY
        -------------------------------------------------------------------------
-       All Executive Board and event content lives in one structured object
-       (see DEFAULT_CONTENT). The page renders the board and the events gallery
-       from it, so nobody has to touch the HTML to change photos or events.
-
-       Where content comes from, in order of priority:
-         1. A local draft saved in this browser's IndexedDB (admins only create one).
-         2. kclub-content.json, placed in the same folder as this page.
-         3. DEFAULT_CONTENT below (the built-in fallback).
-
-       Admin mode: open the page with #admin at the end of the URL, or use the
-       "Content manager" link in the footer. Edits save to this browser at once.
-       Use Export to download kclub-content.json, then upload it next to this
-       page on the web host to publish the changes for every visitor.
+       Public board and event content loads from kclub-content.json when present,
+       then falls back to the built-in content below.
        ========================================================================= */
     (function () {
       'use strict';
 
       const CONTENT_URL = 'kclub-content.json';
-      const DB_NAME = 'kclub-cms', DB_STORE = 'drafts', DB_KEY = 'content';
-      const ADMIN_FLAG = 'kclub-admin', COLLAPSE_FLAG = 'kclub-admin-collapsed';
-      const IMG = { fullMax: 1600, fullQ: 0.82, thumbMax: 720, thumbQ: 0.76, avatar: 640, avatarQ: 0.86, maxBytes: 25 * 1024 * 1024 };
       const EMBASSY = 'Embassy of the Republic of Korea';
       const RESIDENCE = 'Korean Ambassador’s residence, Dhaka';
 
@@ -2239,19 +2056,15 @@
       /* ---------------- small helpers ---------------- */
       const $ = (s, r = document) => r.querySelector(s);
       const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-      const clone = o => JSON.parse(JSON.stringify(o));
       const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const uid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const toast = msg => { if (typeof showKClubToast === 'function') showKClubToast(msg); };
       const initials = n => String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 3).map(w => w[0].toUpperCase()).join('') || '?';
       const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       const parseISO = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? { y: +m[1], mo: +m[2], d: +m[3] } : null; };
       const shortDate = d => { const p = parseISO(d); return p ? `${String(p.d).padStart(2, '0')} ${MONTHS[p.mo - 1]} ${p.y}` : 'DATE TBA'; };
       const longDate = d => { const p = parseISO(d); return p ? new Date(p.y, p.mo - 1, p.d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Date to be announced'; };
       const yearOf = ev => { const p = parseISO(ev.date); return p ? String(p.y) : 'TBA'; };
-      const fmtBytes = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
-      const timeAgo = t => { if (!t) return 'just now'; const s = (Date.now() - t) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; return new Date(t).toLocaleDateString('en-GB'); };
       const paras = t => String(t || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
 
       // Image sources: optimised data URLs, http(s) links, or relative paths like images/events/x.webp
@@ -2304,94 +2117,6 @@
       }
 
       let content = normalize(DEFAULT_CONTENT);
-      let published = clone(content);
-      let publishedFromFile = false;
-      let isAdmin = false, hasDraft = false, draftSavedAt = 0;
-
-      /* ---------------- IndexedDB draft storage ---------------- */
-      function db() {
-        return new Promise((res, rej) => {
-          if (!('indexedDB' in window)) return rej(new Error('IndexedDB unavailable'));
-          const r = indexedDB.open(DB_NAME, 1);
-          r.onupgradeneeded = () => r.result.createObjectStore(DB_STORE);
-          r.onsuccess = () => res(r.result);
-          r.onerror = () => rej(r.error);
-        });
-      }
-      async function dbRun(mode, fn) {
-        const d = await db();
-        return new Promise((res, rej) => {
-          const tx = d.transaction(DB_STORE, mode); const req = fn(tx.objectStore(DB_STORE));
-          tx.oncomplete = () => { d.close(); res(req && req.result); };
-          tx.onerror = tx.onabort = () => { d.close(); rej(tx.error); };
-        });
-      }
-      const dbGet = () => dbRun('readonly', s => s.get(DB_KEY));
-      const dbPut = v => dbRun('readwrite', s => s.put(v, DB_KEY));
-      const dbDel = () => dbRun('readwrite', s => s.delete(DB_KEY));
-
-      let saveTimer = null;
-      function commit(msg) {
-        hasDraft = true; draftSavedAt = Date.now();
-        renderBoard(); renderEvents(); updateAdminBar();
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(async () => {
-          try { await dbPut({ savedAt: draftSavedAt, content }); if (msg) toast(msg); }
-          catch (err) { toast('Could not save: this browser’s storage is full or blocked.'); }
-          updateAdminBar();
-        }, 200);
-      }
-
-      /* ---------------- image processing ---------------- */
-      function checkFile(file) {
-        if (!file || !/^image\//.test(file.type)) throw new Error('Please choose an image file (JPG, PNG or WebP).');
-        if (file.size > IMG.maxBytes) throw new Error('That image is over 25 MB. Please use a smaller file.');
-      }
-      function loadImageFromFile(file) {
-        return new Promise((res, rej) => {
-          const url = URL.createObjectURL(file); const img = new Image();
-          img.onload = () => res({ img, url });
-          img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That image format could not be read here. Try JPG or PNG.')); };
-          img.src = url;
-        });
-      }
-      function encode(canvas, q) {
-        let d = canvas.toDataURL('image/webp', q);
-        if (!d.startsWith('data:image/webp')) d = canvas.toDataURL('image/jpeg', q); // older Safari cannot encode WebP
-        return d;
-      }
-      function resizeTo(img, maxDim, q) {
-        const s = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-        const w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
-        const c = document.createElement('canvas'); c.width = w; c.height = h;
-        const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h);
-        return { src: encode(c, q), w, h };
-      }
-      async function processGalleryFile(file) {
-        checkFile(file);
-        const { img, url } = await loadImageFromFile(file);
-        try {
-          const full = resizeTo(img, IMG.fullMax, IMG.fullQ), thumb = resizeTo(img, IMG.thumbMax, IMG.thumbQ);
-          return { id: uid('img'), src: full.src, thumb: thumb.src, w: full.w, h: full.h, alt: '', caption: '' };
-        } finally { URL.revokeObjectURL(url); }
-      }
-      function pickFiles(multiple, accept) {
-        return new Promise(res => {
-          const inp = document.createElement('input');
-          inp.type = 'file'; inp.accept = accept || 'image/*'; inp.multiple = !!multiple; inp.hidden = true;
-          document.body.appendChild(inp);
-          const done = files => { inp.remove(); res(multiple ? files : (files[0] || null)); };
-          inp.addEventListener('change', () => done(Array.from(inp.files || [])));
-          inp.addEventListener('cancel', () => done([]));
-          inp.click();
-        });
-      }
-      function armConfirm(btn, label) {
-        if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.classList.remove('is-armed'); return true; }
-        btn.dataset.armed = '1'; btn.classList.add('is-armed'); toast(label || 'Click again to confirm');
-        setTimeout(() => { btn.dataset.armed = ''; btn.classList.remove('is-armed'); }, 3500);
-        return false;
-      }
 
       /* ---------------- overlay layers: focus, Escape, scroll lock ---------------- */
       const layers = [];
@@ -2437,18 +2162,10 @@
         return `<span class="ph-glyph" aria-hidden="true">${esc(glyph)}</span><span class="ph-initials" aria-hidden="true">${esc(initials(p.name))}</span>` +
           (p.photo ? `<img class="media-img" src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}, ${esc(p.role)}" loading="lazy" decoding="async" width="640" height="640">` : '');
       }
-      function photoAdmin(p) {
-        const has = !!p.photo;
-        return `<div data-admin class="eb-admin">
-          <button type="button" class="cms-btn" data-photo-act="upload" data-person="${esc(p.id)}" aria-label="${has ? 'Replace' : 'Upload'} photo of ${esc(p.name)}">
-            <i class="fa-solid fa-${has ? 'arrows-rotate' : 'camera'}" aria-hidden="true"></i><span>${has ? 'Replace' : 'Upload'}</span></button>
-          ${has ? `<button type="button" class="cms-btn is-danger" data-photo-act="remove" data-person="${esc(p.id)}" aria-label="Remove photo of ${esc(p.name)}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>` : ''}
-        </div>`;
-      }
       function facultyHTML(f) {
         return `<div class="${revealCls('faculty')} eb-card bg-ink text-white rounded-3xl p-5 sm:p-8 border-2 border-ink shadow-xl tilt-card" data-reveal-id="faculty">
           <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
-            <div class="eb-avatar media-ph relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl overflow-hidden">${photoLayers(f, f.roleKo)}${photoAdmin(f)}</div>
+            <div class="eb-avatar media-ph relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl overflow-hidden">${photoLayers(f, f.roleKo)}</div>
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center gap-3 mb-2">
                 <p class="font-mono text-xs uppercase tracking-wider text-kyellow font-bold">${esc(f.role)}</p>
@@ -2475,7 +2192,6 @@
         return `<article class="${revealCls(rid)} eb-card ${f ? 'bg-ink text-white border-2 border-ink shadow-xl' : 'hanji-glass'} rounded-3xl p-2.5 sm:p-3.5 tilt-card flex flex-col" data-reveal-id="${esc(rid)}">
           <div class="media-ph relative aspect-[4/5] rounded-2xl overflow-hidden">
             ${photoLayers(m, m.roleKo)}
-            ${photoAdmin(m)}
           </div>
           <div class="px-1.5 sm:px-2 pt-3.5 pb-1 flex-1 flex flex-col">
             <p class="eb-role font-mono text-[10px] sm:text-xs uppercase tracking-wider ${f ? 'text-kyellow' : 'text-kred'} font-bold" aria-label="${esc(m.role)}" title="${esc(m.role)}">
@@ -2500,22 +2216,6 @@
         afterRender(boardSection);
         const st = $('#stat-board'); if (st) st.textContent = `${content.board.length} EB Members`;
       }
-      const findPerson = id => id === 'faculty' ? content.faculty : content.board.find(m => m.id === id);
-
-      boardSection.addEventListener('click', async e => {
-        const b = e.target.closest('[data-photo-act]');
-        if (!b || !isAdmin) return;
-        const person = findPerson(b.dataset.person); if (!person) return;
-        if (b.dataset.photoAct === 'remove') {
-          if (!armConfirm(b, `Click again to remove ${person.name}’s photo`)) return;
-          person.photo = ''; commit('Photo removed.'); return;
-        }
-        const file = await pickFiles(false); if (!file) return;
-        try {
-          const url = await Cropper.open(file); if (!url) return;
-          person.photo = url; commit(`Photo saved for ${person.name}.`);
-        } catch (err) { toast(err.message || 'Could not read that image.'); }
-      });
 
       /* ---------------- Events gallery ---------------- */
       const eventsGrid = $('#events-grid'), yearBox = $('#year-filters'), searchInput = $('#event-search'),
@@ -2561,9 +2261,6 @@
                 <div class="flex flex-wrap items-center gap-2">${postLinks(ev)}</div>
                 ${ev.tag ? `<span class="font-mono text-[10px] text-slateink">${esc(ev.tag)}</span>` : ''}
               </div>
-              <div data-admin class="card-front mt-3">
-                <button type="button" class="cms-btn w-full" data-manage-event="${esc(ev.id)}"><i class="fa-solid fa-images" aria-hidden="true"></i><span>Manage photos &amp; details</span></button>
-              </div>
             </div>
           </div>
         </article>`;
@@ -2603,7 +2300,6 @@
       });
       searchInput.addEventListener('input', () => { query = searchInput.value.trim().toLowerCase(); applyEventFilters(); });
       eventsGrid.addEventListener('click', e => {
-        const m = e.target.closest('[data-manage-event]'); if (m) { openEvent(m.dataset.manageEvent, { edit: true }); return; }
         const o = e.target.closest('[data-open-event]'); if (o) openEvent(o.dataset.openEvent);
       });
 
@@ -2611,20 +2307,19 @@
       const em = { el: $('#event-modal'), id: null, idx: 0, front: 0, token: 0 };
       const emPanel = $('.em-panel', em.el), emStage = $('#em-stage'), emSlides = $$('.em-slide', emStage), emBg = $('#em-bg'),
             emCounter = $('#em-counter'), emCaption = $('#em-caption'), emThumbs = $('#em-thumbs'), emInfo = $('#em-info'),
-            emAdmin = $('#em-admin'), emLabel = $('#em-label');
+            emLabel = $('#em-label');
       const currentEvent = () => content.events.find(e => e.id === em.id) || null;
       const altFor = (ev, im, i) => im.alt || im.caption || `${ev.title}: photo ${i + 1} of ${ev.images.length}`;
 
-      function openEvent(id, opts = {}) {
+      function openEvent(id) {
         const ev = content.events.find(e => e.id === id); if (!ev) return;
         em.id = id;
         emSlides.forEach(s => { s.classList.remove('is-on'); s.removeAttribute('src'); });
         renderModal(ev);
         const coverIdx = Math.max(0, ev.images.findIndex(i => i.id === ev.coverId));
-        showSlide(opts.idx != null ? opts.idx : coverIdx);
+        showSlide(coverIdx);
         if (!em.el.classList.contains('open')) openLayer(em.el, closeEvent);
         emPanel.scrollTop = 0;
-        if (opts.edit && isAdmin) requestAnimationFrame(() => emAdmin.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }));
         $('#em-close').focus({ preventScroll: true });
       }
       function closeEvent() {
@@ -2634,7 +2329,7 @@
       function renderModal(ev) {
         const pos = sortedEvents().indexOf(ev) + 1;
         emLabel.textContent = `Event ${String(pos).padStart(2, '0')} // ${yearOf(ev)} archive`;
-        renderInfo(ev); renderThumbs(ev); renderAdminEditor(ev);
+        renderInfo(ev); renderThumbs(ev);
       }
       function renderInfo(ev) {
         const n = ev.images.length;
@@ -2744,252 +2439,6 @@
       });
       addSwipe(lb.stage, d => showSlide(em.idx + d));
 
-      /* ---------------- Profile photo cropper ---------------- */
-      const Cropper = (() => {
-        const el = $('#cropper'), view = $('#cr-view'), img = $('#cr-img'), zoom = $('#cr-zoom');
-        let s = null, resolve = null, drag = null;
-        const size = () => view.clientWidth;
-        const paint = () => { img.style.transform = `translate3d(${s.tx}px, ${s.ty}px, 0) scale(${s.scale})`; };
-        function clamp() { const v = size(); s.tx = Math.min(0, Math.max(v - s.w * s.scale, s.tx)); s.ty = Math.min(0, Math.max(v - s.h * s.scale, s.ty)); }
-        function fit(keepCenter) {
-          const v = size(); let cx = s.w / 2, cy = s.h / 2;
-          if (keepCenter && s.scale) { cx = (s.lastV / 2 - s.tx) / s.scale; cy = (s.lastV / 2 - s.ty) / s.scale; }
-          s.base = Math.max(v / s.w, v / s.h); s.scale = s.base * s.zoom; s.tx = v / 2 - cx * s.scale; s.ty = v / 2 - cy * s.scale; s.lastV = v;
-          clamp(); paint();
-        }
-        function setZoom(z) {
-          z = Math.min(3, Math.max(1, z));
-          const v = size(), cx = (v / 2 - s.tx) / s.scale, cy = (v / 2 - s.ty) / s.scale;
-          s.zoom = z; s.scale = s.base * z; s.tx = v / 2 - cx * s.scale; s.ty = v / 2 - cy * s.scale;
-          clamp(); paint(); zoom.value = z;
-        }
-        view.addEventListener('pointerdown', e => { if (!s) return; drag = { x: e.clientX, y: e.clientY, tx: s.tx, ty: s.ty }; view.setPointerCapture(e.pointerId); });
-        view.addEventListener('pointermove', e => { if (!drag || !s) return; s.tx = drag.tx + (e.clientX - drag.x); s.ty = drag.ty + (e.clientY - drag.y); clamp(); paint(); });
-        ['pointerup', 'pointercancel'].forEach(t => view.addEventListener(t, () => { drag = null; }));
-        view.addEventListener('wheel', e => { if (!s) return; e.preventDefault(); setZoom(s.zoom - e.deltaY * 0.0015); }, { passive: false });
-        view.addEventListener('keydown', e => {
-          if (!s) return;
-          const k = { ArrowLeft: [12, 0], ArrowRight: [-12, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[e.key];
-          if (k) { e.preventDefault(); s.tx += k[0]; s.ty += k[1]; clamp(); paint(); }
-          if (e.key === '+' || e.key === '=') setZoom(s.zoom + 0.1);
-          if (e.key === '-') setZoom(s.zoom - 0.1);
-        });
-        zoom.addEventListener('input', () => { if (s) setZoom(parseFloat(zoom.value)); });
-        window.addEventListener('resize', () => { if (s && el.classList.contains('open')) fit(true); });
-        function finish(result) {
-          if (!s) return;
-          closeLayer(el); URL.revokeObjectURL(s.url); img.removeAttribute('src'); s = null;
-          const r = resolve; resolve = null; if (r) r(result);
-        }
-        $('#cr-cancel').addEventListener('click', () => finish(null));
-        $('#cr-save').addEventListener('click', () => {
-          if (!s) return;
-          const v = size(), out = IMG.avatar, ss = v / s.scale;
-          const c = document.createElement('canvas'); c.width = c.height = out;
-          const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
-          x.drawImage(s.source, -s.tx / s.scale, -s.ty / s.scale, ss, ss, 0, 0, out, out);
-          finish(encode(c, IMG.avatarQ));
-        });
-        async function open(file) {
-          checkFile(file);
-          const { img: source, url } = await loadImageFromFile(file);
-          s = { source, url, w: source.naturalWidth, h: source.naturalHeight, zoom: 1, scale: 0 };
-          img.src = url; img.style.width = s.w + 'px'; img.style.height = s.h + 'px'; zoom.value = 1;
-          openLayer(el, () => finish(null));
-          fit(false); view.focus();
-          return new Promise(r => { resolve = r; });
-        }
-        return { open };
-      })();
-
-      /* ---------------- Event editor (admin, inside the modal) ---------------- */
-      function renderAdminEditor(ev) {
-        if (!isAdmin) { emAdmin.innerHTML = ''; return; }
-        const n = ev.images.length;
-        const input = (name, label, value, opts = {}) => `<label class="block ${opts.wide ? 'sm:col-span-2' : ''}"><span class="cms-label">${label}</span>
-          <input name="${name}" type="${opts.type || 'text'}" value="${esc(value)}" ${opts.req ? 'required' : ''} placeholder="${esc(opts.ph || '')}" class="cms-input"></label>`;
-        const area = (name, label, value, rows, ph) => `<label class="block sm:col-span-2"><span class="cms-label">${label}</span>
-          <textarea name="${name}" rows="${rows}" placeholder="${esc(ph || '')}" class="cms-input">${esc(value)}</textarea></label>`;
-        const tiles = ev.images.map((im, i) => {
-          const cov = im.id === ev.coverId;
-          return `<li class="em-tile${cov ? ' is-cover' : ''}" data-img="${esc(im.id)}">
-            <button type="button" class="em-tile-view" data-t="view" aria-label="Preview photo ${i + 1}"><img src="${esc(im.thumb || im.src)}" alt="" loading="lazy" decoding="async">${cov ? '<span class="cover-flag">&#9733; Cover</span>' : ''}</button>
-            <input type="text" class="cms-input is-sm" data-t="caption" value="${esc(im.caption)}" maxlength="200" placeholder="Caption / alt text" aria-label="Caption for photo ${i + 1}">
-            <div class="flex flex-wrap gap-1">
-              <button type="button" class="cms-icon${cov ? ' is-on' : ''}" data-t="cover" aria-pressed="${cov}" title="Use as cover" aria-label="Use photo ${i + 1} as the cover"><i class="fa-solid fa-star" aria-hidden="true"></i></button>
-              <button type="button" class="cms-icon" data-t="left" ${i === 0 ? 'disabled' : ''} title="Move earlier" aria-label="Move photo ${i + 1} earlier"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-              <button type="button" class="cms-icon" data-t="right" ${i === n - 1 ? 'disabled' : ''} title="Move later" aria-label="Move photo ${i + 1} later"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-              <button type="button" class="cms-icon" data-t="replace" title="Replace image" aria-label="Replace photo ${i + 1}"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></button>
-              <button type="button" class="cms-icon is-danger" data-t="delete" title="Delete" aria-label="Delete photo ${i + 1}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
-            </div>
-          </li>`;
-        }).join('');
-        emAdmin.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div class="flex items-center gap-3">
-              <span class="korean-dojang px-2.5 py-1 rounded text-xs whitespace-nowrap shrink-0">관리</span>
-              <div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-ink">Manage this event</h3>
-                <p class="font-mono text-[11px] text-slateink">Saved in this browser. Use Export in the content manager to publish.</p>
-              </div>
-            </div>
-            <button type="button" class="cms-btn is-danger" data-em-act="delete-event"><i class="fa-solid fa-trash" aria-hidden="true"></i><span>Delete event</span></button>
-          </div>
-          <div class="grid lg:grid-cols-[1.3fr_1fr] gap-7">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <h4 class="font-extrabold text-ink">Photos <span class="font-mono text-xs text-slateink">(${n})</span></h4>
-                <button type="button" class="cms-btn" data-em-act="upload"><i class="fa-solid fa-upload" aria-hidden="true"></i><span>Upload photos</span></button>
-              </div>
-              <div class="em-drop" data-em-act="upload" role="button" tabindex="0" aria-label="Upload photos. Drop image files here or press Enter to choose files.">
-                <i class="fa-solid fa-cloud-arrow-up text-2xl text-kred" aria-hidden="true"></i>
-                <p class="font-bold text-sm text-ink mt-2">Drop photos here or click to choose</p>
-                <p class="text-xs text-slateink mt-1">JPG, PNG or WebP. Several at once is fine. Each is resized to 1600px WebP with a small thumbnail. The &#9733; photo is the card cover.</p>
-              </div>
-              <form class="flex gap-2 mt-3" data-em-form="url">
-                <input type="text" name="url" class="cms-input" placeholder="…or add by URL / path, e.g. images/events/kimchi-01.webp" aria-label="Image URL or path">
-                <button type="submit" class="cms-btn shrink-0">Add</button>
-              </form>
-              <ul class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">${tiles || '<li class="col-span-full text-sm text-slateink">No photos yet. The card shows a styled placeholder until you add one.</li>'}</ul>
-            </div>
-            <form data-em-form="details" class="grid sm:grid-cols-2 gap-3.5 content-start">
-              <h4 class="sm:col-span-2 font-extrabold text-ink">Event details</h4>
-              ${input('title', 'Title', ev.title, { wide: true, req: true })}
-              ${input('date', 'Date', ev.date, { type: 'date', req: true })}
-              ${input('category', 'Category', ev.category, { ph: 'e.g. Culinary' })}
-              ${input('venue', 'Venue', ev.venue, { wide: true, ph: 'e.g. IUB Auditorium' })}
-              ${input('hosts', 'With / partners', ev.hosts, { wide: true, ph: 'e.g. Embassy of the Republic of Korea' })}
-              ${area('summary', 'Card summary', ev.summary, 3, 'One or two sentences shown on the card')}
-              ${area('description', 'Full description (optional)', ev.description, 5, 'Shown in the pop-up. Leave empty to reuse the summary. Blank line = new paragraph.')}
-              ${area('posts', 'Post links', ev.posts.map(p => p.label === 'View Post' ? p.url : `${p.label} | ${p.url}`).join('\n'), 3, 'One per line: https://… or Label | https://…')}
-              ${input('badge', 'Badge', ev.badge, { ph: 'e.g. Flagship' })}
-              ${input('tag', 'Hashtag', ev.tag, { ph: '#HAMKKE' })}
-              ${input('glyph', 'Placeholder Hangul', ev.glyph, { ph: 'e.g. 축제' })}
-              <label class="block"><span class="cms-label">Card highlight</span>
-                <select name="accent" class="cms-input">
-                  <option value="" ${!ev.accent ? 'selected' : ''}>None</option>
-                  <option value="gold" ${ev.accent === 'gold' ? 'selected' : ''}>Gold border</option>
-                  <option value="red" ${ev.accent === 'red' ? 'selected' : ''}>Red border</option>
-                </select></label>
-              ${input('keywords', 'Search keywords', ev.keywords, { wide: true, ph: 'extra words people might search for' })}
-              <button type="submit" class="cms-btn sm:col-span-2 py-3"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>Save details</span></button>
-            </form>
-          </div>`;
-      }
-      function refreshModal(ev, focusSel) {
-        if (currentEvent() !== ev) return;
-        const keep = em.idx;
-        renderModal(ev);
-        showSlide(Math.min(keep, Math.max(0, ev.images.length - 1)));
-        if (focusSel) { const f = emAdmin.querySelector(focusSel); if (f && !f.disabled) f.focus({ preventScroll: true }); }
-      }
-      let busy = false;
-      async function addFiles(ev, files) {
-        if (busy) { toast('Still processing the previous upload…'); return; }
-        busy = true;
-        toast(`Optimising ${files.length} photo${files.length > 1 ? 's' : ''}…`);
-        const added = []; let failed = 0;
-        for (const f of files) { try { added.push(await processGalleryFile(f)); } catch (err) { failed++; } }
-        busy = false;
-        if (!added.length) { toast('Those files could not be read as images.'); return; }
-        const first = ev.images.length;
-        ev.images.push(...added);
-        if (!ev.coverId) ev.coverId = added[0].id;
-        commit(`${added.length} photo${added.length > 1 ? 's' : ''} added${failed ? `, ${failed} skipped` : ''}.`);
-        if (currentEvent() === ev) { renderModal(ev); showSlide(first); }
-      }
-      emAdmin.addEventListener('click', async e => {
-        const ev = currentEvent(); if (!ev || !isAdmin) return;
-        const act = e.target.closest('[data-em-act]');
-        if (act) {
-          if (act.dataset.emAct === 'upload') { const files = await pickFiles(true); if (files.length) await addFiles(ev, files); }
-          if (act.dataset.emAct === 'delete-event') {
-            if (!armConfirm(act, 'Click Delete event again to remove this event')) return;
-            content.events = content.events.filter(x => x !== ev); closeEvent(); commit('Event deleted.');
-          }
-          return;
-        }
-        const t = e.target.closest('[data-t]');
-        if (!t || t.dataset.t === 'caption') return;
-        const li = t.closest('[data-img]'); if (!li) return;
-        const idx = ev.images.findIndex(im => im.id === li.dataset.img); if (idx < 0) return;
-        const im = ev.images[idx]; let msg = '';
-        switch (t.dataset.t) {
-          case 'view': showSlide(idx); emStage.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); return;
-          case 'cover': ev.coverId = im.id; msg = 'Cover photo updated.'; break;
-          case 'left': if (idx > 0) { ev.images.splice(idx - 1, 0, ev.images.splice(idx, 1)[0]); em.idx = idx - 1; } break;
-          case 'right': if (idx < ev.images.length - 1) { ev.images.splice(idx + 1, 0, ev.images.splice(idx, 1)[0]); em.idx = idx + 1; } break;
-          case 'replace': {
-            const f = await pickFiles(false); if (!f) return;
-            try { toast('Optimising photo…'); const fresh = await processGalleryFile(f); Object.assign(im, { src: fresh.src, thumb: fresh.thumb, w: fresh.w, h: fresh.h }); msg = 'Photo replaced.'; }
-            catch (err) { toast(err.message); return; }
-            em.idx = idx; emSlides.forEach(s => s.classList.remove('is-on'));
-            break;
-          }
-          case 'delete':
-            if (!armConfirm(t, 'Click the bin again to delete this photo')) return;
-            ev.images.splice(idx, 1);
-            if (ev.coverId === im.id) ev.coverId = ev.images[0] ? ev.images[0].id : null;
-            msg = 'Photo deleted.'; break;
-          default: return;
-        }
-        commit(msg);
-        refreshModal(ev, t.dataset.t === 'delete' ? '[data-em-act="upload"]' : `[data-img="${im.id}"] [data-t="${t.dataset.t}"]`);
-      });
-      emAdmin.addEventListener('change', e => {
-        const inp = e.target.closest('[data-t="caption"]'); if (!inp) return;
-        const ev = currentEvent(), li = inp.closest('[data-img]');
-        const idx = ev ? ev.images.findIndex(im => im.id === li.dataset.img) : -1; if (idx < 0) return;
-        ev.images[idx].caption = inp.value.trim().slice(0, 200);
-        commit('Caption saved.');
-        if (em.idx === idx) { emCaption.textContent = ev.images[idx].caption; syncLightbox(); }
-      });
-      emAdmin.addEventListener('submit', e => {
-        e.preventDefault();
-        const ev = currentEvent(); if (!ev) return;
-        const form = e.target, fd = new FormData(form);
-        if (form.dataset.emForm === 'url') {
-          const u = safeImg(fd.get('url'));
-          if (!u) { toast('Enter an https:// image link or a relative path such as images/events/photo.webp'); return; }
-          ev.images.push({ id: uid('img'), src: u, thumb: u, alt: '', caption: '', w: 0, h: 0 });
-          if (!ev.coverId) ev.coverId = ev.images[0].id;
-          commit('Image link added.'); refreshModal(ev); showSlide(ev.images.length - 1); return;
-        }
-        const get = k => String(fd.get(k) || '').trim();
-        if (!get('title')) { toast('The event needs a title.'); return; }
-        if (!parseISO(get('date'))) { toast('Please pick a valid date.'); return; }
-        let bad = 0;
-        const posts = get('posts').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
-          const bar = l.lastIndexOf('|');
-          const label = bar > -1 ? l.slice(0, bar).trim() : 'View Post', url = safeLink(bar > -1 ? l.slice(bar + 1) : l);
-          if (!url) bad++;
-          return { label: label || 'View Post', url };
-        }).filter(p => p.url);
-        Object.assign(ev, {
-          title: get('title'), date: get('date'), category: get('category'), venue: get('venue'), hosts: get('hosts'),
-          summary: get('summary'), description: get('description'), posts, badge: get('badge'), tag: get('tag'),
-          glyph: get('glyph'), accent: ['gold', 'red'].includes(get('accent')) ? get('accent') : '', keywords: get('keywords')
-        });
-        commit(bad ? `Details saved. ${bad} link${bad > 1 ? 's were' : ' was'} not a valid https:// address and got skipped.` : 'Event details saved.');
-        refreshModal(ev);
-      });
-      emAdmin.addEventListener('keydown', e => {
-        const z = e.target.closest('.em-drop');
-        if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); z.click(); }
-      });
-      emAdmin.addEventListener('dragover', e => { const z = e.target.closest('.em-drop'); if (!z) return; e.preventDefault(); z.classList.add('is-over'); });
-      emAdmin.addEventListener('dragleave', e => { const z = e.target.closest('.em-drop'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('is-over'); });
-      emAdmin.addEventListener('drop', async e => {
-        const z = e.target.closest('.em-drop'); if (!z) return;
-        e.preventDefault(); z.classList.remove('is-over');
-        const files = Array.from(e.dataTransfer.files || []).filter(f => /^image\//.test(f.type));
-        if (files.length) await addFiles(currentEvent(), files); else toast('Drop image files (JPG, PNG or WebP).');
-      });
-      // stop a missed drop from navigating away while editing
-      ['dragover', 'drop'].forEach(t => window.addEventListener(t, e => {
-        if (isAdmin && e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files') && !e.target.closest('.em-drop')) e.preventDefault();
-      }));
-
       /* ---------------- Keyboard: Escape, arrows, focus trap ---------------- */
       document.addEventListener('keydown', e => {
         if (!layers.length) return;
@@ -3002,96 +2451,21 @@
         }
       });
 
-      /* ---------------- Admin mode + content manager panel ---------------- */
-      const bar = $('#admin-bar');
-      function setAdmin(on) {
-        isAdmin = on;
-        document.documentElement.classList.toggle('is-admin', on);
-        try { if (on) sessionStorage.setItem(ADMIN_FLAG, '1'); else sessionStorage.removeItem(ADMIN_FLAG); } catch (e) {}
-        if (on && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-        updateAdminBar();
-        const ev = currentEvent(); if (ev) refreshModal(ev);
-      }
-      function updateAdminBar() {
-        bar.hidden = !isAdmin && !hasDraft;
-        bar.classList.toggle('is-viewer', !isAdmin);
-        $('#ab-status').textContent = hasDraft ? `Unpublished local edits · saved ${timeAgo(draftSavedAt)}`
-          : publishedFromFile ? `Showing published ${CONTENT_URL}` : 'Showing built-in content';
-        $('[data-ab="discard"]', bar).disabled = !hasDraft;
-      }
-      function setCollapsed(c) {
-        bar.classList.toggle('is-collapsed', c);
-        const b = $('#ab-collapse'); b.setAttribute('aria-expanded', String(!c)); b.setAttribute('aria-label', c ? 'Expand content manager' : 'Collapse content manager');
-        try { sessionStorage.setItem(COLLAPSE_FLAG, c ? '1' : ''); } catch (e) {}
-      }
-      $('#ab-collapse').addEventListener('click', () => setCollapsed(!bar.classList.contains('is-collapsed')));
-      function exportJSON() {
-        const blob = new Blob([JSON.stringify(Object.assign({ exportedAt: new Date().toISOString() }, content), null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = CONTENT_URL;
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        toast(`Exported ${CONTENT_URL} (${fmtBytes(blob.size)}). Upload it next to this page to publish.`);
-      }
-      async function importJSON() {
-        const f = await pickFiles(false, 'application/json,.json'); if (!f) return;
-        try {
-          const data = normalize(JSON.parse(await f.text()));
-          if (!data.events.length && !data.board.length) throw new Error('empty');
-          content = data; if (em.id && !currentEvent()) closeEvent();
-          commit(`Imported ${data.events.length} events and ${data.board.length} board members.`);
-          const ev = currentEvent(); if (ev) refreshModal(ev);
-        } catch (err) { toast('That file is not a valid K-Club content export.'); }
-      }
-      bar.addEventListener('click', async e => {
-        const b = e.target.closest('[data-ab]'); if (!b) return;
-        switch (b.dataset.ab) {
-          case 'enter': setAdmin(true); toast('Admin mode on.'); break;
-          case 'exit': setAdmin(false); toast('Admin mode off. Your local edits are still saved here.'); break;
-          case 'export': exportJSON(); break;
-          case 'import': importJSON(); break;
-          case 'add-event': {
-            const d = new Date(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-            const ev = normalize({ events: [{ id: uid('ev'), date: iso, title: 'New event', category: 'Event', glyph: '행사', summary: 'A short summary for the card.' }] }).events[0];
-            content.events.push(ev); window.resetEventFilters(); commit('Event added. Fill in the details and upload photos.');
-            openEvent(ev.id, { edit: true }); break;
-          }
-          case 'discard':
-            if (!hasDraft || !armConfirm(b, 'Click Discard again to drop all local edits')) return;
-            try { await dbDel(); } catch (err) {}
-            clearTimeout(saveTimer);
-            content = clone(published); hasDraft = false; draftSavedAt = 0;
-            if (em.id && !currentEvent()) closeEvent();
-            renderBoard(); renderEvents(); updateAdminBar(); { const ev = currentEvent(); if (ev) refreshModal(ev); }
-            toast('Local edits discarded.'); break;
-        }
-      });
-      function checkHash() {
-        if (location.hash !== '#admin') return;
-        history.replaceState(null, '', location.pathname + location.search);
-        if (!isAdmin) { setAdmin(true); setCollapsed(false); toast('Admin mode on. Edits save in this browser.'); }
-      }
-      window.addEventListener('hashchange', checkHash);
-
-      /* ---------------- boot ---------------- */
+      /* ---------------- public content boot ---------------- */
       async function boot() {
-        try { isAdmin = sessionStorage.getItem(ADMIN_FLAG) === '1'; if (sessionStorage.getItem(COLLAPSE_FLAG) === '1') setCollapsed(true); } catch (e) {}
-        document.documentElement.classList.toggle('is-admin', isAdmin);
-        renderBoard(); renderEvents(); updateAdminBar(); checkHash();
-        let changed = false;
-        if (location.protocol !== 'file:') {
-          try {
-            const r = await fetch(CONTENT_URL, { cache: 'no-cache' });
-            if (r.ok) {
-              const data = normalize(await r.json());
-              if (data.events.length || data.board.length) { content = data; published = clone(data); publishedFromFile = true; changed = true; }
-            }
-          } catch (e) { /* no published file yet: keep built-in content */ }
-        }
+        renderBoard();
+        renderEvents();
+        if (location.protocol === 'file:') return;
         try {
-          const d = await dbGet();
-          if (d && d.content) { content = normalize(d.content); hasDraft = true; draftSavedAt = d.savedAt || 0; changed = true; }
-        } catch (e) { /* storage unavailable (private mode etc.) */ }
-        if (changed) { renderBoard(); renderEvents(); }
-        updateAdminBar();
+          const response = await fetch(CONTENT_URL, { cache: 'no-cache' });
+          if (!response.ok) return;
+          const data = normalize(await response.json());
+          if (data.events.length || data.board.length) {
+            content = data;
+            renderBoard();
+            renderEvents();
+          }
+        } catch (error) { /* no published file yet: keep built-in content */ }
       }
       boot();
     })();
