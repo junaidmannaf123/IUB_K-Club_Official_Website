@@ -606,13 +606,10 @@
     .chip-dark { background: rgba(11, 11, 15, 0.72); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
     /* ---- Executive Board photos ---- */
-    .eb-tag {
-      position: absolute; top: .55rem; right: .55rem; z-index: 2; padding: .18rem .5rem; border-radius: .4rem;
-      font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 11px; letter-spacing: -.01em;
-      background: rgba(255, 255, 255, 0.93); color: #F5271E; border: 1.5px solid rgba(245, 39, 30, 0.8);
-      box-shadow: 0 4px 12px -4px rgba(11, 11, 15, 0.25);
+    .eb-role {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+      min-height: 2.5rem; line-height: 1rem;
     }
-    .eb-tag.is-featured { background: #FFE100; color: #0B0B0F; border-color: rgba(11, 11, 15, 0.15); }
     .eb-avatar .ph-glyph { font-size: 2.6rem; }
     .eb-avatar .ph-initials { font-size: 1.9rem; }
 
@@ -2463,9 +2460,9 @@
             ${photoAdmin(m)}
           </div>
           <div class="px-1.5 sm:px-2 pt-3.5 pb-1 flex-1 flex flex-col">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <p class="font-mono text-[10px] sm:text-xs uppercase tracking-wider ${f ? 'text-kyellow' : 'text-kred'} font-bold">${esc(m.role)}</p>
-              <span class="flex items-center gap-2 ml-auto">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 min-h-10 mb-1">
+              <p class="eb-role font-mono text-[10px] sm:text-xs uppercase tracking-wider ${f ? 'text-kyellow' : 'text-kred'} font-bold" aria-label="${esc(m.role)}" title="${esc(m.role)}">${esc(m.role)}</p>
+              <span class="flex items-center gap-2">
                 ${m.roleKo ? `<span class="px-2 py-0.5 rounded ${f ? 'bg-kyellow text-ink' : 'bg-kred text-white'} font-korean font-black text-xs">${esc(m.roleKo)}</span>` : ''}
                 <span class="font-mono text-[10px] sm:text-xs font-bold ${f ? 'text-white/70' : 'text-slateink'}">${num}</span>
               </span>
