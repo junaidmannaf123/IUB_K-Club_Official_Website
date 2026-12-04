@@ -2175,16 +2175,16 @@
           email: 'raiyana@iub.edu.bd', photo: ''
         },
         board: [
-          { id: 'rupa-bala', name: 'Rupa Bala', role: 'President', roleKo: '회장', tagline: 'EB BOARD 2026–2027', email: 'rupabala16@gmail.com', featured: true, photo: '' },
-          { id: 'afrin-neera', name: 'Afrin Neera', role: 'General Secretary', roleKo: '총무', tagline: 'OPERATIONS & GOVERNANCE', photo: '' },
-          { id: 'rufaida-sarwar', name: 'Rufaida Sarwar', role: 'Head of Digital Media', roleKo: '미디어', tagline: 'DIGITAL CONTENT & ARCHIVES', photo: '' },
-          { id: 'sadnan-yasar-tanvir', name: 'Sadnan Yasar Tanvir', role: 'Event Manager', roleKo: '기획', tagline: 'SHOWCASES & WORKSHOPS', photo: '' },
-          { id: 'junaid-mannaf', name: 'Junaid Mannaf', role: 'Creative Director', roleKo: '디자인', tagline: 'VISUAL IDENTITY & DESIGN', photo: '' },
-          { id: 'rishad-amin', name: 'Rishad Amin', role: 'Logistic Secretary', roleKo: '물류', tagline: 'STAGE & CAMPUS LOGISTICS', photo: '' },
-          { id: 'ishrat-jahan-aurpy', name: 'Ishrat Jahan Aurpy', role: 'Head of Decor', roleKo: '장식', tagline: 'EXHIBITION & VENUE AESTHETICS', photo: '' },
-          { id: 'nadia-islam', name: 'Nadia Islam', role: 'PR Secretary', roleKo: '홍보', tagline: 'PUBLIC RELATIONS & OUTREACH', photo: '' },
-          { id: 'anika-tabassum-shimu', name: 'Anika Tabassum Shimu', role: 'Performing Arts Director', roleKo: '공연', tagline: 'K-POP & CULTURAL PERFORMANCES', photo: '' },
-          { id: 'elma-yeashra-ahmed', name: 'Elma Yeashra Ahmed', role: 'Treasurer', roleKo: '재무', tagline: 'FINANCE & BUDGETING', photo: '' }
+          { id: 'rupa-bala', name: 'Rupa Bala', role: 'President', roleKo: '회장', tagline: 'EB BOARD 2026–2027', email: 'rupabala16@gmail.com', featured: true, photo: 'IUB K-CLUB Executive Panel 2026-2027/1- Rupa Bala - President.png' },
+          { id: 'afrin-neera', name: 'Afrin Neera', role: 'General Secretary', roleKo: '총무', tagline: 'OPERATIONS & GOVERNANCE', photo: 'IUB K-CLUB Executive Panel 2026-2027/2 - Afrin Neera - GS.png' },
+          { id: 'rufaida-sarwar', name: 'Rufaida Sarwar', role: 'Head of Digital Media', roleKo: '미디어', tagline: 'DIGITAL CONTENT & ARCHIVES', photo: 'IUB K-CLUB Executive Panel 2026-2027/7 - Rufaida - Digital Head.png' },
+          { id: 'sadnan-yasar-tanvir', name: 'Sadnan Yasar Tanvir', role: 'Event Manager', roleKo: '기획', tagline: 'SHOWCASES & WORKSHOPS', photo: 'IUB K-CLUB Executive Panel 2026-2027/5 - Sadnan - Event.png' },
+          { id: 'junaid-mannaf', name: 'Junaid Mannaf', role: 'Creative Director', roleKo: '디자인', tagline: 'VISUAL IDENTITY & DESIGN', photo: 'IUB K-CLUB Executive Panel 2026-2027/4 - Junaid - Creative Director.png' },
+          { id: 'rishad-amin', name: 'Rishad Amin', role: 'Logistic Secretary', roleKo: '물류', tagline: 'STAGE & CAMPUS LOGISTICS', photo: 'IUB K-CLUB Executive Panel 2026-2027/10 - Rishad - Logistic.png' },
+          { id: 'ishrat-jahan-aurpy', name: 'Ishrat Jahan Aurpy', role: 'Head of Decor', roleKo: '장식', tagline: 'EXHIBITION & VENUE AESTHETICS', photo: 'IUB K-CLUB Executive Panel 2026-2027/6 - Aurpy - Decor Head.png' },
+          { id: 'nadia-islam', name: 'Nadia Islam', role: 'PR Secretary', roleKo: '홍보', tagline: 'PUBLIC RELATIONS & OUTREACH', photo: 'IUB K-CLUB Executive Panel 2026-2027/8 - Nadia - PR.png' },
+          { id: 'anika-tabassum-shimu', name: 'Anika Tabassum Shimu', role: 'Performing Arts Director', roleKo: '공연', tagline: 'K-POP & CULTURAL PERFORMANCES', photo: 'IUB K-CLUB Executive Panel 2026-2027/9 - Shimu - Performing Arts.png' },
+          { id: 'elma-yeashra-ahmed', name: 'Elma Yeashra Ahmed', role: 'Treasurer', roleKo: '재무', tagline: 'FINANCE & BUDGETING', photo: 'IUB K-CLUB Executive Panel 2026-2027/3 - Elma - Treasurer.png' }
         ],
         events: [
           { id: 'kimchi-workshop-2025', date: '2025-02-26', category: 'Culinary', glyph: '김치', title: 'Kimchi Workshop (in collaboration with Koryori)', hosts: 'Koryori', tag: '#KORYORI',
@@ -2458,7 +2458,7 @@
         const f = m.featured, num = String(i + 1).padStart(2, '0');
         const rid = 'eb-' + m.id;
         return `<article class="${revealCls(rid)} eb-card ${f ? 'bg-ink text-white border-2 border-ink shadow-xl' : 'hanji-glass'} rounded-3xl p-2.5 sm:p-3.5 tilt-card flex flex-col" data-reveal-id="${esc(rid)}">
-          <div class="media-ph relative aspect-square rounded-2xl overflow-hidden">
+          <div class="media-ph relative aspect-[4/5] rounded-2xl overflow-hidden">
             ${photoLayers(m, m.roleKo)}
             <span class="eb-tag${f ? ' is-featured' : ''}">${m.roleKo ? esc(m.roleKo) + ' &bull; ' : ''}${num}</span>
             ${photoAdmin(m)}
