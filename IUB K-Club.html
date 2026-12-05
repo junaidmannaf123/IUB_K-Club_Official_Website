@@ -346,6 +346,21 @@
     #dock a.active { background: #0B0B0F; color: #fff; padding: 0 14px; gap: 8px; }
     #dock a.active span { max-width: 90px; opacity: 1; }
     #dock a:focus-visible { outline: 3px solid #F5271E; outline-offset: 2px; }
+    #back-to-top {
+      position: fixed; right: calc(16px + env(safe-area-inset-right, 0px));
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 44;
+      display: flex; width: 48px; height: 48px; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,.2); border-radius: 9999px;
+      background: #F5271E; color: #fff; box-shadow: 0 12px 30px -8px rgba(11,11,15,.35);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px);
+      transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s, background-color .2s;
+    }
+    #back-to-top.show {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+      transition-delay: 0s;
+    }
+    #back-to-top:hover { background: #0B0B0F; }
+    #back-to-top:focus-visible { outline: 3px solid #FFE100; outline-offset: 3px; }
     footer { padding-bottom: 5.5rem; }
 
 
@@ -1681,114 +1696,125 @@
   <!-- ===================================================================== -->
   <!-- 9. CONNECT HUB & OFFICIAL FOOTER                                      -->
   <!-- ===================================================================== -->
-  <section id="connect" class="py-24 hanji-surface border-t border-ink/10 relative">
+  <section id="connect" class="py-20 sm:py-24 hanji-surface border-t border-ink/10 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-kred/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-kyellow/20 blur-3xl"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        
-        <!-- Left 6 Columns: Official Contact Details & Campus Location -->
-        <div class="lg:col-span-6 reveal">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kred/10 border border-kred/30 text-kred font-mono text-xs font-extrabold uppercase mb-3">
-            <span>07 // CONNECT WITH US</span>
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight mb-4">
-            Get in <span class="text-kred">Touch</span>
-          </h2>
-          <p class="text-slateink text-base sm:text-lg leading-relaxed mb-8">
-            Connect with <strong class="text-ink">IUB Korean Club (IUB K-Club)</strong> for student membership, cultural workshops, Embassy programs, and campus activities.
-          </p>
+      <div class="max-w-3xl mb-10 sm:mb-12 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-kred/10 border border-kred/30 text-kred font-mono text-xs font-extrabold uppercase mb-4">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          <span>07 // CONTACT DESK</span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-ink tracking-tight mb-4">
+          Get in <span class="text-kred">Touch</span>
+        </h2>
+        <p class="text-slateink text-base sm:text-lg leading-relaxed">
+          Have a question or an idea to share? We would love to hear from you about student membership, cultural workshops, Embassy programs, and campus activities.
+        </p>
+      </div>
 
-          <!-- Official Leadership Card -->
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-ink/15 shadow-lg space-y-5">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-kred text-white font-extrabold text-xl flex items-center justify-center shadow-md">
-                RB
-              </div>
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-xl font-extrabold text-ink">Rupa Bala</h3>
-                  <span class="korean-dojang px-2 py-0.5 rounded text-[11px]">회장</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <!-- Official Contact Details & Campus Location -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative h-full overflow-hidden rounded-3xl bg-ink p-6 sm:p-8 text-white shadow-xl shadow-ink/10">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full border-[24px] border-kred/20"></div>
+            <div class="relative z-10">
+              <p class="font-mono text-xs font-extrabold uppercase tracking-widest text-kyellow mb-5">Official Club Contact</p>
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-kred text-white font-extrabold text-xl flex items-center justify-center shadow-lg shadow-kred/20">
+                  RB
                 </div>
-                <p class="text-sm font-bold text-kred">President, IUB K-Club</p>
-                <p class="text-xs text-slateink">Independent University, Bangladesh</p>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-ink/10 space-y-3">
-              <!-- Phone -->
-              <div class="flex flex-wrap items-center justify-between gap-2 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
-                <div class="flex items-center gap-3">
-                  <i class="fa-solid fa-phone text-kred"></i>
-                  <a href="tel:+8801715079133" class="font-mono text-sm sm:text-base font-extrabold text-ink hover:text-kred transition-colors">+8801715-079133</a>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-xl font-extrabold text-white">Rupa Bala</h3>
+                    <span class="korean-dojang px-2 py-0.5 rounded text-[11px]">회장</span>
+                  </div>
+                  <p class="text-sm font-bold text-white/80">President, IUB K-Club</p>
+                  <p class="text-xs text-white/60">Independent University, Bangladesh</p>
                 </div>
-                <button type="button" onclick="copyText('+8801715-079133', 'Phone number copied!')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors cursor-pointer">
-                  COPY
-                </button>
               </div>
 
-              <!-- Email -->
-              <div class="flex flex-wrap items-center justify-between gap-2 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
-                <div class="flex items-center gap-3">
-                  <i class="fa-solid fa-envelope text-kred"></i>
-                  <a href="mailto:rupabala16@gmail.com" class="font-mono text-sm sm:text-base font-extrabold text-ink hover:text-kred transition-colors">rupabala16@gmail.com</a>
+              <div class="mt-7 pt-6 border-t border-white/10 space-y-3">
+                <div class="flex items-center justify-between gap-3 bg-white/5 px-4 py-3.5 rounded-2xl border border-white/10">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <i class="fa-solid fa-phone w-5 shrink-0 text-center text-kyellow" aria-hidden="true"></i>
+                    <div class="min-w-0">
+                      <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-white/50">Phone</p>
+                      <a href="tel:+8801715079133" class="font-mono text-sm font-bold text-white hover:text-kyellow transition-colors">+8801715-079133</a>
+                    </div>
+                  </div>
+                  <button type="button" onclick="copyText('+8801715-079133', 'Phone number copied!')" class="shrink-0 px-3 py-2 rounded-lg bg-white/10 hover:bg-kred text-white font-mono text-[10px] font-bold tracking-wider transition-colors cursor-pointer" aria-label="Copy phone number">
+                    COPY
+                  </button>
                 </div>
-                <button type="button" onclick="copyText('rupabala16@gmail.com', 'Email address copied!')" class="px-3 py-1.5 rounded-lg bg-ink hover:bg-kred text-white font-mono text-xs font-bold transition-colors cursor-pointer">
-                  COPY
-                </button>
-              </div>
 
-              <!-- Official Facebook Page -->
-              <div class="flex flex-wrap items-center justify-between gap-2 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
-                <div class="flex items-center gap-3">
-                  <i class="fa-brands fa-facebook text-kred text-lg"></i>
-                  <a href="https://www.facebook.com/iubkclub" target="_blank" rel="noopener noreferrer" class="font-mono text-sm sm:text-base font-extrabold text-ink hover:text-kred transition-colors">facebook.com/iubkclub</a>
+                <div class="flex items-center justify-between gap-3 bg-white/5 px-4 py-3.5 rounded-2xl border border-white/10">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <i class="fa-solid fa-envelope w-5 shrink-0 text-center text-kyellow" aria-hidden="true"></i>
+                    <div class="min-w-0">
+                      <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-white/50">Email</p>
+                      <a href="mailto:rupabala16@gmail.com" class="font-mono text-xs sm:text-sm font-bold text-white hover:text-kyellow transition-colors break-all">rupabala16@gmail.com</a>
+                    </div>
+                  </div>
+                  <button type="button" onclick="copyText('rupabala16@gmail.com', 'Email address copied!')" class="shrink-0 px-3 py-2 rounded-lg bg-white/10 hover:bg-kred text-white font-mono text-[10px] font-bold tracking-wider transition-colors cursor-pointer" aria-label="Copy email address">
+                    COPY
+                  </button>
                 </div>
-                <a href="https://www.facebook.com/iubkclub" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-kyellow hover:bg-kred text-ink hover:text-white border border-ink/15 font-mono text-xs font-bold transition-colors">
-                  OPEN &nearr;
-                </a>
-              </div>
 
-              <!-- Campus Address -->
-              <div class="flex items-start gap-3 bg-hanji px-4 py-3.5 rounded-2xl border border-ink/10">
-                <i class="fa-solid fa-location-dot text-kred mt-1"></i>
-                <div>
-                  <p class="font-bold text-sm text-ink">Independent University, Bangladesh (IUB)</p>
-                  <p class="text-xs text-slateink">Plot 16, Block B, Bashundhara R/A, Dhaka, Bangladesh</p>
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-white/5 px-4 py-3.5 rounded-2xl border border-white/10">
+                  <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-location-dot w-5 shrink-0 text-center text-kyellow mt-1" aria-hidden="true"></i>
+                    <div>
+                      <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-white/50 mb-1">Visit IUB</p>
+                      <p class="font-bold text-sm text-white">Independent University, Bangladesh</p>
+                      <p class="text-xs leading-relaxed text-white/65">Plot 16, Block B, Bashundhara R/A, Dhaka, Bangladesh</p>
+                    </div>
+                  </div>
+                  <a href="https://maps.app.goo.gl/yv186JAE61HcFxx49" target="_blank" rel="noopener noreferrer" aria-label="Get directions to IUB campus on Google Maps" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-kyellow hover:bg-white text-ink font-mono text-[10px] font-extrabold tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kyellow">
+                    <span>GET DIRECTIONS</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right 6 Columns: Interactive Student & Community Message Form -->
-        <div class="lg:col-span-6 reveal">
-          <form id="contact-form" class="bg-white rounded-3xl p-7 sm:p-9 border border-ink/15 shadow-lg space-y-5">
-            <div class="flex items-center justify-between border-b border-ink/10 pb-4">
-              <div>
+        <!-- Student & Community Message Form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="contact-form" class="h-full bg-white rounded-3xl p-6 sm:p-8 lg:p-9 border border-ink/10 shadow-xl shadow-ink/10 space-y-5">
+            <div class="flex items-center justify-between gap-4 border-b border-ink/10 pb-5">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-kred/10 text-kred flex items-center justify-center">
+                  <i class="fa-solid fa-message text-lg" aria-hidden="true"></i>
+                </div>
+                <div>
                 <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Message IUB K-Club</h3>
-                <p class="font-mono text-xs text-slateink mt-0.5">DIRECT STUDENT &amp; CULTURAL INQUIRY</p>
+                  <p class="font-mono text-[10px] sm:text-xs text-slateink mt-1">DIRECT STUDENT &amp; CULTURAL INQUIRY</p>
+                </div>
               </div>
-              <span class="korean-dojang px-2.5 py-1 rounded text-xs">문의</span>
+              <span class="korean-dojang px-2.5 py-1 rounded text-xs shrink-0">문의</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="sender-name" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Full Name</label>
-                <input id="sender-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink" />
+                <input id="sender-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:ring-4 focus:ring-kred/10 focus:outline-none text-sm text-ink transition" />
               </div>
               <div>
                 <label for="sender-id" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">IUB Student ID / Affiliation</label>
-                <input id="sender-id" type="text" placeholder="e.g., 2410XXX or Institution" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink" />
+                <input id="sender-id" type="text" placeholder="e.g., 2410XXX or Institution" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:ring-4 focus:ring-kred/10 focus:outline-none text-sm text-ink transition" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="sender-email" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Email Address</label>
-                <input id="sender-email" type="email" required placeholder="you@iub.edu.bd" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink" />
+                <input id="sender-email" type="email" required placeholder="you@iub.edu.bd" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:ring-4 focus:ring-kred/10 focus:outline-none text-sm text-ink transition" />
               </div>
               <div>
                 <label for="sender-topic" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Topic</label>
-                <select id="sender-topic" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink font-medium">
+                <select id="sender-topic" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:ring-4 focus:ring-kred/10 focus:outline-none text-sm text-ink font-medium transition">
                   <option value="Club Membership">Student Club Membership</option>
                   <option value="Workshops & Film Screenings">Workshops &amp; Film Screenings</option>
                   <option value="Cultural Exchange & Embassy Events">Cultural Exchange &amp; Embassy Events</option>
@@ -1799,7 +1825,7 @@
 
             <div>
               <label for="sender-msg" class="block font-mono text-xs font-bold uppercase text-ink mb-1.5">Message</label>
-              <textarea id="sender-msg" rows="4" required placeholder="How can IUB Korean Club assist you?" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:outline-none text-sm text-ink"></textarea>
+              <textarea id="sender-msg" rows="4" required placeholder="How can IUB Korean Club assist you?" class="w-full px-4 py-3 rounded-xl bg-hanji border border-ink/15 focus:border-kred focus:ring-4 focus:ring-kred/10 focus:outline-none text-sm text-ink transition resize-y"></textarea>
             </div>
 
             <button type="submit" class="w-full py-4 rounded-xl bg-kred hover:bg-ink text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-kred/20 transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer">
@@ -1809,6 +1835,36 @@
           </form>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- Official social media platforms -->
+  <section id="social-platforms" class="py-16 bg-white border-t border-ink/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8 reveal">
+        <p class="font-mono text-xs font-extrabold uppercase tracking-wider text-kred mb-2">Follow &amp; Connect</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">IUB K-Club <span class="text-kred">Social Media</span> Platforms</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <a href="https://www.facebook.com/iubkclub" target="_blank" rel="noopener noreferrer" class="reveal flex flex-col items-center justify-center gap-3 min-h-32 p-4 rounded-2xl bg-hanji border border-ink/10 hover:border-kred hover:-translate-y-1 transition-all">
+          <i class="fa-brands fa-facebook-f text-2xl text-kred" aria-hidden="true"></i><span class="font-bold text-sm text-ink">Facebook</span>
+        </a>
+        <a href="https://www.instagram.com/iub_korean_club" target="_blank" rel="noopener noreferrer" class="reveal flex flex-col items-center justify-center gap-3 min-h-32 p-4 rounded-2xl bg-hanji border border-ink/10 hover:border-kred hover:-translate-y-1 transition-all">
+          <i class="fa-brands fa-instagram text-2xl text-kred" aria-hidden="true"></i><span class="font-bold text-sm text-ink">Instagram</span>
+        </a>
+        <a href="mailto:korean.club@iub.edu.bd" class="reveal flex flex-col items-center justify-center gap-3 min-h-32 p-4 rounded-2xl bg-hanji border border-ink/10 hover:border-kred hover:-translate-y-1 transition-all">
+          <i class="fa-solid fa-envelope text-2xl text-kred" aria-hidden="true"></i><span class="font-bold text-sm text-ink">Email</span><span class="text-[10px] text-slateink text-center break-all">korean.club@iub.edu.bd</span>
+        </a>
+        <a href="https://www.tiktok.com/@iubkoreanclub" target="_blank" rel="noopener noreferrer" class="reveal flex flex-col items-center justify-center gap-3 min-h-32 p-4 rounded-2xl bg-hanji border border-ink/10 hover:border-kred hover:-translate-y-1 transition-all">
+          <i class="fa-brands fa-tiktok text-2xl text-kred" aria-hidden="true"></i><span class="font-bold text-sm text-ink">TikTok</span>
+        </a>
+        <a href="https://www.youtube.com/@Iubkoreanclub" target="_blank" rel="noopener noreferrer" class="reveal flex flex-col items-center justify-center gap-3 min-h-32 p-4 rounded-2xl bg-hanji border border-ink/10 hover:border-kred hover:-translate-y-1 transition-all">
+          <i class="fa-brands fa-youtube text-2xl text-kred" aria-hidden="true"></i><span class="font-bold text-sm text-ink">YouTube</span>
+        </a>
+        <a href="https://www.linkedin.com/company/iubkclub/" target="_blank" rel="noopener noreferrer" class="reveal flex flex-col items-center justify-center gap-3 min-h-32 p-4 rounded-2xl bg-hanji border border-ink/10 hover:border-kred hover:-translate-y-1 transition-all">
+          <i class="fa-brands fa-linkedin-in text-2xl text-kred" aria-hidden="true"></i><span class="font-bold text-sm text-ink">LinkedIn</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1833,6 +1889,25 @@
 
       <div class="text-center md:text-right">
         <p class="text-xs font-mono text-white/60">&copy; 2026 IUB K-CLUB. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div>
+          <p class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-kyellow mb-1">Lead Developer</p>
+          <p class="font-bold text-white">Junaid Mannaf</p>
+          <p class="text-xs text-white/65">Creative Director, Excecutive Board 2026-2027, IUB K-Club</p>
+          <p class="text-xs text-white/65">Department of Computer Science and Engineering</p>
+          <p class="text-xs text-white/65">Independent University, Bangladesh</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="https://www.linkedin.com/in/junaid-mannaf-61826b263/" target="_blank" rel="noopener noreferrer" aria-label="Junaid Mannaf on LinkedIn" class="w-10 h-10 rounded-xl border border-white/15 bg-white/5 hover:bg-kred text-white grid place-items-center transition-colors">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.facebook.com/junaid.mannaf123/" target="_blank" rel="noopener noreferrer" aria-label="Junaid Mannaf on Facebook" class="w-10 h-10 rounded-xl border border-white/15 bg-white/5 hover:bg-kred text-white grid place-items-center transition-colors">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -2061,6 +2136,9 @@
     });
   </script>
 <nav id="dock" aria-label="Jump to section"><a href="#hero" data-sec="hero" aria-label="Home"><i class="fa-solid fa-house"></i><span>Home</span></a><a href="#about" data-sec="about" aria-label="About"><i class="fa-solid fa-circle-info"></i><span>About</span></a><a href="#pillars" data-sec="pillars" aria-label="Pillars"><i class="fa-solid fa-landmark"></i><span>Pillars</span></a><a href="#board" data-sec="board" aria-label="Board"><i class="fa-solid fa-users"></i><span>Board</span></a><a href="#events" data-sec="events" aria-label="Events"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a><a href="#partners" data-sec="partners" aria-label="Partners"><i class="fa-solid fa-handshake"></i><span>Partners</span></a><a href="#media" data-sec="media" aria-label="Media"><i class="fa-solid fa-photo-film"></i><span>Media</span></a><a href="#connect" data-sec="connect" aria-label="Contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></nav>
+  <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
 
   <script>
     // Modern layer: dock, spotlight, petals, Hangul click pop
@@ -2069,9 +2147,17 @@
 
       // Dock: appears after the hero, highlights the section in view
       const dock = document.getElementById('dock');
+      const backToTop = document.getElementById('back-to-top');
       const links = [...dock.querySelectorAll('a')];
-      const toggleDock = () => dock.classList.toggle('show', window.scrollY > 320);
+      const toggleDock = () => {
+        const showControls = window.scrollY > 320;
+        dock.classList.toggle('show', showControls);
+        backToTop.classList.toggle('show', showControls);
+      };
       window.addEventListener('scroll', toggleDock, { passive: true }); toggleDock();
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
       const spy = new IntersectionObserver((entries) => {
         entries.forEach(e => {
           if (!e.isIntersecting) return;
