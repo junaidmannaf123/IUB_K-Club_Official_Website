@@ -2037,21 +2037,15 @@
       flex-direction: column;
       align-items: center;
       transform: translate3d(var(--sv-x, 24px), var(--sv-y, 24px), 0);
-      transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
     #sadnan-bot.is-dragging {
       cursor: grabbing;
-      transition: none !important;
     }
 
-    #sadnan-bot.is-docked {
-      transition: transform .7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #sadnan-bot.is-landing {
-      transition: transform .48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    #sadnan-bot.is-dragging #sadnan-bot-rig {
+      transform: scale(1.12) rotate(-8deg);
     }
 
     #sadnan-bot-rig {
@@ -2060,14 +2054,13 @@
       flex-direction: column;
       align-items: center;
       transform-origin: bottom center;
-      transition: transform .3s ease;
+      transition: transform .22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     #sadnan-bot-flip {
       position: relative;
       transform-origin: center center;
-      transform: scaleX(var(--sv-dir, 1)) rotate(var(--sv-tilt, 0deg));
-      transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(var(--sv-bob, 0px)) scaleX(var(--sv-dir, 1)) rotate(var(--sv-tilt, 0deg));
     }
 
     #sadnan-svg {
@@ -5374,10 +5367,16 @@
       const BOT_H = 132;
       let posX = Math.max(20, window.innerWidth - BOT_W - 28);
       let posY = Math.max(90, window.innerHeight - BOT_H - 28);
+      let targetX = posX;
+      let targetY = posY;
+      let vx = 0;
+      let vy = 0;
+      let bobPhase = 0;
+      let lastFrame = performance.now();
       let isDocked = false;
       let isDragging = false;
       let drawerOpen = false;
-      let activity = 'walk'; // 'walk' | 'snack' | 'nap'
+      let activity = 'walk'; // 'walk' | 'coffee' | 'eat' | 'guitar' | 'gratitude' | 'nap'
       let dragStartX = 0, dragStartY = 0, startPosX = 0, startPosY = 0, movedDist = 0;
       let roamTimer = null, activityTimer = null, bubbleTimer = null, particleTimer = null, talkTimer = null;
       let tipIdx = 0;
@@ -5421,19 +5420,83 @@
         };
       }
 
-      function applyPos(x, y) {
+      function setTarget(x, y) {
         const c = clampPos(x, y);
-        const dx = c.x - posX;
-        if (Math.abs(dx) > 6) {
-          bot.style.setProperty('--sv-dir', dx < 0 ? '-1' : '1');
-        }
-        posX = c.x;
-        posY = c.y;
-        bot.style.setProperty('--sv-x', `${Math.round(posX)}px`);
-        bot.style.setProperty('--sv-y', `${Math.round(posY)}px`);
+        targetX = c.x;
+        targetY = c.y;
+      }
+
+      function renderBotFrame() {
+        bot.style.setProperty('--sv-x', `${posX.toFixed(2)}px`);
+        bot.style.setProperty('--sv-y', `${posY.toFixed(2)}px`);
         if (bubbleWrap.classList.contains('is-open')) positionBubble();
         if (drawerOpen) positionDrawer();
       }
+
+      /* ---- 60fps requestAnimationFrame Steering & Physics Loop ---- */
+      const ACCEL = 0.016;
+      const DAMPING = 0.88;
+      const MAX_SPEED = 4.6;
+      const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function tickPhysics(now) {
+        const dt = Math.min((now - lastFrame) / 16.667, 2.2);
+        lastFrame = now;
+
+        if (!isDragging) {
+          if (REDUCE_MOTION) {
+            posX = targetX;
+            posY = targetY;
+            vx = 0;
+            vy = 0;
+          } else {
+            const damp = Math.pow(DAMPING, dt);
+            vx = (vx + (targetX - posX) * ACCEL * dt) * damp;
+            vy = (vy + (targetY - posY) * ACCEL * dt) * damp;
+
+            const speed = Math.hypot(vx, vy);
+            if (speed > MAX_SPEED) {
+              const scale = MAX_SPEED / speed;
+              vx *= scale;
+              vy *= scale;
+            }
+
+            posX += vx * dt;
+            posY += vy * dt;
+
+            // Softly reflect velocities off viewport boundaries
+            const minX = 10, maxX = Math.max(minX, window.innerWidth - BOT_W - 10);
+            const minY = 72, maxY = Math.max(minY, window.innerHeight - BOT_H - 12);
+            if (posX < minX) { posX = minX; vx = Math.abs(vx) * 0.55; }
+            else if (posX > maxX) { posX = maxX; vx = -Math.abs(vx) * 0.55; }
+            if (posY < minY) { posY = minY; vy = Math.abs(vy) * 0.55; }
+            else if (posY > maxY) { posY = maxY; vy = -Math.abs(vy) * 0.55; }
+
+            // Flip sprite horizontally when moving left vs right
+            if (Math.abs(vx) > 0.22) {
+              bot.style.setProperty('--sv-dir', vx < 0 ? '-1' : '1');
+            }
+
+            // Sinusoidal bob & velocity-coupled tilt while moving
+            const isMoving = speed > 0.28 && activity === 'walk' && !isDocked;
+            bot.classList.toggle('is-walking', isMoving);
+            if (speed > 0.18) {
+              bobPhase += dt * (0.14 + speed * 0.045);
+              const bobY = Math.sin(bobPhase) * Math.min(5.5, speed * 1.4);
+              const tiltDeg = Math.max(-9, Math.min(9, vx * 2.1));
+              bot.style.setProperty('--sv-bob', `${bobY.toFixed(2)}px`);
+              bot.style.setProperty('--sv-tilt', `${tiltDeg.toFixed(2)}deg`);
+            } else {
+              bot.style.setProperty('--sv-bob', '0px');
+              bot.style.setProperty('--sv-tilt', '0deg');
+            }
+          }
+          renderBotFrame();
+        }
+
+        requestAnimationFrame(tickPhysics);
+      }
+      requestAnimationFrame(tickPhysics);
 
       /* ---- Edge-Aware Smart Speech Bubble Positioning ---- */
       function positionBubble() {
@@ -5562,8 +5625,8 @@
 
         // Gravitate toward visible event cards if #events is in view
         const eventsEl = document.getElementById('events');
-        let targetX = 30 + Math.random() * Math.max(80, window.innerWidth - BOT_W - 60);
-        let targetY = 90 + Math.random() * Math.max(80, window.innerHeight - BOT_H - 120);
+        let nextX = 30 + Math.random() * Math.max(80, window.innerWidth - BOT_W - 60);
+        let nextY = 90 + Math.random() * Math.max(80, window.innerHeight - BOT_H - 120);
 
         if (eventsEl) {
           const er = eventsEl.getBoundingClientRect();
@@ -5574,14 +5637,13 @@
             });
             if (cards.length) {
               const pick = cards[Math.floor(Math.random() * cards.length)].getBoundingClientRect();
-              targetX = pick.right - BOT_W - 10;
-              targetY = pick.top - BOT_H + 22;
+              nextX = pick.right - BOT_W - 10;
+              nextY = pick.top - BOT_H + 22;
             }
           }
         }
 
-        bot.classList.add('is-walking');
-        applyPos(targetX, targetY);
+        setTarget(nextX, nextY);
         showBubble(WALK_TIPS[tipIdx % WALK_TIPS.length], 5500);
         tipIdx++;
       }
@@ -5729,7 +5791,14 @@
         const dy = e.clientY - dragStartY;
         movedDist = Math.hypot(dx, dy);
         if (movedDist >= 6) {
-          applyPos(startPosX + dx, startPosY + dy);
+          const c = clampPos(startPosX + dx, startPosY + dy);
+          posX = c.x;
+          posY = c.y;
+          targetX = c.x;
+          targetY = c.y;
+          vx = 0;
+          vy = 0;
+          renderBotFrame();
           if (Math.random() < 0.35) spawnParticles(['✦', '🩵'], ['#38f2ff', '#93c5fd'], 1);
         }
       });
@@ -5741,17 +5810,16 @@
         try { bot.releasePointerCapture(e.pointerId); } catch (_) {}
 
         if (movedDist < 6) {
-          // Quick Tap / Click -> Wake up, happy jump, hearts + greeting + toggle chat
+          // Quick Tap / Click -> Happy upward velocity hop (vy = -5.5), sparkles + greeting + toggle chat
           setActivity('walk');
-          bot.classList.add('is-landing');
-          spawnParticles(['🩵', '✨', '💙', '🩵'], ['#38f2ff', '#60a5fa', '#ff7aa2', '#38f2ff'], 4);
+          vy = -5.5;
+          spawnParticles(['🩵', '✨', '💙', '🩵'], ['#38f2ff', '#60a5fa', '#ff7aa2', '#38f2ff'], 5);
           const msg = wasNappingOnDown ? MINI_SADNAN_VAIA_DIALOGUE.wakeReaction : MINI_SADNAN_VAIA_DIALOGUE.tapGreeting;
           showBubble(msg, 6500);
           openDrawer(!drawerOpen);
         } else {
-          // Dragged & Released -> Soft landing bounce + playful reaction
-          bot.classList.add('is-landing');
-          setTimeout(() => bot.classList.remove('is-landing'), 500);
+          // Dragged & Released -> Settle smoothly at new spot + playful reaction
+          setTarget(posX, posY);
           showBubble(MINI_SADNAN_VAIA_DIALOGUE.dragReaction, 4500);
         }
       });
@@ -5773,7 +5841,7 @@
         dockToggle.textContent = isDocked ? 'Roam' : 'Dock';
         if (isDocked) {
           setActivity('walk');
-          applyPos(window.innerWidth - BOT_W - 22, window.innerHeight - BOT_H - 22);
+          setTarget(window.innerWidth - BOT_W - 22, window.innerHeight - BOT_H - 22);
           showBubble('Docked neatly in the corner! Tap "Roam" anytime to let me explore.', 4000);
         } else {
           stepRoam();
@@ -5798,11 +5866,15 @@
       });
 
       window.addEventListener('resize', () => {
-        applyPos(posX, posY);
+        const c = clampPos(posX, posY);
+        posX = c.x;
+        posY = c.y;
+        setTarget(targetX, targetY);
+        renderBotFrame();
       }, { passive: true });
 
       // Boot
-      applyPos(posX, posY);
+      renderBotFrame();
       setTimeout(() => {
         buildSiteKnowledge();
         showBubble('Hi! I am Sadnan Vaia, your IUB K-Club guide. Drag me anywhere or tap to chat!', 6000);
