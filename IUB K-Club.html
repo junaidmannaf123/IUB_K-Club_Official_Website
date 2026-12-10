@@ -2225,13 +2225,34 @@ permalink: /
     }
 
     .sv-arm-l {
-      transform-origin: 54px 118px;
+      transform-origin: 64px 108px;
       transition: transform .25s ease;
     }
 
     .sv-arm-r {
-      transform-origin: 146px 118px;
+      transform-origin: 136px 108px;
       transition: transform .25s ease;
+    }
+
+    #sv-hanbok-coat {
+      transform-origin: 100px 104px;
+      animation: svCoatFloat 3.4s ease-in-out infinite;
+    }
+
+    #sv-goreum-tails {
+      transform-origin: 83px 124px;
+      animation: svRibbonSway 2.9s ease-in-out infinite;
+    }
+
+    @keyframes svCoatFloat {
+      0%, 100% { transform: skewX(0deg) scaleY(1); }
+      35% { transform: skewX(2.1deg) scaleY(1.015); }
+      70% { transform: skewX(-2deg) scaleY(0.99); }
+    }
+
+    @keyframes svRibbonSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(4deg); }
     }
 
     /* Badge */
@@ -5241,6 +5262,20 @@ permalink: /
                 <stop offset="0%" stop-color="#0f172a" stop-opacity="0.45" />
                 <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
               </radialGradient>
+              <linearGradient id="svCoatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2b6cb0" />
+                <stop offset="52%" stop-color="#1a4b8c" />
+                <stop offset="100%" stop-color="#0f3466" />
+              </linearGradient>
+              <linearGradient id="svSleeveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6b88c4" />
+                <stop offset="60%" stop-color="#4868a8" />
+                <stop offset="100%" stop-color="#1e4b8f" />
+              </linearGradient>
+              <linearGradient id="svRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dce6f7" />
+                <stop offset="100%" stop-color="#b4c4e2" />
+              </linearGradient>
               <filter id="svCyanGlow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="2.5" result="blur" />
                 <feMerge>
@@ -5250,23 +5285,43 @@ permalink: /
               </filter>
             </defs>
 
-            <ellipse id="sadnan-shadow" cx="100" cy="190" rx="34" ry="7" fill="url(#svShadowGrad)" />
+            <ellipse id="sadnan-shadow" cx="100" cy="194" rx="40" ry="7" fill="url(#svShadowGrad)" />
 
             <g id="sadnan-float">
+              <!-- Floating Blue Hanbok Sleeves & Robotic Hands -->
               <g class="sv-arm-l">
-                <rect x="34" y="108" width="24" height="54" rx="12" transform="rotate(14 46 135)" fill="url(#svBodyGrad)" />
-                <ellipse cx="42" cy="120" rx="4" ry="12" transform="rotate(14 42 120)" fill="#ffffff" opacity="0.65" />
+                <path d="M74 102 C62 104, 54 114, 42 146 L58 152 C66 130, 72 118, 78 114 Z" fill="url(#svSleeveGrad)" stroke="#0d264a" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="49" cy="151" r="6.5" fill="url(#svBodyGrad)" stroke="#38f2ff" stroke-width="1.6" />
               </g>
               <g class="sv-arm-r">
-                <rect x="142" y="108" width="24" height="54" rx="12" transform="rotate(-14 154 135)" fill="url(#svBodyGrad)" />
-                <ellipse cx="149" cy="120" rx="4" ry="12" transform="rotate(-14 149 120)" fill="#ffffff" opacity="0.65" />
+                <path d="M126 102 C138 104, 146 114, 158 146 L142 152 C134 130, 128 118, 122 114 Z" fill="url(#svSleeveGrad)" stroke="#0d264a" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="151" cy="151" r="6.5" fill="url(#svBodyGrad)" stroke="#38f2ff" stroke-width="1.6" />
               </g>
 
-              <path d="M58 112 C58 98, 142 98, 142 112 C144 148, 126 176, 100 176 C74 176, 56 148, 58 112 Z" fill="url(#svBodyGrad)" />
-              <ellipse cx="78" cy="126" rx="10" ry="18" transform="rotate(-15 78 126)" fill="#ffffff" opacity="0.72" />
-              <path d="M60 138 L82 138 L85 144 L115 144 L118 138 L140 138" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Floating Realistic Blue Hanbok Coat (Upper Body & Flared Hem, No Legs) -->
+              <g id="sv-hanbok-coat">
+                <!-- Flared Cobalt-Blue Coat Body -->
+                <path d="M76 99 L124 99 C126 116, 134 148, 144 172 C146 179, 132 184, 100 184 C68 184, 54 179, 56 172 C66 148, 74 116, 76 99 Z"
+                  fill="url(#svCoatGrad)" stroke="#0d264a" stroke-width="2.4" stroke-linejoin="round" />
+                <!-- Soft Fabric Drape Shading -->
+                <path d="M110 100 C114 128, 124 156, 134 177" fill="none" stroke="#0b254a" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+                <path d="M84 128 C78 148, 70 166, 65 178" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" opacity="0.32" />
+                <path d="M64 175 Q100 183 136 175" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" opacity="0.35" />
 
-              <rect x="86" y="89" width="28" height="14" rx="7" fill="#94a3b8" />
+                <!-- Dark Navy Inner V-Neck & Light Ice-Blue Git Lapel -->
+                <path d="M89 96 L100 112 L111 96 Z" fill="#0d264a" />
+                <path d="M84 96 L98 117 L116 96 L111 94 L98 110 L89 94 Z" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.6" stroke-linejoin="round" />
+
+                <!-- Light Ice-Blue Waist Sash & Long Flowing Goreum Ribbons -->
+                <rect x="75" y="120" width="50" height="7" rx="3" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.5" />
+                <g id="sv-goreum-tails">
+                  <path d="M82 125 L75 176 L82 177 L87 126 Z" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M87 125 L88 175 L94 174 L91 125 Z" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.5" stroke-linejoin="round" />
+                  <rect x="79" y="118" width="11" height="10" rx="3.5" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.6" />
+                </g>
+              </g>
+
+              <rect x="88" y="88" width="24" height="12" rx="6" fill="#94a3b8" />
 
               <g id="sadnan-head">
                 <rect x="82" y="12" width="36" height="14" rx="7" fill="url(#svBodyGrad)" />
