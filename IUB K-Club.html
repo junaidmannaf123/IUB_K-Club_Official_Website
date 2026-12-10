@@ -2690,7 +2690,6 @@ permalink: /
       }
     }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 
 <body class="antialiased selection:bg-kyellow selection:text-ink">
@@ -5888,14 +5887,25 @@ permalink: /
     })();
   </script>
   <!-- ===================================================================== -->
-  <!-- HANEUL BOT / 하늘봇 (3D THREE.JS HANBOK MASCOT & CHAT MODAL)          -->
+  <!-- MINI HANBOK BOT — FLOATING HANBOK COMPANION (60FPS PHYSICS & CHAT)    -->
   <!-- ===================================================================== -->
-  <style id="haneul-bot-styles">
-    #haneul-launcher {
+  <style id="hb-styles">
+    #hb-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      overflow: hidden;
+    }
+
+    #hb-layer * {
+      box-sizing: border-box;
+    }
+
+    #hb-bot {
       position: fixed;
       left: 0;
       top: 0;
-      z-index: 10010;
       pointer-events: auto;
       cursor: grab;
       touch-action: none;
@@ -5904,620 +5914,773 @@ permalink: /
       display: flex;
       flex-direction: column;
       align-items: center;
-      transform: translate3d(var(--hx, 24px), var(--hy, 24px), 0);
+      transform: translate3d(var(--hb-x, 24px), var(--hb-y, 24px), 0);
       will-change: transform;
     }
 
-    #haneul-launcher.is-dragging {
+    #hb-bot.is-dragging {
       cursor: grabbing;
     }
 
-    #haneul-canvas {
-      width: 96px;
-      height: 96px;
+    #hb-bot.is-dragging #hb-rig {
+      transform: scale(1.12) rotate(8deg);
+    }
+
+    #hb-rig {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      transition: transform .22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #hb-flip {
+      position: relative;
+      transform-origin: center center;
+      transform: translateY(var(--hb-bob, 0px)) scaleX(var(--hb-dir, 1)) rotate(var(--hb-tilt, 0deg));
+    }
+
+    #hb-svg {
+      width: 108px;
+      height: 132px;
+      overflow: visible;
       display: block;
-      background: transparent;
+      filter: drop-shadow(0 12px 20px rgba(157, 23, 77, 0.22));
+    }
+
+    #hb-float {
+      transform-origin: center center;
+      animation: hbFloat 3.2s ease-in-out infinite;
+    }
+
+    #hb-shadow {
+      transform-origin: 110px 232px;
+      animation: hbShadow 3.2s ease-in-out infinite;
+    }
+
+    #hb-head {
+      transform-origin: 110px 92px;
+      animation: hbHeadTilt 5.2s ease-in-out infinite;
+    }
+
+    #hb-dress-skirt {
+      transform-origin: 110px 132px;
+      animation: hbCoatFloat 3.4s ease-in-out infinite;
+    }
+
+    #hb-goreum-tails {
+      transform-origin: 100px 136px;
+      animation: hbRibbonSway 2.8s ease-in-out infinite;
+    }
+
+    .hb-eye {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: hbBlink 4.5s ease-in-out infinite;
+    }
+
+    #hb-bot.is-walking #hb-float {
+      animation: hbWalk .48s ease-in-out infinite;
+    }
+
+    #hb-bot.is-dragging #hb-float {
+      animation: hbDangle .42s ease-in-out infinite alternate;
+    }
+
+    #hb-bot.is-dragging #hb-shadow {
+      opacity: 0.14 !important;
+      transform: scaleX(0.65) !important;
+    }
+
+    #hb-bot.is-talking #hb-visor-glow {
+      filter: drop-shadow(0 0 8px #ff5ec4) drop-shadow(0 0 14px rgba(255, 94, 196, 0.75));
+    }
+
+    #hb-prop {
+      position: absolute;
+      right: -22px;
+      bottom: 34px;
+      display: none;
       pointer-events: none;
+      animation: hbPropFloat 1.4s ease-in-out infinite;
     }
 
-    #haneul-pill {
-      margin-top: -4px;
-      padding: 4px 12px;
+    #hb-bot[data-activity="coffee"] #hb-prop,
+    #hb-bot[data-activity="eat"] #hb-prop,
+    #hb-bot[data-activity="guitar"] #hb-prop,
+    #hb-bot[data-activity="nap"] #hb-prop {
+      display: block;
+    }
+
+    #hb-bot[data-activity="nap"] #hb-head {
+      animation: hbNapNod 3.6s ease-in-out infinite;
+    }
+
+    #hb-bot[data-activity="nap"] #hb-visor-glow {
+      opacity: 0.6;
+      filter: none;
+    }
+
+    #hb-visor-lifted,
+    #hb-visor-snack,
+    #hb-visor-nap {
+      display: none;
+    }
+
+    #hb-bot.is-dragging #hb-visor-happy,
+    #hb-bot[data-activity="coffee"] #hb-visor-happy,
+    #hb-bot[data-activity="eat"] #hb-visor-happy,
+    #hb-bot[data-activity="guitar"] #hb-visor-happy,
+    #hb-bot[data-activity="gratitude"] #hb-visor-happy,
+    #hb-bot[data-activity="nap"] #hb-visor-happy {
+      display: none;
+    }
+
+    #hb-bot.is-dragging #hb-visor-lifted { display: block; }
+
+    #hb-bot[data-activity="coffee"]:not(.is-dragging) #hb-visor-snack,
+    #hb-bot[data-activity="eat"]:not(.is-dragging) #hb-visor-snack,
+    #hb-bot[data-activity="guitar"]:not(.is-dragging) #hb-visor-snack,
+    #hb-bot[data-activity="gratitude"]:not(.is-dragging) #hb-visor-snack {
+      display: block;
+    }
+
+    #hb-bot[data-activity="nap"]:not(.is-dragging) #hb-visor-nap { display: block; }
+
+    #hb-badge {
+      margin-top: 2px;
+      padding: 3px 11px;
       border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(17, 19, 32, 0.94) 0%, rgba(9, 11, 18, 0.96) 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.65);
-      color: #f8fafc;
-      font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
-      font-size: 10px;
+      background: linear-gradient(135deg, #2d102b 0%, #4c1d4b 100%);
+      border: 1.5px solid #ff5ec4;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(76, 29, 75, 0.38), 0 0 10px rgba(255, 94, 196, 0.35);
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(9, 11, 18, 0.55), 0 0 14px rgba(251, 113, 133, 0.3), 0 0 12px rgba(56, 189, 248, 0.35);
     }
 
-    #haneul-modal {
+    @keyframes hbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes hbShadow { 0%, 100% { transform: scaleX(1); opacity: 0.42; } 50% { transform: scaleX(0.82); opacity: 0.24; } }
+    @keyframes hbHeadTilt { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes hbCoatFloat {
+      0%, 100% { transform: skewX(0deg) scaleY(1); }
+      35% { transform: skewX(2.4deg) scaleY(1.015); }
+      70% { transform: skewX(-2.2deg) scaleY(0.99); }
+    }
+    @keyframes hbRibbonSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes hbBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes hbWalk { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+    @keyframes hbDangle { from { transform: translateY(-4px) rotate(-4deg); } to { transform: translateY(2px) rotate(4deg); } }
+    @keyframes hbPropFloat { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(6deg); } }
+    @keyframes hbNapNod { 0%, 100% { transform: rotate(6deg) translateY(2px); } 50% { transform: rotate(10deg) translateY(5px); } }
+
+    /* Edge-Aware Comic Speech Bubble */
+    #hb-bubble-wrap {
       position: fixed;
       left: 0;
       top: 0;
-      z-index: 10011;
-      width: 340px;
-      height: 470px;
-      max-width: calc(100vw - 20px);
-      max-height: calc(100vh - 24px);
-      max-height: calc(100dvh - 24px);
+      z-index: 10002;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translate3d(var(--hbbx, 0px), var(--hbby, 0px), 0) scale(0.75);
+      transform-origin: bottom center;
+      visibility: hidden;
+      transition: opacity .25s ease, transform .42s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0s linear .42s;
+    }
+
+    #hb-bubble-wrap.is-open {
+      opacity: 1;
+      transform: translate3d(var(--hbbx, 0px), var(--hbby, 0px), 0) scale(1);
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    #hb-bubble-wrap.tail-top { transform-origin: top center; }
+    #hb-bubble-wrap.tail-left { transform-origin: center left; }
+    #hb-bubble-wrap.tail-right { transform-origin: center right; }
+
+    #hb-bubble {
+      position: relative;
+      width: 246px;
+      max-width: calc(100vw - 24px);
+      padding: 12px 14px;
+      background: #ffffff;
+      color: #111111;
+      border: 3px solid #111111;
+      border-radius: 20px;
+      font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      box-shadow: 3px 3px 0 #111111;
+    }
+
+    #hb-bubble::before {
+      content: '';
+      position: absolute;
+      inset: 7px -9px -9px 9px;
+      border-radius: 20px;
+      background-image: radial-gradient(#111111 1.5px, transparent 1.65px);
+      background-size: 6px 6px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    #hb-bubble::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-right: 3px solid #111111;
+      border-bottom: 3px solid #111111;
+    }
+
+    #hb-bubble-wrap.tail-bottom #hb-bubble::after { bottom: -9px; left: 50%; transform: translateX(-50%) rotate(45deg); }
+    #hb-bubble-wrap.tail-top #hb-bubble::after { top: -9px; left: 50%; transform: translateX(-50%) rotate(-135deg); }
+    #hb-bubble-wrap.tail-left #hb-bubble::after { left: -9px; top: 50%; transform: translateY(-50%) rotate(135deg); }
+    #hb-bubble-wrap.tail-right #hb-bubble::after { right: -9px; top: 50%; transform: translateY(-50%) rotate(-45deg); }
+
+    /* Chat Drawer */
+    #hb-drawer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 10003;
+      pointer-events: auto;
       display: none;
       flex-direction: column;
+      width: 344px;
+      max-width: calc(100vw - 20px);
+      height: 440px;
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
       border-radius: 22px;
       overflow: hidden;
-      background: linear-gradient(160deg, rgba(17, 19, 32, 0.96) 0%, rgba(9, 11, 18, 0.98) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
-      box-shadow:
-        0 26px 60px -14px rgba(0, 0, 0, 0.8),
-        0 0 36px -10px rgba(251, 113, 133, 0.25),
-        0 0 36px -10px rgba(56, 189, 248, 0.25);
-      transform: translate3d(var(--hmx, 24px), var(--hmy, 24px), 0);
+      background: #ffffff;
+      border: 1.5px solid rgba(219, 39, 119, 0.25);
+      box-shadow: 0 24px 56px -14px rgba(76, 29, 75, 0.36);
+      transform: translate3d(var(--hbdx, 16px), var(--hbdy, 16px), 0);
     }
 
-    #haneul-modal.is-open {
-      display: flex;
+    html.dark #hb-drawer {
+      background: #14111d;
+      border-color: rgba(255, 94, 196, 0.35);
+      box-shadow: 0 26px 60px -14px rgba(0, 0, 0, 0.82);
     }
 
-    #haneul-modal.is-docked {
-      left: auto !important;
-      top: auto !important;
-      right: 16px;
-      bottom: 16px;
-      width: 360px;
-      height: 520px;
-      transform: none !important;
-    }
+    #hb-drawer.is-open { display: flex; }
 
-    .haneul-ambient {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(251, 113, 133, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 88% 90%, rgba(56, 189, 248, 0.15) 0%, transparent 45%);
-      z-index: 0;
-    }
+    #hb-fx { position: fixed; inset: 0; pointer-events: none; z-index: 9997; overflow: hidden; }
 
-    .haneul-typing {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      align-self: flex-start;
-    }
-
-    .haneul-typing span {
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: #38bdf8;
-      animation: haneulDot 1.1s ease-in-out infinite;
-    }
-
-    .haneul-typing span:nth-child(2) {
-      background: #fb7185;
-      animation-delay: 0.18s;
-    }
-
-    .haneul-typing span:nth-child(3) {
-      animation-delay: 0.36s;
-    }
-
-    @keyframes haneulDot {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
-      40% { transform: translateY(-5px); opacity: 1; }
-    }
-
-    .haneul-chips::-webkit-scrollbar {
-      display: none;
+    @media (max-width: 639px) {
+      #hb-svg { width: 82px; height: 100px; }
+      #hb-badge { font-size: 8.5px; padding: 2px 8px; }
+      #hb-bubble { width: 210px; font-size: 11px; padding: 10px 12px; }
     }
   </style>
 
-  <!-- Floating & Roaming 3D Robot Mascot Launcher -->
-  <div id="haneul-launcher" role="button" tabindex="0" aria-label="Open Haneul Bot chat or drag to move">
-    <canvas id="haneul-canvas" width="192" height="192"></canvas>
-    <span id="haneul-pill">하늘봇 &bull; HANEUL</span>
+  <div id="hb-fx" aria-hidden="true"></div>
+  <div id="hb-layer" aria-label="Mini Hanbok Bot Companion">
+    <div id="hb-bubble-wrap" class="tail-bottom" role="dialog" aria-label="Mini Hanbok Bot Message">
+      <div id="hb-bubble">
+        <div id="hb-bubble-text">Annyeonghaseyo! I’m Mini Hanbok Bot! Tap me to explore Korean culture &amp; IUB K-Club!</div>
+        <div class="sv-bubble-btns">
+          <button id="hb-bubble-chat" type="button" class="sv-bubble-cta" style="background:#4c1d4b;color:#ff85d4;">Chat with Me</button>
+          <button id="hb-bubble-hide" type="button" class="sv-bubble-dismiss">Hide</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="hb-bot" role="button" tabindex="0" aria-label="Mini Hanbok Bot — tap to chat or drag to move" data-activity="walk">
+      <div id="hb-rig">
+        <div id="hb-prop" aria-hidden="true"><span id="hb-prop-icon" class="text-xl drop-shadow">&#9749;</span></div>
+        <div id="hb-flip">
+          <svg id="hb-svg" viewBox="0 0 220 245" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="hbWhiteGrad" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="62%" stop-color="#eef2f8" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </radialGradient>
+              <linearGradient id="hbJeogoriGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#b4ee7a" />
+                <stop offset="55%" stop-color="#8cd94a" />
+                <stop offset="100%" stop-color="#65a82d" />
+              </linearGradient>
+              <linearGradient id="hbSkirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff66a3" />
+                <stop offset="50%" stop-color="#ec3b83" />
+                <stop offset="100%" stop-color="#be185d" />
+              </linearGradient>
+              <linearGradient id="hbPurpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="100%" stop-color="#7e22ce" />
+              </linearGradient>
+              <linearGradient id="hbVisorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#221b38" />
+                <stop offset="100%" stop-color="#0b0914" />
+              </linearGradient>
+              <pattern id="hbScanline" width="6" height="4" patternUnits="userSpaceOnUse">
+                <rect width="6" height="2.4" fill="#ff5ec4" />
+                <rect y="2.4" width="6" height="1.6" fill="#ff5ec4" opacity="0.25" />
+              </pattern>
+              <radialGradient id="hbShadowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#4c1d4b" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#4c1d4b" stop-opacity="0" />
+              </radialGradient>
+              <filter id="hbPinkGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse id="hb-shadow" cx="110" cy="232" rx="44" ry="8" fill="url(#hbShadowGrad)" />
+
+            <g id="hb-float">
+              <!-- Floating Realistic Pleated Coat-Style Hot-Pink Chima Skirt -->
+              <g id="hb-dress-skirt">
+                <path d="M84 134 C66 164, 48 196, 48 208 C48 220, 172 220, 172 208 C172 196, 154 164, 136 134 Z"
+                  fill="url(#hbSkirtGrad)" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round" />
+                <!-- Realistic Vertical Fabric Pleats & Folds -->
+                <path d="M92 136 C82 162, 72 186, 68 207" fill="none" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+                <path d="M104 137 C100 164, 96 188, 94 211" fill="none" stroke="#fbcfe8" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+                <path d="M122 137 C126 164, 132 188, 136 210" fill="none" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+                <path d="M132 135 C144 160, 154 184, 158 205" fill="none" stroke="#fbcfe8" stroke-width="1.8" stroke-linecap="round" opacity="0.38" />
+                <!-- Coat Hem Highlight -->
+                <path d="M58 210 Q110 219 162 210" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+              </g>
+
+              <!-- Lime-Green Hanbok Jeogori Jacket + Sleeves -->
+              <g id="hb-jeogori">
+                <!-- Left & Right Floating Hanbok Sleeves + Robotic Hands -->
+                <path d="M82 104 C66 110, 58 124, 64 134 C70 139, 80 134, 86 126 Z" fill="url(#hbJeogoriGrad)" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
+                <path d="M138 104 C154 110, 162 124, 156 134 C150 139, 140 134, 134 126 Z" fill="url(#hbJeogoriGrad)" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
+                <circle cx="64" cy="136" r="6" fill="url(#hbWhiteGrad)" stroke="#ec4899" stroke-width="1.8" />
+                <circle cx="156" cy="136" r="6" fill="url(#hbWhiteGrad)" stroke="#ec4899" stroke-width="1.8" />
+
+                <!-- Jeogori Torso -->
+                <path d="M84 102 C80 116, 80 130, 84 136 C100 140, 120 140, 136 136 C140 130, 140 116, 136 102 Z"
+                  fill="url(#hbJeogoriGrad)" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
+                <!-- White Inner Dongjeong Collar -->
+                <path d="M96 98 L110 116 L124 98" fill="#ffffff" stroke="#1e1b2e" stroke-width="2.4" stroke-linejoin="round" />
+                <!-- Purple Git Lapel -->
+                <path d="M92 100 L108 122 L128 100 L122 97 L108 114 L98 97 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Purple Goreum Bow & Flowing Ribbons -->
+                <g id="hb-goreum-tails">
+                  <path d="M100 124 L92 168 L99 169 L105 127 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M104 124 L101 162 L107 162 L109 126 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M105 122 C116 116, 124 120, 122 128 C118 132, 108 128, 105 124 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2.2" />
+                  <rect x="97" y="119" width="9" height="9" rx="3" fill="#a855f7" stroke="#1e1b2e" stroke-width="2" />
+                </g>
+              </g>
+
+              <!-- Neck -->
+              <rect x="102" y="90" width="16" height="10" rx="5" fill="#ec4899" />
+
+              <!-- Glossy White Robot Head with Twin Curved Pigtails -->
+              <g id="hb-head">
+                <!-- Left Curved Pigtail + Pink Band -->
+                <path d="M68 42 C48 16, 22 30, 32 62 C36 74, 46 72, 48 62 C44 46, 54 38, 64 48 Z" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <rect x="61" y="36" width="12" height="12" rx="4" transform="rotate(-38 67 42)" fill="#f472b6" />
+                <!-- Right Curved Pigtail + Pink Band -->
+                <path d="M152 42 C172 16, 198 30, 188 62 C184 74, 174 72, 172 62 C176 46, 166 38, 156 48 Z" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <rect x="147" y="36" width="12" height="12" rx="4" transform="rotate(38 153 42)" fill="#f472b6" />
+
+                <!-- Side Ear Pods -->
+                <rect x="52" y="54" width="14" height="24" rx="7" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="154" y="54" width="14" height="24" rx="7" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+
+                <!-- Head Shell & Pink-Rimmed Visor -->
+                <rect x="62" y="30" width="96" height="66" rx="30" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <rect x="69" y="36" width="82" height="54" rx="24" fill="url(#hbVisorGrad)" stroke="#f472b6" stroke-width="3.5" />
+                <path d="M78 44 C85 38, 100 38, 112 38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.22" />
+
+                <!-- Glowing Pink Scanline LED Face -->
+                <g id="hb-visor-glow" filter="url(#hbPinkGlow)">
+                  <g id="hb-visor-happy">
+                    <ellipse class="hb-eye" cx="92" cy="56" rx="8" ry="10" fill="url(#hbScanline)" />
+                    <ellipse class="hb-eye" cx="128" cy="56" rx="8" ry="10" fill="url(#hbScanline)" />
+                    <path d="M98 70 L122 70 A 12 10 0 0 1 98 70 Z" fill="url(#hbScanline)" />
+                  </g>
+                  <g id="hb-visor-lifted">
+                    <circle cx="92" cy="56" r="7" fill="none" stroke="#ff5ec4" stroke-width="3" />
+                    <circle cx="128" cy="56" r="7" fill="none" stroke="#ff5ec4" stroke-width="3" />
+                    <ellipse cx="110" cy="73" rx="6" ry="7" fill="#ff5ec4" />
+                  </g>
+                  <g id="hb-visor-snack">
+                    <path d="M92 48 L95 54 L101 54 L96 58 L98 64 L92 60 L86 64 L88 58 L83 54 L89 54 Z" fill="#ff5ec4" />
+                    <path d="M128 48 L131 54 L137 54 L132 58 L134 64 L128 60 L122 64 L124 58 L119 54 L125 54 Z" fill="#ff5ec4" />
+                    <path d="M99 70 Q110 80 121 70" fill="none" stroke="#ff5ec4" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                  <g id="hb-visor-nap">
+                    <path d="M84 56 Q92 62 100 56" fill="none" stroke="#ff5ec4" stroke-width="3" stroke-linecap="round" />
+                    <path d="M120 56 Q128 62 136 56" fill="none" stroke="#ff5ec4" stroke-width="3" stroke-linecap="round" />
+                    <path d="M105 72 Q110 75 115 72" fill="none" stroke="#ff5ec4" stroke-width="2.4" stroke-linecap="round" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <span id="hb-badge">MINI HANBOK BOT</span>
+      </div>
+    </div>
+
+    <!-- Integrated Chat Drawer -->
+    <div id="hb-drawer" role="dialog" aria-label="Chat with Mini Hanbok Bot">
+      <div class="sv-drawer-hdr" style="background:linear-gradient(135deg,#2d102b 0%,#4c1d4b 60%,#701a75 100%);border-bottom-color:rgba(255,94,196,0.28);">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-full bg-[#2d102b] border border-[#ff5ec4] grid place-items-center text-[#ff5ec4] text-xs font-black shrink-0">한</span>
+          <div class="min-w-0">
+            <p class="text-sm font-extrabold leading-tight truncate">Mini Hanbok Bot</p>
+            <p class="text-[10px] font-mono text-[#f9a8d4] uppercase tracking-wider truncate">Hanbok &amp; Culture Guide</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="hb-dock-toggle" type="button" class="px-2.5 py-1 rounded-full border border-[#ff5ec4]/45 bg-[#ff5ec4]/10 text-[#f9a8d4] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer">Dock</button>
+          <button id="hb-drawer-close" type="button" class="w-7 h-7 rounded-full border border-white/20 bg-white/10 text-white grid place-items-center text-base leading-none cursor-pointer" aria-label="Close chat">&times;</button>
+        </div>
+      </div>
+
+      <blockquote class="sv-pinned-quote" style="border-left-color:#ff5ec4;">
+        “Vaia &amp; Hanbok Bot are always here to guide your Korean culture &amp; club journey!”
+      </blockquote>
+
+      <div id="hb-messages" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2" aria-live="polite"></div>
+
+      <div class="sv-chips" aria-label="Quick suggestions">
+        <button type="button" class="sv-chip" data-hb-chip="Hanbok">Hanbok Dress</button>
+        <button type="button" class="sv-chip" data-hb-chip="Past Events">Past Events</button>
+        <button type="button" class="sv-chip" data-hb-chip="Daily Korean">Daily Korean</button>
+        <button type="button" class="sv-chip" data-hb-chip="Join K-Club">Join K-Club</button>
+      </div>
+
+      <form id="hb-form" class="sv-input-bar">
+        <label for="hb-input" class="sr-only">Ask Mini Hanbok Bot</label>
+        <input id="hb-input" type="text" placeholder="Ask about Hanbok, Korean, events..." autocomplete="off"
+          class="flex-1 min-w-0 px-3 py-2 rounded-full border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
+        <button id="hb-send" type="submit" aria-label="Send message"
+          class="w-8 h-8 rounded-full border-0 text-white grid place-items-center cursor-pointer shrink-0" style="background:linear-gradient(135deg,#db2777,#9333ea);">
+          <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
   </div>
 
-  <!-- Compact, Movable & Dockable Chat Modal -->
-  <section id="haneul-modal" role="dialog" aria-label="Haneul Bot Chat">
-    <div class="haneul-ambient" aria-hidden="true"></div>
-
-    <!-- Draggable Header Bar -->
-    <header id="haneul-modal-hdr" class="relative z-10 flex items-center justify-between gap-2 px-3.5 py-3 border-b border-white/10 cursor-move select-none bg-white/[0.03]">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#fb7185] to-[#38bdf8] p-[1.5px] shrink-0">
-          <div class="w-full h-full rounded-full bg-[#090b12] grid place-items-center font-korean font-black text-xs text-[#38bdf8]">한</div>
-        </div>
-        <div class="min-w-0">
-          <h3 class="text-sm font-extrabold text-white leading-tight truncate">Haneul Bot <span class="font-korean text-[#fb7185]">하늘봇</span></h3>
-          <p class="text-[9.5px] font-mono uppercase tracking-widest text-[#38bdf8] truncate">Korean Culture &amp; Club AI</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="haneul-dock-btn" type="button" class="px-2.5 py-1 rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/10 text-[#38bdf8] font-mono text-[10px] font-bold uppercase tracking-wider hover:bg-[#38bdf8]/20 transition-colors cursor-pointer">DOCK</button>
-        <button id="haneul-close-btn" type="button" class="w-7 h-7 rounded-full border border-white/15 bg-white/5 hover:bg-[#fb7185]/25 text-white grid place-items-center text-base leading-none transition-colors cursor-pointer" aria-label="Minimize Haneul Bot">&times;</button>
-      </div>
-    </header>
-
-    <!-- Highlighted Quote Banner -->
-    <div class="relative z-10 mx-3 mt-2.5 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10 border-l-[3.5px] border-l-[#fb7185] text-[11.5px] text-slate-200 leading-snug">
-      <span class="font-korean font-bold text-[#fb7185]">안녕하세요!</span> Ask me about Korean phrases, K-Food, K-Pop, Seoul etiquette, or IUB K-Club events!
-    </div>
-
-    <!-- Scrollable Message Feed -->
-    <div id="haneul-messages" class="relative z-10 flex-1 overflow-y-auto px-3 py-2.5 flex flex-col gap-2.5" aria-live="polite"></div>
-
-    <!-- Horizontally Scrollable Quick-Reply Chips -->
-    <div class="haneul-chips relative z-10 flex items-center gap-1.5 overflow-x-auto px-3 py-2 border-t border-white/10 bg-black/25" style="scrollbar-width:none;">
-      <button type="button" data-haneul-chip="Daily Korean" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-[#38bdf8]/20 border border-white/15 text-[11px] font-bold text-slate-100 cursor-pointer transition-colors">Daily Korean / 오늘의 한국어</button>
-      <button type="button" data-haneul-chip="K-Food" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-[#fb7185]/20 border border-white/15 text-[11px] font-bold text-slate-100 cursor-pointer transition-colors">K-Food</button>
-      <button type="button" data-haneul-chip="K-Pop & Drama" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-[#38bdf8]/20 border border-white/15 text-[11px] font-bold text-slate-100 cursor-pointer transition-colors">K-Pop &amp; Drama</button>
-      <button type="button" data-haneul-chip="Seoul Etiquette" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-[#fb7185]/20 border border-white/15 text-[11px] font-bold text-slate-100 cursor-pointer transition-colors">Seoul Etiquette</button>
-      <button type="button" data-haneul-chip="Events" class="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-[#38bdf8]/20 border border-white/15 text-[11px] font-bold text-slate-100 cursor-pointer transition-colors">Events</button>
-    </div>
-
-    <!-- Pill Input Bar -->
-    <form id="haneul-form" class="relative z-10 flex items-center gap-2 px-3 py-2.5 border-t border-white/10 bg-[#090b12]">
-      <label for="haneul-input" class="sr-only">Message Haneul Bot</label>
-      <input id="haneul-input" type="text" placeholder="Ask in English or 한국어..." autocomplete="off"
-        class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/15 focus:border-[#38bdf8] focus:outline-none text-xs text-white placeholder-slate-400" />
-      <button type="submit" aria-label="Send message"
-        class="w-8 h-8 rounded-full bg-gradient-to-br from-[#fb7185] to-[#38bdf8] text-[#090b12] grid place-items-center shrink-0 cursor-pointer hover:opacity-90 transition-opacity">
-        <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
-      </button>
-    </form>
-  </section>
-
   <script>
-    /* ---------------- Haneul Bot / 하늘봇 (Three.js r128 + Chat Modal) ---------------- */
+    /* ---------------- Mini Hanbok Bot (60fps Physics + Floating Coat Hanbok) ---------------- */
     (function () {
-      const launcher = document.getElementById('haneul-launcher');
-      const canvas = document.getElementById('haneul-canvas');
-      const modal = document.getElementById('haneul-modal');
-      const modalHdr = document.getElementById('haneul-modal-hdr');
-      const dockBtn = document.getElementById('haneul-dock-btn');
-      const closeBtn = document.getElementById('haneul-close-btn');
-      const messagesEl = document.getElementById('haneul-messages');
-      const formEl = document.getElementById('haneul-form');
-      const inputEl = document.getElementById('haneul-input');
-      if (!launcher || !canvas || !modal) return;
+      const bot = document.getElementById('hb-bot');
+      const bubbleWrap = document.getElementById('hb-bubble-wrap');
+      const bubbleText = document.getElementById('hb-bubble-text');
+      const bubbleChatBtn = document.getElementById('hb-bubble-chat');
+      const bubbleHideBtn = document.getElementById('hb-bubble-hide');
+      const drawer = document.getElementById('hb-drawer');
+      const drawerClose = document.getElementById('hb-drawer-close');
+      const dockToggle = document.getElementById('hb-dock-toggle');
+      const messagesEl = document.getElementById('hb-messages');
+      const formEl = document.getElementById('hb-form');
+      const inputEl = document.getElementById('hb-input');
+      const fxLayer = document.getElementById('hb-fx');
+      const propIcon = document.getElementById('hb-prop-icon');
+      if (!bot || !bubbleWrap || !drawer) return;
 
-      /* ---- 1. Three.js r128 3D Hanbok Robot Mascot ---- */
-      let robotGroup = null;
-      let headGroup = null;
-      let skirtGeo = null;
-      let skirtBasePos = null;
-      let cursorNDC = { x: 0, y: 0 };
+      const BOT_W = 108;
+      const BOT_H = 152;
+      let posX = 24;
+      let posY = Math.max(90, window.innerHeight - BOT_H - 28);
+      let targetX = posX;
+      let targetY = posY;
+      let vx = 0, vy = 0, bobPhase = 0;
+      let lastFrame = performance.now();
+      let isDocked = false, isDragging = false, drawerOpen = false, activity = 'walk';
+      let dragStartX = 0, dragStartY = 0, startPosX = 0, startPosY = 0, movedDist = 0;
+      let roamTimer = null, activityTimer = null, bubbleTimer = null, particleTimer = null, talkTimer = null, napTimer = null;
+      let tipIdx = 0;
 
-      if (window.THREE) {
-        try {
-          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-          renderer.setSize(96, 96, false);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-          camera.position.set(0, 0.15, 4.7);
-
-          scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-          const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
-          keyLight.position.set(2.5, 4, 3);
-          scene.add(keyLight);
-          const rimRose = new THREE.PointLight(0xfb7185, 0.9, 10);
-          rimRose.position.set(-2.2, 1.2, 2);
-          scene.add(rimRose);
-          const rimSky = new THREE.PointLight(0x38bdf8, 0.9, 10);
-          rimSky.position.set(2.2, -0.5, 2);
-          scene.add(rimSky);
-
-          robotGroup = new THREE.Group();
-          scene.add(robotGroup);
-
-          const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.22, metalness: 0.08 });
-          const visorMat = new THREE.MeshStandardMaterial({ color: 0x091624, roughness: 0.1, metalness: 0.4 });
-          const cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x38f2ff });
-          const gatMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4, transparent: true, opacity: 0.9 });
-          const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.25, metalness: 0.7 });
-          const limeMat = new THREE.MeshStandardMaterial({ color: 0x84cc16, roughness: 0.45 });
-          const purpleMat = new THREE.MeshStandardMaterial({ color: 0x9333ea, roughness: 0.35 });
-          const pinkMat = new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.45, side: THREE.DoubleSide });
-
-          // Head Group + Visor + Happy ^ ^ Eyes
-          headGroup = new THREE.Group();
-          headGroup.position.y = 0.56;
-          robotGroup.add(headGroup);
-
-          const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.56, 28, 22), whiteMat);
-          headMesh.scale.set(1.1, 0.92, 0.96);
-          headGroup.add(headMesh);
-
-          const visorMesh = new THREE.Mesh(new THREE.SphereGeometry(0.49, 24, 18), visorMat);
-          visorMesh.scale.set(1.04, 0.78, 0.8);
-          visorMesh.position.set(0, -0.02, 0.16);
-          headGroup.add(visorMesh);
-
-          // Happy Curved Eyes (^ ^)
-          [-0.18, 0.18].forEach(ex => {
-            const eye = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.024, 10, 20, Math.PI), cyanGlowMat);
-            eye.position.set(ex, 0.02, 0.54);
-            headGroup.add(eye);
-          });
-
-          // Dancheong-colored Ear Pods
-          const dancheongColors = [0xf5271e, 0xffe100, 0x14b8a6];
-          [-0.64, 0.64].forEach((px, idx) => {
-            const pod = new THREE.Group();
-            pod.position.set(px, 0, 0);
-            const ring1 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 20), new THREE.MeshStandardMaterial({ color: dancheongColors[0] }));
-            ring1.rotation.z = Math.PI / 2;
-            const ring2 = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.11, 20), new THREE.MeshStandardMaterial({ color: dancheongColors[1] }));
-            ring2.rotation.z = Math.PI / 2;
-            const cap = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 12), new THREE.MeshStandardMaterial({ color: dancheongColors[2] }));
-            cap.position.x = idx === 0 ? -0.05 : 0.05;
-            pod.add(ring1, ring2, cap);
-            headGroup.add(pod);
-          });
-
-          // Traditional Korean Gat (갓) Hat + Gold Band + Chin Strap
-          const gatBrim = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.14, 0.032, 36), gatMat);
-          gatBrim.position.y = 0.44;
-          const gatCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.44, 0.52, 28), gatMat);
-          gatCrown.position.y = 0.71;
-          const gatGoldBand = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.03, 10, 32), goldMat);
-          gatGoldBand.rotation.x = Math.PI / 2;
-          gatGoldBand.position.y = 0.48;
-          const chinStrap = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.015, 8, 28, Math.PI), goldMat);
-          chinStrap.rotation.z = Math.PI;
-          chinStrap.position.set(0, -0.02, 0.1);
-          headGroup.add(gatBrim, gatCrown, gatGoldBand, chinStrap);
-
-          // Hanbok Jeogori Jacket (Lime-green + White Dongjeong + Purple Git & Goreum)
-          const jeogori = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.46, 24), limeMat);
-          jeogori.position.y = -0.14;
-          robotGroup.add(jeogori);
-
-          const dongjeong = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.04, 10, 24), whiteMat);
-          dongjeong.rotation.x = Math.PI / 2 + 0.15;
-          dongjeong.position.set(0, 0.08, 0.06);
-          robotGroup.add(dongjeong);
-
-          const gitL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.34, 0.05), purpleMat);
-          gitL.position.set(-0.09, -0.06, 0.38);
-          gitL.rotation.z = 0.42;
-          const gitR = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.34, 0.05), purpleMat);
-          gitR.position.set(0.09, -0.06, 0.38);
-          gitR.rotation.z = -0.42;
-          robotGroup.add(gitL, gitR);
-
-          // Goreum Bow & Hanging Ribbons
-          const goreumKnot = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 12), purpleMat);
-          goreumKnot.position.set(0.1, -0.14, 0.44);
-          const ribbon1 = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.32, 0.02), purpleMat);
-          ribbon1.position.set(0.08, -0.32, 0.45);
-          ribbon1.rotation.z = 0.18;
-          const ribbon2 = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.36, 0.02), purpleMat);
-          ribbon2.position.set(0.16, -0.34, 0.45);
-          ribbon2.rotation.z = -0.14;
-          robotGroup.add(goreumKnot, ribbon1, ribbon2);
-
-          // Floating Hanbok Sleeves
-          [-0.56, 0.56].forEach((ax, idx) => {
-            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.42, 16), limeMat);
-            arm.position.set(ax, -0.14, 0);
-            arm.rotation.z = idx === 0 ? 0.35 : -0.35;
-            const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.08, 16), whiteMat);
-            cuff.position.set(ax + (idx === 0 ? -0.06 : 0.06), -0.34, 0);
-            cuff.rotation.z = idx === 0 ? 0.35 : -0.35;
-            robotGroup.add(arm, cuff);
-          });
-
-          // Pleated Hot-Pink Chima Skirt with Real-Time Vertex Cloth Billowing
-          skirtGeo = new THREE.CylinderGeometry(0.44, 0.88, 0.82, 36, 8, true);
-          skirtBasePos = Float32Array.from(skirtGeo.attributes.position.array);
-          const chima = new THREE.Mesh(skirtGeo, pinkMat);
-          chima.position.y = -0.74;
-          robotGroup.add(chima);
-
-          const clock = new THREE.Clock();
-          function animate3D() {
-            requestAnimationFrame(animate3D);
-            const t = clock.getElapsedTime();
-
-            // Weightless hovering + cursor tracking
-            robotGroup.position.y = Math.sin(t * 2.3) * 0.08;
-            headGroup.rotation.y += (cursorNDC.x * 0.45 - headGroup.rotation.y) * 0.08;
-            headGroup.rotation.x += (-cursorNDC.y * 0.25 - headGroup.rotation.x) * 0.08;
-            robotGroup.rotation.z = Math.sin(t * 1.4) * 0.04;
-
-            // Real-time vertex cloth billowing on Chima skirt
-            const posAttr = skirtGeo.attributes.position;
-            const arr = posAttr.array;
-            for (let i = 0; i < arr.length; i += 3) {
-              const bx = skirtBasePos[i];
-              const by = skirtBasePos[i + 1];
-              const bz = skirtBasePos[i + 2];
-              const hFactor = Math.max(0, (0.41 - by) / 0.82);
-              const angle = Math.atan2(bz, bx);
-              const pleat = Math.sin(angle * 10) * 0.05 * hFactor;
-              const billow = Math.sin(t * 2.8 + angle * 3 + by * 2.0) * 0.042 * hFactor;
-              const r = Math.hypot(bx, bz) || 0.001;
-              const scale = (r + pleat + billow) / r;
-              arr[i] = bx * scale;
-              arr[i + 2] = bz * scale;
-            }
-            posAttr.needsUpdate = true;
-            skirtGeo.computeVertexNormals();
-
-            renderer.render(scene, camera);
-          }
-          animate3D();
-        } catch (err) { /* WebGL fallback */ }
-      }
-
-      /* ---- 2. Weightless Roaming & Draggable Launcher ---- */
-      let lx = 24;
-      let ly = Math.max(90, window.innerHeight - 150);
-      let targetLX = lx;
-      let targetLY = ly;
-      let lHovered = false;
-      let lDragging = false;
-      let lStartX = 0, lStartY = 0, lOrigX = 0, lOrigY = 0, lDist = 0;
-      let modalOpen = false;
-      let isDocked = false;
-
-      function clampLauncher(x, y) {
-        return {
-          x: Math.max(12, Math.min(window.innerWidth - 116, x)),
-          y: Math.max(76, Math.min(window.innerHeight - 126, y))
-        };
-      }
-
-      function setLauncherPos(x, y) {
-        const c = clampLauncher(x, y);
-        lx = c.x;
-        ly = c.y;
-        launcher.style.setProperty('--hx', `${lx.toFixed(1)}px`);
-        launcher.style.setProperty('--hy', `${ly.toFixed(1)}px`);
-      }
-
-      function roamLoop() {
-        if (!lHovered && !lDragging && !modalOpen) {
-          lx += (targetLX - lx) * 0.015;
-          ly += (targetLY - ly) * 0.015;
-          setLauncherPos(lx, ly);
-        }
-        requestAnimationFrame(roamLoop);
-      }
-      setLauncherPos(lx, ly);
-      requestAnimationFrame(roamLoop);
-
-      setInterval(() => {
-        if (lHovered || lDragging || modalOpen) return;
-        targetLX = 20 + Math.random() * Math.max(60, window.innerWidth - 160);
-        targetLY = 90 + Math.random() * Math.max(60, window.innerHeight - 230);
-      }, 6500);
-
-      window.addEventListener('pointermove', e => {
-        cursorNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
-        cursorNDC.y = (e.clientY / window.innerHeight) * 2 - 1;
-      }, { passive: true });
-
-      launcher.addEventListener('mouseenter', () => { lHovered = true; });
-      launcher.addEventListener('mouseleave', () => { lHovered = false; });
-
-      launcher.addEventListener('pointerdown', e => {
-        if (e.button !== 0 && e.pointerType === 'mouse') return;
-        lDragging = true;
-        lDist = 0;
-        lStartX = e.clientX;
-        lStartY = e.clientY;
-        lOrigX = lx;
-        lOrigY = ly;
-        launcher.classList.add('is-dragging');
-        launcher.setPointerCapture(e.pointerId);
-      });
-
-      launcher.addEventListener('pointermove', e => {
-        if (!lDragging) return;
-        const dx = e.clientX - lStartX;
-        const dy = e.clientY - lStartY;
-        lDist = Math.hypot(dx, dy);
-        if (lDist >= 6) {
-          setLauncherPos(lOrigX + dx, lOrigY + dy);
-          targetLX = lx;
-          targetLY = ly;
-        }
-      });
-
-      launcher.addEventListener('pointerup', e => {
-        if (!lDragging) return;
-        lDragging = false;
-        launcher.classList.remove('is-dragging');
-        try { launcher.releasePointerCapture(e.pointerId); } catch (_) {}
-        if (lDist < 6) toggleModal();
-      });
-
-      launcher.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleModal();
-        }
-      });
-
-      /* ---- 3. Movable & Dockable Chat Modal ---- */
-      let mx = Math.max(12, Math.min(window.innerWidth - 356, lx + 110));
-      let my = Math.max(76, Math.min(window.innerHeight - 486, ly - 350));
-
-      function positionModal(x, y) {
-        mx = Math.max(10, Math.min(window.innerWidth - 350, x));
-        my = Math.max(72, Math.min(window.innerHeight - 480, y));
-        modal.style.setProperty('--hmx', `${Math.round(mx)}px`);
-        modal.style.setProperty('--hmy', `${Math.round(my)}px`);
-      }
-
-      function toggleModal(force) {
-        modalOpen = typeof force === 'boolean' ? force : !modalOpen;
-        modal.classList.toggle('is-open', modalOpen);
-        if (modalOpen) {
-          if (!isDocked) {
-            const prefX = lx + 110 < window.innerWidth - 350 ? lx + 110 : lx - 352;
-            const prefY = ly - 340;
-            positionModal(prefX, prefY);
-          }
-          if (!messagesEl.children.length) {
-            appendMsg('안녕하세요! (Annyeonghaseyo!) I’m <strong>Haneul Bot (하늘봇)</strong>. Ask me about Korean phrases, K-Food, K-Pop, Seoul etiquette, or IUB K-Club events!', 'bot');
-          }
-          setTimeout(() => inputEl.focus(), 120);
-        }
-      }
-
-      // Draggable Modal Header
-      let mDragging = false, mStartX = 0, mStartY = 0, mOrigX = 0, mOrigY = 0;
-      modalHdr.addEventListener('pointerdown', e => {
-        if (isDocked || e.target.closest('button')) return;
-        mDragging = true;
-        mStartX = e.clientX;
-        mStartY = e.clientY;
-        mOrigX = mx;
-        mOrigY = my;
-        modalHdr.setPointerCapture(e.pointerId);
-      });
-      modalHdr.addEventListener('pointermove', e => {
-        if (!mDragging) return;
-        positionModal(mOrigX + (e.clientX - mStartX), mOrigY + (e.clientY - mStartY));
-      });
-      modalHdr.addEventListener('pointerup', e => {
-        if (!mDragging) return;
-        mDragging = false;
-        try { modalHdr.releasePointerCapture(e.pointerId); } catch (_) {}
-      });
-
-      dockBtn.addEventListener('click', () => {
-        isDocked = !isDocked;
-        modal.classList.toggle('is-docked', isDocked);
-        dockBtn.textContent = isDocked ? 'FLOAT' : 'DOCK';
-      });
-      closeBtn.addEventListener('click', () => toggleModal(false));
-
-      /* ---- 4. Interactive Logic (English + Hangul + Club Knowledge Base) ---- */
-      const KOREAN_PHRASES = [
-        '<strong>오늘의 한국어:</strong> <em>반갑습니다!</em> (Bangapseumnida!) — Nice to meet you!',
-        '<strong>오늘의 한국어:</strong> <em>함께 가요!</em> (Hamkke gayo!) — Let’s go together!',
-        '<strong>오늘의 한국어:</strong> <em>정말 대박이에요!</em> (Jeongmal daebagieyo!) — That’s awesome!',
-        '<strong>오늘의 한국어:</strong> <em>화이팅!</em> (Hwaiting!) — You’ve got this!'
+      const TIPS = [
+        'Annyeong! Love my floating lime-green Jeogori & pink Chima Hanbok? 💖',
+        'Tap me to learn Korean phrases or explore IUB K-Club events! ✨',
+        'Drag me anywhere on screen—my Hanbok coat floats wherever we go! 🌸'
       ];
-      let phraseIdx = 0;
 
       function escHtml(s) {
         return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
 
-      function appendMsg(html, who) {
-        const div = document.createElement('div');
-        div.className = who === 'user'
-          ? 'self-end max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-gradient-to-br from-[#fb7185] to-[#38bdf8] text-[#090b12] font-semibold text-xs leading-relaxed'
-          : 'self-start max-w-[88%] px-3 py-2 rounded-2xl rounded-bl-sm bg-white/[0.07] border border-white/10 text-slate-100 text-xs leading-relaxed';
-        div.innerHTML = html;
-        messagesEl.appendChild(div);
+      function clampPos(x, y) {
+        return {
+          x: Math.max(10, Math.min(window.innerWidth - BOT_W - 10, x)),
+          y: Math.max(72, Math.min(window.innerHeight - BOT_H - 12, y))
+        };
+      }
+
+      function setTarget(x, y) {
+        const c = clampPos(x, y);
+        targetX = c.x;
+        targetY = c.y;
+      }
+
+      function positionBubble() {
+        const bw = bubbleWrap.offsetWidth || 246;
+        const bh = bubbleWrap.offsetHeight || 110;
+        const vw = window.innerWidth, vh = window.innerHeight;
+        bubbleWrap.classList.remove('tail-top', 'tail-bottom', 'tail-left', 'tail-right');
+        let bx = posX + BOT_W / 2 - bw / 2;
+        let by = posY - bh - 12;
+        if (posY < bh + 84) { by = posY + BOT_H + 10; bubbleWrap.classList.add('tail-top'); }
+        else if (posX < 130) { bx = posX + BOT_W + 14; by = posY + BOT_H / 2 - bh / 2; bubbleWrap.classList.add('tail-left'); }
+        else if (posX > vw - BOT_W - 140) { bx = posX - bw - 14; by = posY + BOT_H / 2 - bh / 2; bubbleWrap.classList.add('tail-right'); }
+        else { bubbleWrap.classList.add('tail-bottom'); }
+        bx = Math.max(10, Math.min(vw - bw - 10, bx));
+        by = Math.max(70, Math.min(vh - bh - 12, by));
+        bubbleWrap.style.setProperty('--hbbx', `${Math.round(bx)}px`);
+        bubbleWrap.style.setProperty('--hbby', `${Math.round(by)}px`);
+      }
+
+      function positionDrawer() {
+        const dw = drawer.offsetWidth || 344;
+        const dh = drawer.offsetHeight || 440;
+        const vw = window.innerWidth, vh = window.innerHeight;
+        let dx = posX + BOT_W + 14;
+        if (dx + dw > vw - 10) dx = posX - dw - 14;
+        dx = Math.max(10, Math.min(vw - dw - 10, dx));
+        const dy = Math.max(72, Math.min(vh - dh - 12, posY + BOT_H - dh));
+        drawer.style.setProperty('--hbdx', `${Math.round(dx)}px`);
+        drawer.style.setProperty('--hbdy', `${Math.round(dy)}px`);
+      }
+
+      function renderFrame() {
+        bot.style.setProperty('--hb-x', `${posX.toFixed(2)}px`);
+        bot.style.setProperty('--hb-y', `${posY.toFixed(2)}px`);
+        if (bubbleWrap.classList.contains('is-open')) positionBubble();
+        if (drawerOpen) positionDrawer();
+      }
+
+      function spawnParticles(chars, colors, count) {
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('span');
+          p.className = 'sv-particle';
+          p.textContent = chars[i % chars.length];
+          p.style.color = colors[i % colors.length];
+          p.style.fontSize = `${12 + Math.random() * 5}px`;
+          p.style.setProperty('--px', `${Math.round(posX + 20 + Math.random() * (BOT_W - 40))}px`);
+          p.style.setProperty('--py', `${Math.round(posY + 12 + Math.random() * 24)}px`);
+          p.style.setProperty('--dx', `${Math.round((Math.random() - 0.5) * 44)}px`);
+          p.style.animationDelay = `${i * 70}ms`;
+          fxLayer.appendChild(p);
+          setTimeout(() => p.remove(), 1450);
+        }
+      }
+
+      function showBubble(text, ms) {
+        clearTimeout(bubbleTimer);
+        clearTimeout(talkTimer);
+        bubbleText.textContent = text;
+        bot.classList.add('is-talking');
+        bubbleWrap.classList.add('is-open');
+        positionBubble();
+        talkTimer = setTimeout(() => bot.classList.remove('is-talking'), 1400);
+        if (ms) bubbleTimer = setTimeout(() => bubbleWrap.classList.remove('is-open'), ms);
+      }
+
+      function setActivity(next) {
+        activity = next;
+        bot.dataset.activity = next;
+        bot.classList.toggle('is-walking', next === 'walk');
+        clearInterval(particleTimer);
+        clearTimeout(napTimer);
+        if (next === 'coffee') {
+          if (propIcon) propIcon.textContent = '🍵';
+          showBubble('Korean green tea break! 🍵✨', 4800);
+          particleTimer = setInterval(() => { if (!isDragging && activity === 'coffee') spawnParticles(['✨', '🍵', '💖'], ['#ff5ec4', '#a855f7'], 2); }, 1800);
+        } else if (next === 'eat') {
+          if (propIcon) propIcon.textContent = '🍡';
+          showBubble('Enjoying sweet tteok rice cakes! 🍡', 4800);
+          particleTimer = setInterval(() => { if (!isDragging && activity === 'eat') spawnParticles(['✨', '🍡', '💗'], ['#ff5ec4', '#f472b6'], 2); }, 1700);
+        } else if (next === 'guitar') {
+          if (propIcon) propIcon.textContent = '🎸';
+          showBubble('Playing a K-indie melody! 🎸🎶', 5000);
+          particleTimer = setInterval(() => { if (!isDragging && activity === 'guitar') spawnParticles(['🎵', '🎶', '✨'], ['#ff5ec4', '#c084fc'], 2); }, 1300);
+        } else if (next === 'gratitude') {
+          showBubble('감사합니다! 🙏💖 Thank you for visiting IUB K-Club!', 5200);
+          particleTimer = setInterval(() => { if (!isDragging && activity === 'gratitude') spawnParticles(['💖', '🌸', '✨'], ['#ff5ec4', '#f472b6'], 3); }, 1500);
+        } else if (next === 'nap') {
+          if (propIcon) propIcon.textContent = '💤';
+          bubbleWrap.classList.remove('is-open');
+          particleTimer = setInterval(() => { if (!isDragging && activity === 'nap') spawnParticles(['💤', 'z'], ['#f9a8d4', '#c084fc'], 2); }, 1500);
+          napTimer = setTimeout(() => { if (activity === 'nap') setActivity('walk'); }, 3 * 60 * 60 * 1000);
+        }
+      }
+
+      /* ---- 60fps requestAnimationFrame Steering Loop ---- */
+      const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function tick(now) {
+        const dt = Math.min((now - lastFrame) / 16.667, 2.2);
+        lastFrame = now;
+        if (!isDragging) {
+          if (REDUCE_MOTION) {
+            posX = targetX; posY = targetY; vx = 0; vy = 0;
+          } else {
+            const damp = Math.pow(0.88, dt);
+            vx = (vx + (targetX - posX) * 0.015 * dt) * damp;
+            vy = (vy + (targetY - posY) * 0.015 * dt) * damp;
+            const spd = Math.hypot(vx, vy);
+            if (spd > 4.4) { vx *= 4.4 / spd; vy *= 4.4 / spd; }
+            posX += vx * dt; posY += vy * dt;
+            const minX = 10, maxX = Math.max(minX, window.innerWidth - BOT_W - 10);
+            const minY = 72, maxY = Math.max(minY, window.innerHeight - BOT_H - 12);
+            if (posX < minX) { posX = minX; vx = Math.abs(vx) * 0.55; }
+            else if (posX > maxX) { posX = maxX; vx = -Math.abs(vx) * 0.55; }
+            if (posY < minY) { posY = minY; vy = Math.abs(vy) * 0.55; }
+            else if (posY > maxY) { posY = maxY; vy = -Math.abs(vy) * 0.55; }
+            if (Math.abs(vx) > 0.22) bot.style.setProperty('--hb-dir', vx < 0 ? '-1' : '1');
+            bot.classList.toggle('is-walking', spd > 0.28 && activity === 'walk' && !isDocked);
+            if (spd > 0.18) {
+              bobPhase += dt * (0.14 + spd * 0.045);
+              bot.style.setProperty('--hb-bob', `${(Math.sin(bobPhase) * Math.min(5.5, spd * 1.4)).toFixed(2)}px`);
+              bot.style.setProperty('--hb-tilt', `${Math.max(-9, Math.min(9, vx * 2.1)).toFixed(2)}deg`);
+            } else {
+              bot.style.setProperty('--hb-bob', '0px');
+              bot.style.setProperty('--hb-tilt', '0deg');
+            }
+          }
+          renderFrame();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      function stepRoam() {
+        if (isDragging || isDocked || drawerOpen || activity !== 'walk') return;
+        setTarget(30 + Math.random() * Math.max(80, window.innerWidth - BOT_W - 60), 90 + Math.random() * Math.max(80, window.innerHeight - BOT_H - 120));
+        showBubble(TIPS[tipIdx % TIPS.length], 5200);
+        tipIdx++;
+      }
+
+      roamTimer = setInterval(stepRoam, 8200);
+      activityTimer = setInterval(() => {
+        if (isDragging || drawerOpen || isDocked || activity === 'nap') return;
+        const r = Math.random();
+        if (r < 0.45) { setActivity('walk'); stepRoam(); }
+        else if (r < 0.6) setActivity('coffee');
+        else if (r < 0.74) setActivity('eat');
+        else if (r < 0.86) setActivity('guitar');
+        else if (r < 0.94) setActivity('gratitude');
+        else setActivity('nap');
+      }, 17000);
+
+      function addMsg(html, who) {
+        const d = document.createElement('div');
+        d.className = `sv-msg ${who === 'user' ? 'sv-msg-user' : 'sv-msg-bot'}`;
+        if (who === 'user') d.style.background = 'linear-gradient(135deg,#db2777,#9333ea)';
+        d.innerHTML = html;
+        messagesEl.appendChild(d);
         messagesEl.scrollTop = messagesEl.scrollHeight;
       }
 
-      function getBotReply(rawQuery) {
-        const q = rawQuery.trim().toLowerCase();
-
-        // Daily Korean / Hangul
-        if (q.includes('korean') || q.includes('phrase') || q.includes('한국어') || q.includes('안녕') || /^(hi|hello|hey)\b/.test(q)) {
-          const phrase = KOREAN_PHRASES[phraseIdx % KOREAN_PHRASES.length];
-          phraseIdx++;
-          return `안녕하세요! (Annyeonghaseyo!)<br>${phrase}`;
-        }
-
-        // K-Food
-        if (q.includes('food') || q.includes('kimchi') || q.includes('bibimbap') || q.includes('음식') || q.includes('김치') || q.includes('한식')) {
-          return '<strong>K-Food (한식):</strong> Try <em>김치찌개 (Kimchi-jjigae)</em>, <em>떡볶이 (Tteokbokki)</em>, or <em>비빔밥 (Bibimbap)</em>! Before eating say: <strong>잘 먹겠습니다!</strong> (Jal meokgesseumnida!) — I will enjoy this meal!';
-        }
-
-        // K-Pop & Drama
-        if (q.includes('k-pop') || q.includes('kpop') || q.includes('drama') || q.includes('케이팝') || q.includes('드라마') || q.includes('dance')) {
-          return '<strong>K-Pop &amp; Drama:</strong> From BTS, BLACKPINK &amp; NewJeans to our campus <em>Dance Workshop with Zeke</em>, K-wave brings rhythm and storytelling together! Useful phrase: <strong>최고예요!</strong> (Choegoyeyo!) — The best!';
-        }
-
-        // Seoul Etiquette
-        if (q.includes('etiquette') || q.includes('seoul') || q.includes('예절') || q.includes('인사') || q.includes('bow')) {
-          return '<strong>Seoul Etiquette (한국 예절):</strong> Use both hands when giving or receiving items, bow slightly when greeting elders, and say <strong>감사합니다</strong> (Gamsahamnida — Thank you) warmly!';
-        }
-
-        // Club Events & Knowledge Base Lookup
-        const eventCards = Array.from(document.querySelectorAll('#events-grid .event-card'));
-        const boardCards = Array.from(document.querySelectorAll('#board-grid .eb-card, #faculty-slot .eb-card'));
-
-        if (q.includes('event') || q.includes('행사') || q.includes('이벤트') || q.includes('동아리')) {
-          const titles = eventCards.slice(0, 4).map(c => (c.querySelector('h3') || {}).textContent).filter(Boolean);
-          const listStr = titles.length ? titles.map(t => `• ${escHtml(t)}`).join('<br>') : '• HAMKKE: Into the Wave<br>• K-GOODS FESTA 2026<br>• Kimchi Workshop';
-          return `<strong>IUB K-Club Events (동아리 행사):</strong><br>${listStr}<br><a href="#events" class="inline-block mt-1 text-[#38bdf8] font-mono text-[10px] underline">View All Events &nearr;</a>`;
-        }
-
-        // Search live club cards by keyword
-        const matchedEvent = eventCards.find(c => c.textContent.toLowerCase().includes(q));
-        if (matchedEvent) {
-          const t = (matchedEvent.querySelector('h3') || {}).textContent || 'Club Event';
-          const d = (matchedEvent.querySelector('.font-mono') || {}).textContent || '';
-          return `<strong>${escHtml(t)}</strong> ${d ? `(${escHtml(d)})` : ''}<br><a href="#events" class="inline-block mt-1 text-[#38bdf8] font-mono text-[10px] underline">See in Events &nearr;</a>`;
-        }
-
-        const matchedMember = boardCards.find(c => c.textContent.toLowerCase().includes(q));
-        if (matchedMember) {
-          const n = (matchedMember.querySelector('h3') || {}).textContent || 'Board Member';
-          const r = (matchedMember.querySelector('p') || {}).textContent || '';
-          return `<strong>${escHtml(n)}</strong> — ${escHtml(r)}<br><a href="#board" class="inline-block mt-1 text-[#38bdf8] font-mono text-[10px] underline">View Leadership &nearr;</a>`;
-        }
-
-        return `좋은 질문이에요! (Joeun jilmunieyo — Great question!) Try asking about <strong>Daily Korean</strong>, <strong>K-Food</strong>, <strong>K-Pop</strong>, <strong>Seoul Etiquette</strong>, or <strong>Events</strong>!`;
+      function replyTo(q) {
+        const low = q.trim().toLowerCase();
+        if (!low) return;
+        let msg = 'Ask me about my Hanbok dress, Daily Korean, Past Events, or joining IUB K-Club! 💖';
+        if (low.includes('hanbok') || low.includes('dress')) msg = 'I’m wearing a traditional Korean <strong>Hanbok</strong>—a lime-green <em>Jeogori</em> jacket with white <em>Dongjeong</em> collar, purple <em>Git</em> &amp; <em>Goreum</em> ribbons, and a floating pleated hot-pink <em>Chima</em> skirt! 🌸';
+        else if (low.includes('korean')) msg = '<strong>오늘의 한국어:</strong> <em>반갑습니다!</em> (Bangapseumnida — Nice to meet you!) 💖';
+        else if (low.includes('event')) msg = 'From <em>HAMKKE: Into the Wave</em> to <em>K-GOODS FESTA 2026</em> &amp; <em>Kimchi Workshop</em>, check out our Events Archive! 📅';
+        else if (low.includes('join')) msg = 'Watch for our campus recruitment drives or connect via the footer links! 🤝';
+        addMsg(msg, 'bot');
+        showBubble(msg.replace(/<[^>]+>/g, '').slice(0, 78) + '…', 5000);
       }
 
-      function sendUserMessage(text) {
-        const clean = text.trim();
-        if (!clean) return;
-        appendMsg(escHtml(clean), 'user');
-
-        const typing = document.createElement('div');
-        typing.className = 'haneul-typing';
-        typing.innerHTML = '<span></span><span></span><span></span>';
-        messagesEl.appendChild(typing);
-        messagesEl.scrollTop = messagesEl.scrollHeight;
-
-        setTimeout(() => {
-          typing.remove();
-          appendMsg(getBotReply(clean), 'bot');
-        }, 520);
+      function openDrawer(open) {
+        drawerOpen = open;
+        drawer.classList.toggle('is-open', drawerOpen);
+        if (drawerOpen) {
+          setActivity('walk');
+          if (!messagesEl.children.length) addMsg('Annyeonghaseyo! 💖 I’m <strong>Mini Hanbok Bot</strong>. Ask me about Korean culture or IUB K-Club!', 'bot');
+          positionDrawer();
+          setTimeout(() => inputEl.focus(), 140);
+        }
       }
 
-      document.querySelectorAll('[data-haneul-chip]').forEach(btn => {
-        btn.addEventListener('click', () => sendUserMessage(btn.dataset.haneulChip));
+      let wasNapping = false;
+      bot.addEventListener('pointerdown', e => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true; movedDist = 0; dragStartX = e.clientX; dragStartY = e.clientY; startPosX = posX; startPosY = posY;
+        wasNapping = (activity === 'nap');
+        bot.classList.add('is-dragging'); bot.classList.remove('is-walking');
+        if (wasNapping) setActivity('walk');
+        bot.setPointerCapture(e.pointerId);
       });
+
+      bot.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+        movedDist = Math.hypot(dx, dy);
+        if (movedDist >= 6) {
+          const c = clampPos(startPosX + dx, startPosY + dy);
+          posX = c.x; posY = c.y; targetX = c.x; targetY = c.y; vx = 0; vy = 0;
+          renderFrame();
+          if (Math.random() < 0.35) spawnParticles(['🌸', '✨'], ['#ff5ec4', '#f472b6'], 1);
+        }
+      });
+
+      bot.addEventListener('pointerup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        bot.classList.remove('is-dragging');
+        try { bot.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (movedDist < 6) {
+          setActivity('walk');
+          vy = -5.5;
+          spawnParticles(['💖', '✨', '🌸', '💗'], ['#ff5ec4', '#f472b6', '#a855f7'], 5);
+          showBubble(wasNapping ? 'Oh! You woke me up! 🌸 Ready to chat?' : "Hi! I'm Mini Hanbok Bot! How can I help you today?", 6000);
+          openDrawer(!drawerOpen);
+        } else {
+          setTarget(posX, posY);
+          showBubble("Wheee! My Hanbok coat loves this spot! 🌸", 4500);
+        }
+      });
+
+      bubbleChatBtn.addEventListener('click', () => openDrawer(true));
+      bubbleHideBtn.addEventListener('click', () => bubbleWrap.classList.remove('is-open'));
+      drawerClose.addEventListener('click', () => openDrawer(false));
+      dockToggle.addEventListener('click', () => {
+        isDocked = !isDocked;
+        dockToggle.textContent = isDocked ? 'Roam' : 'Dock';
+        if (isDocked) { setActivity('walk'); setTarget(20, window.innerHeight - BOT_H - 22); }
+        else stepRoam();
+      });
+
+      document.querySelectorAll('[data-hb-chip]').forEach(c => c.addEventListener('click', () => {
+        addMsg(escHtml(c.textContent), 'user');
+        replyTo(c.dataset.hbChip);
+      }));
 
       formEl.addEventListener('submit', e => {
         e.preventDefault();
-        const val = inputEl.value;
+        const v = inputEl.value.trim();
+        if (!v) return;
+        addMsg(escHtml(v), 'user');
         inputEl.value = '';
-        sendUserMessage(val);
+        replyTo(v);
       });
 
       window.addEventListener('resize', () => {
-        setLauncherPos(lx, ly);
-        if (modalOpen && !isDocked) positionModal(mx, my);
+        const c = clampPos(posX, posY); posX = c.x; posY = c.y; setTarget(targetX, targetY); renderFrame();
       }, { passive: true });
+
+      renderFrame();
+      setTimeout(() => showBubble('Annyeong! 💖 I’m Mini Hanbok Bot! Tap me or drag me around!', 5500), 1200);
     })();
   </script>
 </body>
