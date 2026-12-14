@@ -1546,24 +1546,13 @@ permalink: /
       color: #facc15;
     }
 
-    .advisor-poster {
-      background: linear-gradient(155deg, #3730a3 0%, #4f46e5 48%, #818cf8 100%);
+    .advisor-photo-headroom .media-img {
+      object-position: center top;
     }
 
-    .advisor-poster-watermark {
-      position: absolute;
-      inset: auto -8% 12% -8%;
-      font-family: 'Black Han Sans', 'Space Grotesk', sans-serif;
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      line-height: 0.95;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-      color: rgba(255, 255, 255, 0.13);
-      pointer-events: none;
-      user-select: none;
-      text-align: center;
-      overflow: hidden;
+    .advisor-photo-zoomed .media-img,
+    .eb-card:hover .advisor-photo-zoomed .media-img {
+      transform: scale(1.22);
     }
 
     /* ---- Event cards: whole card opens the modal ---- */
@@ -3404,9 +3393,9 @@ permalink: /
         </p>
       </div>
 
-      <!-- Featured Chief Advisor Banner + 4-Column Poster Cards Grid -->
+      <h3 class="advisor-heading text-xl sm:text-2xl font-extrabold mb-5">Advisor Board 2026–2027</h3>
       <div id="chief-advisor-slot" class="mb-6"></div>
-      <div id="advisor-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      <div id="advisor-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6"></div>
     </div>
   </section>
 
@@ -4598,23 +4587,13 @@ permalink: /
           { id: 'anika-tabassum-shimu', name: 'Anika Tabassum Shimu', role: 'Performing Arts Director', roleKo: '공연', tagline: 'K-POP & CULTURAL PERFORMANCES', photo: 'IUB K-CLUB Executive Panel 2026-2027/9 - Shimu - Performing Arts.png' },
           { id: 'elma-yeashra-ahmed', name: 'Elma Yeashra Ahmed', role: 'Treasurer', roleKo: '재무', tagline: 'FINANCE & BUDGETING', photo: 'IUB K-CLUB Executive Panel 2026-2027/3 - Elma - Treasurer.png' }
         ],
-        chiefAdvisor: {
-          name: 'Advisor Board Council',
-          role: 'Chief Advisor',
-          roleKo: '수석고문',
-          affiliation: 'Senior Advisory Panel • Former Executive Board & Club Mentorship, IUB K-Club',
-          email: 'advisor@iub.edu.bd',
-          photo: ''
-        },
+        chiefAdvisor: null,
         advisors: [
-          { id: 'adv-2526-pres', term: '2025-2026', panelLabel: 'ADVISORY PANEL 2025–2026', termFooter: '2025–2026 BOARD', name: 'Former President', role: 'Senior Advisor', roleKo: '자문위원', email: 'advisor@iub.edu.bd', photo: '' },
-          { id: 'adv-2526-gs', term: '2025-2026', panelLabel: 'ADVISORY PANEL 2025–2026', termFooter: '2025–2026 BOARD', name: 'Former General Secretary', role: 'Governance Advisor', roleKo: '자문위원', email: 'advisor@iub.edu.bd', photo: '' },
-          { id: 'adv-2526-event', term: '2025-2026', panelLabel: 'ADVISORY PANEL 2025–2026', termFooter: '2025–2026 BOARD', name: 'Former Event Director', role: 'Cultural Advisor', roleKo: '자문위원', email: 'advisor@iub.edu.bd', photo: '' },
-          { id: 'adv-2526-creative', term: '2025-2026', panelLabel: 'ADVISORY PANEL 2025–2026', termFooter: '2025–2026 BOARD', name: 'Former Creative Head', role: 'Design Advisor', roleKo: '자문위원', email: 'advisor@iub.edu.bd', photo: '' },
-          { id: 'adv-2425-pres', term: '2024-2025', panelLabel: 'FOUNDING PANEL 2024–2025', termFooter: '2024–2025 BOARD', name: 'Founding President', role: 'Founding Advisor', roleKo: '고문', email: 'advisor@iub.edu.bd', photo: '' },
-          { id: 'adv-2425-gs', term: '2024-2025', panelLabel: 'FOUNDING PANEL 2024–2025', termFooter: '2024–2025 BOARD', name: 'Founding Secretary', role: 'Founding Advisor', roleKo: '고문', email: 'advisor@iub.edu.bd', photo: '' },
-          { id: 'adv-2425-pr', term: '2024-2025', panelLabel: 'FOUNDING PANEL 2024–2025', termFooter: '2024–2025 BOARD', name: 'Founding PR Lead', role: 'Outreach Advisor', roleKo: '고문', email: 'advisor@iub.edu.bd', photo: '' },
-          { id: 'adv-2425-media', term: '2024-2025', panelLabel: 'FOUNDING PANEL 2024–2025', termFooter: '2024–2025 BOARD', name: 'Founding Media Lead', role: 'Archive Advisor', roleKo: '고문', email: 'advisor@iub.edu.bd', photo: '' }
+          { id: 'adv-bourhan-uddin', term: '2026-2027', panelLabel: 'ADVISOR BOARD 2026–2027', termFooter: '2026–2027 BOARD', name: 'Bourhan Uddin', role: 'Former President · 2024–2025', roleKo: '자문위원', email: '', photo: 'assets/advisors/bourhan-uddin.jpg' },
+          { id: 'adv-humairah-kulsum', term: '2026-2027', panelLabel: 'ADVISOR BOARD 2026–2027', termFooter: '2026–2027 BOARD', name: 'Humairah Kulsum', role: 'Former General Secretary · 2024–2025', roleKo: '자문위원', email: '', photo: 'assets/advisors/humairah-khulsum.jpg' },
+          { id: 'adv-mashkura-mahmud', term: '2026-2027', panelLabel: 'ADVISOR BOARD 2026–2027', termFooter: '2026–2027 BOARD', name: 'Mashkura Mahmud', role: 'Former President · 2022–2023', roleKo: '자문위원', email: '', photo: 'assets/advisors/mashkura-mahmud.jpeg' },
+          { id: 'adv-sahel-rana', term: '2026-2027', panelLabel: 'ADVISOR BOARD 2026–2027', termFooter: '2026–2027 BOARD', name: 'Sahel Rana', role: 'Former Head of Digital Media · 2022–2023', roleKo: '자문위원', email: '', photo: 'assets/advisors/sahel-rana.jpeg' },
+          { id: 'adv-md-nihadul-islam', term: '2026-2027', panelLabel: 'ADVISOR BOARD 2026–2027', termFooter: '2026–2027 BOARD', name: 'Md Nihadul Islam', role: 'Former Content Manager · 2022–2023', roleKo: '자문위원', email: '', photo: 'assets/advisors/md-nihadul-islam.jpg' }
         ],
         events: [
           {
@@ -4933,25 +4912,15 @@ permalink: /
       function advisorCardHTML(a) {
         const rid = 'adv-' + a.id;
         return `<article class="${revealCls(rid)} eb-card advisor-card rounded-3xl p-2.5 sm:p-3.5 tilt-card flex flex-col" data-reveal-id="${esc(rid)}">
-          <div class="advisor-poster relative aspect-[4/5] rounded-2xl overflow-hidden flex flex-col justify-between p-3.5">
-            <div class="relative z-10 h-5" aria-hidden="true"></div>
-            <div class="advisor-poster-watermark" aria-hidden="true">${esc(a.role)}</div>
-            <div class="relative z-10 flex-1 my-2 rounded-xl overflow-hidden bg-black/20 border border-white/15 media-ph">
-              ${photoLayers(a, a.roleKo)}
-            </div>
-            <div class="relative z-10 font-mono text-[10px] font-extrabold uppercase tracking-widest text-white/90 text-center bg-black/25 rounded-lg py-1 px-2">
-              ${esc(a.panelLabel)}
-            </div>
+          <div class="media-ph relative aspect-square rounded-2xl overflow-hidden bg-slate-100 ${a.id === 'adv-sahel-rana' ? 'advisor-photo-headroom' : ''} ${a.id === 'adv-mashkura-mahmud' ? 'advisor-photo-zoomed' : ''}">
+            ${photoLayers(a, a.roleKo)}
           </div>
           <div class="px-1.5 sm:px-2 pt-3.5 pb-1 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <p class="advisor-card-role font-mono text-[10px] sm:text-xs uppercase tracking-wider font-bold truncate">${esc(a.role)}</p>
-              ${a.roleKo ? `<span class="shrink-0 px-2 py-0.5 rounded bg-[#ff5e4d] text-white font-korean font-black text-xs">${esc(a.roleKo)}</span>` : ''}
-            </div>
             <h3 class="advisor-card-name text-base sm:text-xl font-extrabold leading-snug">${esc(a.name)}</h3>
             <div class="mt-auto pt-3">
-              <div class="advisor-card-footer pt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 font-mono text-[10px] sm:text-[11px] font-bold">
-                <span>${esc(a.termFooter)}</span>
+              <div class="advisor-card-footer pt-3">
+                <p class="advisor-card-role font-mono text-[9px] uppercase tracking-widest font-bold">Previous Role</p>
+                <p class="advisor-card-role text-xs sm:text-sm font-semibold leading-snug mt-1">${esc(a.role)}</p>
                 ${a.email ? `<a href="mailto:${esc(a.email)}" class="advisor-card-contact hover:underline">CONTACT &nearr;</a>` : ''}
               </div>
             </div>
