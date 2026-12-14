@@ -1555,6 +1555,42 @@ permalink: /
       transform: scale(1.22);
     }
 
+    .former-board-marquee-track {
+      animation-duration: 72s;
+    }
+
+    .former-board-marquee-shell {
+      background: linear-gradient(135deg, rgba(255, 94, 77, 0.1), rgba(250, 204, 21, 0.16));
+      border: 1px solid rgba(225, 29, 72, 0.24);
+    }
+
+    html.dark .former-board-marquee-shell {
+      background: linear-gradient(135deg, rgba(255, 94, 77, 0.12), rgba(234, 179, 8, 0.1));
+      border-color: rgba(255, 94, 77, 0.28);
+    }
+
+    .former-board-marquee-viewport [role="listitem"] {
+      border-top: 3px solid #ff5e4d;
+    }
+
+    .former-board-marquee-viewport [role="listitem"]:nth-child(even) {
+      border-top-color: #eab308;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .former-board-marquee-viewport {
+        overflow-x: auto;
+      }
+
+      .former-board-marquee-track {
+        animation: none !important;
+      }
+
+      .former-board-marquee-copy {
+        display: none;
+      }
+    }
+
     /* ---- Event cards: whole card opens the modal ---- */
     .event-card {
       position: relative;
@@ -3396,6 +3432,46 @@ permalink: /
       <h3 class="advisor-heading text-xl sm:text-2xl font-extrabold mb-5">Advisor Board 2026–2027</h3>
       <div id="chief-advisor-slot" class="mb-6"></div>
       <div id="advisor-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6"></div>
+
+      <div class="mt-12">
+        <h3 class="advisor-heading text-xl sm:text-2xl font-extrabold mb-4">Former Executive Board Members</h3>
+        <div class="former-board-marquee-shell rounded-3xl p-3 sm:p-4">
+          <div class="former-board-marquee-viewport overflow-hidden" role="region" aria-label="Former Executive Board Members">
+            <div class="animate-ticker former-board-marquee-track">
+              <div class="flex shrink-0 gap-3 pr-3" role="list">
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Sharazad Hassan</h4><p class="advisor-card-role text-sm mt-1">Founding President</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Synthia K Noor</h4><p class="advisor-card-role text-sm mt-1">First General Secretary</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Naila Zakaria</h4><p class="advisor-card-role text-sm mt-1">Former Head of PR</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Wasi Noor Azam</h4><p class="advisor-card-role text-sm mt-1">Former Executive Members</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Faizaa Fariya Hridi</h4><p class="advisor-card-role text-sm mt-1">Former President (2019–2021)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Nushin Zinnia</h4><p class="advisor-card-role text-sm mt-1">Former Head of PR (2019–2021)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Fatima Tuz Zohra</h4><p class="advisor-card-role text-sm mt-1">Former President (2023–2024)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Syeda Habiba Bakht</h4><p class="advisor-card-role text-sm mt-1">Former Treasurer (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Maria Kibtia</h4><p class="advisor-card-role text-sm mt-1">Former Creative &amp; Visual Director (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Tamanna Islam Khan</h4><p class="advisor-card-role text-sm mt-1">Former Head of Logistics (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Syeda Labiba Bakht</h4><p class="advisor-card-role text-sm mt-1">Former Head of Communication and Public Relation (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Shahara Akter</h4><p class="advisor-card-role text-sm mt-1">Former Treasurer (2024–2025)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Amadadul Hoque Rakib</h4><p class="advisor-card-role text-sm mt-1">Former Event Planner (2024–2025)</p></article>
+              </div>
+              <div class="former-board-marquee-copy flex shrink-0 gap-3 pr-3" role="list" aria-hidden="true">
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Sharazad Hassan</h4><p class="advisor-card-role text-sm mt-1">Founding President</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Synthia K Noor</h4><p class="advisor-card-role text-sm mt-1">First General Secretary</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Naila Zakaria</h4><p class="advisor-card-role text-sm mt-1">Former Head of PR</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Wasi Noor Azam</h4><p class="advisor-card-role text-sm mt-1">Former Executive Members</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Faizaa Fariya Hridi</h4><p class="advisor-card-role text-sm mt-1">Former President (2019–2021)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Nushin Zinnia</h4><p class="advisor-card-role text-sm mt-1">Former Head of PR (2019–2021)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Fatima Tuz Zohra</h4><p class="advisor-card-role text-sm mt-1">Former President (2023–2024)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Syeda Habiba Bakht</h4><p class="advisor-card-role text-sm mt-1">Former Treasurer (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Maria Kibtia</h4><p class="advisor-card-role text-sm mt-1">Former Creative &amp; Visual Director (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Tamanna Islam Khan</h4><p class="advisor-card-role text-sm mt-1">Former Head of Logistics (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Syeda Labiba Bakht</h4><p class="advisor-card-role text-sm mt-1">Former Head of Communication and Public Relation (2022–2023)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Shahara Akter</h4><p class="advisor-card-role text-sm mt-1">Former Treasurer (2024–2025)</p></article>
+                <article class="advisor-card rounded-2xl p-4 min-w-[220px] sm:min-w-[260px]" role="listitem"><h4 class="advisor-card-name font-extrabold">Amadadul Hoque Rakib</h4><p class="advisor-card-role text-sm mt-1">Former Event Planner (2024–2025)</p></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
