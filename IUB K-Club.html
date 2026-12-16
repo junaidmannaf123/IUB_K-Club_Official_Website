@@ -4808,7 +4808,13 @@ permalink: /
           {
             id: 'kwf-audition-2025', date: '2025-07-19', category: 'Global Audition', glyph: '케이팝', title: '2025 Changwon K-pop World Festival: Bangladesh Global Audition', hosts: EMBASSY, tag: '#KWF2025',
             summary: 'Hosted by the Embassy of the Republic of Korea, co-organized with IUB K-Club volunteer support across the Bangladesh Global Audition.',
-            keywords: 'changwon k-pop world festival bangladesh global audition embassy kwf', posts: [{ label: 'View Post', url: 'https://www.facebook.com/share/p/19XDmUkMX2/' }], images: []
+            keywords: 'changwon k-pop world festival bangladesh global audition embassy kwf', posts: [{ label: 'View Post', url: 'https://www.facebook.com/share/p/19XDmUkMX2/' }],
+            images: [
+              { src: 'assets/events/kwf-audition-2025-01.jpg', alt: 'Ambassador of the Republic of Korea arriving at the 2025 K-pop World Festival Bangladesh Global Audition at IUB', caption: 'Embassy delegates arriving at IUB Auditorium for the 2025 Changwon K-pop World Festival Bangladesh Global Audition.' },
+              { src: 'assets/events/kwf-audition-2025-02.jpg', alt: 'IUB leadership speaking on stage at the 2025 K-pop World Festival Bangladesh Global Audition', caption: 'Opening remarks at the 2025 Changwon K-pop World Festival Bangladesh Global Audition.' },
+              { src: 'assets/events/kwf-audition-2025-03.jpg', alt: 'Korean Ambassador addressing the 2025 K-pop World Festival Bangladesh Global Audition stage', caption: 'Korean Ambassador addressing participants at the 2025 K-pop World Festival Bangladesh Global Audition.' },
+              { src: 'assets/events/kwf-audition-2025-04.jpg', alt: 'K-pop dance team performing on stage at the 2025 K-pop World Festival Bangladesh Global Audition', caption: 'K-pop dance performance at the 2025 Changwon K-pop World Festival Bangladesh Global Audition.' }
+            ]
           },
           {
             id: 'embassy-food-workshop-2025', date: '2025-08-03', category: 'Embassy Culinary', glyph: '한식', title: 'Korean Food Workshop (Embassy of the Republic of Korea)', hosts: EMBASSY, tag: '#HANSIK',
@@ -5144,7 +5150,9 @@ permalink: /
           <div class="ev-cover media-ph relative aspect-[16/10]${cover ? ' has-img' : ''}">
             <span class="ph-glyph" aria-hidden="true">${esc(ev.glyph || '행사')}</span>
             <span class="ph-label" aria-hidden="true">${esc(ev.category)}</span>
-            ${cover ? `<img class="media-img" src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async"${cover.w ? ` width="${cover.w}" height="${cover.h}"` : ''}>` : ''}
+            ${n > 1
+              ? ev.images.map((im, idx) => `<img class="media-img ev-cover-slide${idx === 0 ? ' is-active-slide' : ''}" src="${esc(im.thumb || im.src)}" alt="" loading="lazy" decoding="async" style="${idx === 0 ? '' : 'opacity:0;pointer-events:none;'}">`).join('')
+              : (cover ? `<img class="media-img" src="${esc(cover.thumb || cover.src)}" alt="" loading="lazy" decoding="async"${cover.w ? ` width="${cover.w}" height="${cover.h}"` : ''}>` : '')}
             <span class="ev-shade" aria-hidden="true"></span>
             <span class="absolute top-3 left-3 z-[2] px-3 py-1 rounded-lg font-mono text-xs font-extrabold shadow-sm ${dateCls(ev)}">${shortDate(ev.date)}</span>
             ${ev.badge ? `<span class="absolute top-3 right-3 z-[2] px-2 py-0.5 rounded ${ev.accent === 'red' ? 'bg-kyellow text-ink' : 'bg-kred text-white'} font-mono text-[10px] font-extrabold uppercase shadow-sm">${esc(ev.badge)}</span>` : ''}
@@ -5193,6 +5201,27 @@ permalink: /
         applyEventFilters();
         const st = $('#stat-events'); if (st) st.textContent = `${content.events.length} Events`;
       }
+
+      /* ---------------- Card Cover Auto-Slideshow ---------------- */
+      let cardSlideTimer = null;
+      function startCardSlideshows() {
+        clearInterval(cardSlideTimer);
+        cardSlideTimer = setInterval(() => {
+          $$('.ev-cover', eventsGrid).forEach(cov => {
+            const slides = $$('.ev-cover-slide', cov);
+            if (slides.length < 2) return;
+            const cur = slides.findIndex(s => s.classList.contains('is-active-slide'));
+            const next = (cur + 1) % slides.length;
+            slides.forEach((s, idx) => {
+              const on = idx === next;
+              s.classList.toggle('is-active-slide', on);
+              s.style.opacity = on ? '1' : '0';
+              s.style.zIndex = on ? '1' : '0';
+            });
+          });
+        }, 3000);
+      }
+      startCardSlideshows();
       window.resetEventFilters = function () { yearFilter = 'ALL'; query = ''; searchInput.value = ''; renderYearFilters(); applyEventFilters(); };
       yearBox.addEventListener('click', e => {
         const b = e.target.closest('[data-year-filter]'); if (!b) return;
