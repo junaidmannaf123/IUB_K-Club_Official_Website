@@ -2047,6 +2047,21 @@ permalink: /
       pointer-events: none;
       z-index: 9999;
       overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility 0s linear .35s;
+    }
+
+    #sadnan-layer.is-events-visible {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    #sadnan-layer:not(.is-events-visible) #sadnan-bot,
+    #sadnan-layer:not(.is-events-visible) #sadnan-bubble-wrap,
+    #sadnan-layer:not(.is-events-visible) #sadnan-drawer {
+      pointer-events: none !important;
     }
 
     #sadnan-layer * {
@@ -2195,13 +2210,27 @@ permalink: /
     }
 
     @keyframes svGuitarStrum {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
-      50% { transform: translateY(-5px) rotate(3deg); }
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-5px) rotate(3deg);
+      }
     }
 
     @keyframes svGratitudeBow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(3px) rotate(6deg); }
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(3px) rotate(6deg);
+      }
     }
 
     /* Power Nap */
@@ -2270,14 +2299,31 @@ permalink: /
     }
 
     @keyframes svCoatFloat {
-      0%, 100% { transform: skewX(0deg) scaleY(1); }
-      35% { transform: skewX(2.1deg) scaleY(1.015); }
-      70% { transform: skewX(-2deg) scaleY(0.99); }
+
+      0%,
+      100% {
+        transform: skewX(0deg) scaleY(1);
+      }
+
+      35% {
+        transform: skewX(2.1deg) scaleY(1.015);
+      }
+
+      70% {
+        transform: skewX(-2deg) scaleY(0.99);
+      }
     }
 
     @keyframes svRibbonSway {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(4deg); }
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      50% {
+        transform: rotate(4deg);
+      }
     }
 
     /* Badge */
@@ -2320,10 +2366,12 @@ permalink: /
         opacity: 0;
         transform: translate3d(var(--px), var(--py), 0) scale(0.5);
       }
+
       20% {
         opacity: 1;
         transform: translate3d(calc(var(--px) + var(--dx, 0px) * 0.4), calc(var(--py) - 14px), 0) scale(1.1);
       }
+
       100% {
         opacity: 0;
         transform: translate3d(calc(var(--px) + var(--dx, 0px)), calc(var(--py) - 56px), 0) scale(0.75);
@@ -2331,63 +2379,148 @@ permalink: /
     }
 
     @keyframes svIdleBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
     }
 
     @keyframes svShadowPulse {
-      0%, 100% { transform: scaleX(1); opacity: 0.46; }
-      50% { transform: scaleX(0.84); opacity: 0.26; }
+
+      0%,
+      100% {
+        transform: scaleX(1);
+        opacity: 0.46;
+      }
+
+      50% {
+        transform: scaleX(0.84);
+        opacity: 0.26;
+      }
     }
 
     @keyframes svHeadSway {
-      0%, 100% { transform: rotate(-2deg); }
-      50% { transform: rotate(2deg); }
+
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(2deg);
+      }
     }
 
     @keyframes svEyeBlink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.1); }
+
+      0%,
+      92%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      95% {
+        transform: scaleY(0.1);
+      }
     }
 
     @keyframes svWalkWaddle {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-7px) rotate(4deg); }
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-4deg);
+      }
+
+      50% {
+        transform: translateY(-7px) rotate(4deg);
+      }
     }
 
     @keyframes svArmSwingL {
-      0%, 100% { transform: rotate(-10deg); }
-      50% { transform: rotate(14deg); }
+
+      0%,
+      100% {
+        transform: rotate(-10deg);
+      }
+
+      50% {
+        transform: rotate(14deg);
+      }
     }
 
     @keyframes svArmSwingR {
-      0%, 100% { transform: rotate(10deg); }
-      50% { transform: rotate(-14deg); }
+
+      0%,
+      100% {
+        transform: rotate(10deg);
+      }
+
+      50% {
+        transform: rotate(-14deg);
+      }
     }
 
     @keyframes svLiftedDangle {
-      from { transform: translateY(-4px) rotate(-4deg); }
-      to { transform: translateY(2px) rotate(4deg); }
+      from {
+        transform: translateY(-4px) rotate(-4deg);
+      }
+
+      to {
+        transform: translateY(2px) rotate(4deg);
+      }
     }
 
     @keyframes svSnackBounce {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-4px) scale(1.03); }
+
+      0%,
+      100% {
+        transform: translateY(0px) scale(1);
+      }
+
+      50% {
+        transform: translateY(-4px) scale(1.03);
+      }
     }
 
     @keyframes svSnackSip {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-5px) rotate(6deg); }
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-4deg);
+      }
+
+      50% {
+        transform: translateY(-5px) rotate(6deg);
+      }
     }
 
     @keyframes svNapNod {
-      0%, 100% { transform: rotate(6deg) translateY(2px); }
-      50% { transform: rotate(10deg) translateY(5px); }
+
+      0%,
+      100% {
+        transform: rotate(6deg) translateY(2px);
+      }
+
+      50% {
+        transform: rotate(10deg) translateY(5px);
+      }
     }
 
     @keyframes svNapCurl {
-      0%, 100% { transform: translateY(4px) scale(0.96); }
-      50% { transform: translateY(6px) scale(0.98); }
+
+      0%,
+      100% {
+        transform: translateY(4px) scale(0.96);
+      }
+
+      50% {
+        transform: translateY(6px) scale(0.98);
+      }
     }
 
     /* Edge-Aware Pop-Art Comic Speech Bubble */
@@ -2553,8 +2686,15 @@ permalink: /
     }
 
     @keyframes svDrawerPop {
-      from { opacity: 0; filter: blur(2px); }
-      to { opacity: 1; filter: blur(0); }
+      from {
+        opacity: 0;
+        filter: blur(2px);
+      }
+
+      to {
+        opacity: 1;
+        filter: blur(0);
+      }
     }
 
     .sv-drawer-hdr {
@@ -2722,17 +2862,6 @@ permalink: /
         width: 210px;
         font-size: 11px;
         padding: 10px 12px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #sadnan-bot,
-      #sadnan-float,
-      #sadnan-head,
-      #sadnan-shadow,
-      .sv-eye {
-        animation: none !important;
-        transition: none !important;
       }
     }
   </style>
@@ -4226,7 +4355,8 @@ permalink: /
       <div class="border-t border-white/10 pt-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
-            <p class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-kyellow mb-1">Lead Developer</p>
+            <p class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-kyellow mb-1">Lead Developer
+            </p>
             <p class="font-bold text-white">Junaid Mannaf</p>
             <p class="text-xs text-white/65">Creative Director, Executive Board 2026-2027, IUB K-Club</p>
             <p class="text-xs text-white/65">Department of Computer Science and Engineering</p>
@@ -4256,9 +4386,11 @@ permalink: /
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 lg:border-l lg:border-white/10 lg:pl-8">
+        <div
+          class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 lg:border-l lg:border-white/10 lg:pl-8">
           <div>
-            <p class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-kyellow mb-1">SYSTEM ARCHITECT</p>
+            <p class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-kyellow mb-1">SYSTEM ARCHITECT
+            </p>
             <p class="font-bold text-white">Sadnan Yasar Tanvir</p>
             <p class="text-xs text-white/65">Event Manager, Executive Board 2026-2027, IUB K-Club</p>
             <p class="text-xs text-white/65">Department of Computer Science and Engineering</p>
@@ -4464,7 +4596,7 @@ permalink: /
           entry.target.classList.add('visible');
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.01 });
 
     revealEls.forEach(el => revealObserver.observe(el));
 
@@ -5283,7 +5415,8 @@ permalink: /
     </div>
 
     <!-- Draggable Sadnan Vaia Robot Figure -->
-    <div id="sadnan-bot" role="button" tabindex="0" aria-label="Sadnan Vaia Companion — tap to chat or drag to move" data-activity="walk">
+    <div id="sadnan-bot" role="button" tabindex="0" aria-label="Sadnan Vaia Companion — tap to chat or drag to move"
+      data-activity="walk">
       <div id="sadnan-bot-rig">
         <!-- Activity Prop (Coffee, Snack, Guitar, Nap) -->
         <div id="sadnan-snack-prop" aria-hidden="true">
@@ -5335,34 +5468,45 @@ permalink: /
             <g id="sadnan-float">
               <!-- Floating Blue Hanbok Sleeves & Robotic Hands -->
               <g class="sv-arm-l">
-                <path d="M74 102 C62 104, 54 114, 42 146 L58 152 C66 130, 72 118, 78 114 Z" fill="url(#svSleeveGrad)" stroke="#0d264a" stroke-width="2" stroke-linejoin="round" />
+                <path d="M74 102 C62 104, 54 114, 42 146 L58 152 C66 130, 72 118, 78 114 Z" fill="url(#svSleeveGrad)"
+                  stroke="#0d264a" stroke-width="2" stroke-linejoin="round" />
                 <circle cx="49" cy="151" r="6.5" fill="url(#svBodyGrad)" stroke="#38f2ff" stroke-width="1.6" />
               </g>
               <g class="sv-arm-r">
-                <path d="M126 102 C138 104, 146 114, 158 146 L142 152 C134 130, 128 118, 122 114 Z" fill="url(#svSleeveGrad)" stroke="#0d264a" stroke-width="2" stroke-linejoin="round" />
+                <path d="M126 102 C138 104, 146 114, 158 146 L142 152 C134 130, 128 118, 122 114 Z"
+                  fill="url(#svSleeveGrad)" stroke="#0d264a" stroke-width="2" stroke-linejoin="round" />
                 <circle cx="151" cy="151" r="6.5" fill="url(#svBodyGrad)" stroke="#38f2ff" stroke-width="1.6" />
               </g>
 
               <!-- Floating Realistic Blue Hanbok Coat (Upper Body & Flared Hem, No Legs) -->
               <g id="sv-hanbok-coat">
                 <!-- Flared Cobalt-Blue Coat Body -->
-                <path d="M76 99 L124 99 C126 116, 134 148, 144 172 C146 179, 132 184, 100 184 C68 184, 54 179, 56 172 C66 148, 74 116, 76 99 Z"
+                <path
+                  d="M76 99 L124 99 C126 116, 134 148, 144 172 C146 179, 132 184, 100 184 C68 184, 54 179, 56 172 C66 148, 74 116, 76 99 Z"
                   fill="url(#svCoatGrad)" stroke="#0d264a" stroke-width="2.4" stroke-linejoin="round" />
                 <!-- Soft Fabric Drape Shading -->
-                <path d="M110 100 C114 128, 124 156, 134 177" fill="none" stroke="#0b254a" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
-                <path d="M84 128 C78 148, 70 166, 65 178" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" opacity="0.32" />
-                <path d="M64 175 Q100 183 136 175" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" opacity="0.35" />
+                <path d="M110 100 C114 128, 124 156, 134 177" fill="none" stroke="#0b254a" stroke-width="2.2"
+                  stroke-linecap="round" opacity="0.55" />
+                <path d="M84 128 C78 148, 70 166, 65 178" fill="none" stroke="#60a5fa" stroke-width="1.8"
+                  stroke-linecap="round" opacity="0.32" />
+                <path d="M64 175 Q100 183 136 175" fill="none" stroke="#93c5fd" stroke-width="1.8"
+                  stroke-linecap="round" opacity="0.35" />
 
                 <!-- Dark Navy Inner V-Neck & Light Ice-Blue Git Lapel -->
                 <path d="M89 96 L100 112 L111 96 Z" fill="#0d264a" />
-                <path d="M84 96 L98 117 L116 96 L111 94 L98 110 L89 94 Z" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M84 96 L98 117 L116 96 L111 94 L98 110 L89 94 Z" fill="url(#svRibbonGrad)" stroke="#0d264a"
+                  stroke-width="1.6" stroke-linejoin="round" />
 
                 <!-- Light Ice-Blue Waist Sash & Long Flowing Goreum Ribbons -->
-                <rect x="75" y="120" width="50" height="7" rx="3" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.5" />
+                <rect x="75" y="120" width="50" height="7" rx="3" fill="url(#svRibbonGrad)" stroke="#0d264a"
+                  stroke-width="1.5" />
                 <g id="sv-goreum-tails">
-                  <path d="M82 125 L75 176 L82 177 L87 126 Z" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.5" stroke-linejoin="round" />
-                  <path d="M87 125 L88 175 L94 174 L91 125 Z" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.5" stroke-linejoin="round" />
-                  <rect x="79" y="118" width="11" height="10" rx="3.5" fill="url(#svRibbonGrad)" stroke="#0d264a" stroke-width="1.6" />
+                  <path d="M82 125 L75 176 L82 177 L87 126 Z" fill="url(#svRibbonGrad)" stroke="#0d264a"
+                    stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M87 125 L88 175 L94 174 L91 125 Z" fill="url(#svRibbonGrad)" stroke="#0d264a"
+                    stroke-width="1.5" stroke-linejoin="round" />
+                  <rect x="79" y="118" width="11" height="10" rx="3.5" fill="url(#svRibbonGrad)" stroke="#0d264a"
+                    stroke-width="1.6" />
                 </g>
               </g>
 
@@ -5373,9 +5517,11 @@ permalink: /
                 <rect x="34" y="44" width="16" height="32" rx="8" fill="#cbd5e1" />
                 <rect x="150" y="44" width="16" height="32" rx="8" fill="#cbd5e1" />
                 <rect x="44" y="20" width="112" height="74" rx="28" fill="url(#svBodyGrad)" />
-                <path d="M55 34 C60 25, 76 24, 88 24" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+                <path d="M55 34 C60 25, 76 24, 88 24" stroke="#ffffff" stroke-width="5" stroke-linecap="round"
+                  opacity="0.85" />
                 <rect x="52" y="29" width="96" height="56" rx="20" fill="url(#svVisorGrad)" />
-                <path d="M59 38 C64 32, 78 32, 92 32" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.18" />
+                <path d="M59 38 C64 32, 78 32, 92 32" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
+                  opacity="0.18" />
 
                 <g id="sadnan-visor-glow" filter="url(#svCyanGlow)">
                   <!-- Happy Default Eyes -->
@@ -5393,14 +5539,19 @@ permalink: /
                   <!-- Coffee & Snack Break Star/Heart Eyes -->
                   <g id="sadnan-visor-snack">
                     <path d="M77 46 L80 52 L86 52 L81 56 L83 62 L77 58 L71 62 L73 56 L68 52 L74 52 Z" fill="#38f2ff" />
-                    <path d="M123 46 L126 52 L132 52 L127 56 L129 62 L123 58 L117 62 L119 56 L114 52 L120 52 Z" fill="#38f2ff" />
-                    <path d="M90 64 Q100 74 110 64" fill="none" stroke="#38f2ff" stroke-width="3.2" stroke-linecap="round" />
+                    <path d="M123 46 L126 52 L132 52 L127 56 L129 62 L123 58 L117 62 L119 56 L114 52 L120 52 Z"
+                      fill="#38f2ff" />
+                    <path d="M90 64 Q100 74 110 64" fill="none" stroke="#38f2ff" stroke-width="3.2"
+                      stroke-linecap="round" />
                   </g>
                   <!-- Power Nap Sleeping Arcs -->
                   <g id="sadnan-visor-nap">
-                    <path d="M68 54 Q77 60 86 54" fill="none" stroke="#38f2ff" stroke-width="3.2" stroke-linecap="round" />
-                    <path d="M114 54 Q123 60 132 54" fill="none" stroke="#38f2ff" stroke-width="3.2" stroke-linecap="round" />
-                    <path d="M95 66 Q100 69 105 66" fill="none" stroke="#38f2ff" stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M68 54 Q77 60 86 54" fill="none" stroke="#38f2ff" stroke-width="3.2"
+                      stroke-linecap="round" />
+                    <path d="M114 54 Q123 60 132 54" fill="none" stroke="#38f2ff" stroke-width="3.2"
+                      stroke-linecap="round" />
+                    <path d="M95 66 Q100 69 105 66" fill="none" stroke="#38f2ff" stroke-width="2.4"
+                      stroke-linecap="round" />
                   </g>
                 </g>
               </g>
@@ -5415,15 +5566,19 @@ permalink: /
     <div id="sadnan-drawer" role="dialog" aria-label="Chat with Mini Sadnan Vaia">
       <div class="sv-drawer-hdr">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="w-7 h-7 rounded-full bg-[#091c2b] border border-[#38f2ff] grid place-items-center text-[#38f2ff] text-xs font-black shrink-0">S</span>
+          <span
+            class="w-7 h-7 rounded-full bg-[#091c2b] border border-[#38f2ff] grid place-items-center text-[#38f2ff] text-xs font-black shrink-0">S</span>
           <div class="min-w-0">
             <p class="text-sm font-extrabold leading-tight truncate">Mini Sadnan Vaia</p>
             <p class="text-[10px] font-mono text-[#38f2ff] uppercase tracking-wider truncate">IUB K-Club Companion</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="sv-dock-toggle" type="button" class="px-2.5 py-1 rounded-full border border-[#38f2ff]/45 bg-[#38f2ff]/10 text-[#38f2ff] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer">Dock</button>
-          <button id="sv-drawer-close" type="button" class="w-7 h-7 rounded-full border border-white/20 bg-white/10 text-white grid place-items-center text-base leading-none cursor-pointer" aria-label="Close chat">&times;</button>
+          <button id="sv-dock-toggle" type="button"
+            class="px-2.5 py-1 rounded-full border border-[#38f2ff]/45 bg-[#38f2ff]/10 text-[#38f2ff] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer">Dock</button>
+          <button id="sv-drawer-close" type="button"
+            class="w-7 h-7 rounded-full border border-white/20 bg-white/10 text-white grid place-items-center text-base leading-none cursor-pointer"
+            aria-label="Close chat">&times;</button>
         </div>
       </div>
 
@@ -5541,59 +5696,80 @@ permalink: /
       const ACCEL = 0.016;
       const DAMPING = 0.88;
       const MAX_SPEED = 4.6;
-      const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const sadnanLayer = document.getElementById('sadnan-layer');
+      const eventsSection = document.getElementById('events');
+      let eventsInView = false;
+
+      function syncEventsVisibility() {
+        if (!sadnanLayer) return;
+        const show = eventsInView || drawerOpen;
+        sadnanLayer.classList.toggle('is-events-visible', show);
+        if (!show) {
+          bubbleWrap.classList.remove('is-open');
+        }
+      }
+
+      if (eventsSection && sadnanLayer) {
+        const checkEventsRect = () => {
+          const r = eventsSection.getBoundingClientRect();
+          eventsInView = r.top < window.innerHeight - 60 && r.bottom > 80;
+          syncEventsVisibility();
+        };
+        const evObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            eventsInView = entry.isIntersecting;
+            syncEventsVisibility();
+          });
+        }, { threshold: 0.02 });
+        evObs.observe(eventsSection);
+        window.addEventListener('scroll', checkEventsRect, { passive: true });
+        checkEventsRect();
+      }
 
       function tickPhysics(now) {
         const dt = Math.min((now - lastFrame) / 16.667, 2.2);
         lastFrame = now;
 
         if (!isDragging) {
-          if (REDUCE_MOTION) {
-            posX = targetX;
-            posY = targetY;
-            vx = 0;
-            vy = 0;
+          const damp = Math.pow(DAMPING, dt);
+          vx = (vx + (targetX - posX) * ACCEL * dt) * damp;
+          vy = (vy + (targetY - posY) * ACCEL * dt) * damp;
+
+          const speed = Math.hypot(vx, vy);
+          if (speed > MAX_SPEED) {
+            const scale = MAX_SPEED / speed;
+            vx *= scale;
+            vy *= scale;
+          }
+
+          posX += vx * dt;
+          posY += vy * dt;
+
+          // Softly reflect velocities off viewport boundaries
+          const minX = 10, maxX = Math.max(minX, window.innerWidth - BOT_W - 10);
+          const minY = 72, maxY = Math.max(minY, window.innerHeight - BOT_H - 12);
+          if (posX < minX) { posX = minX; vx = Math.abs(vx) * 0.55; }
+          else if (posX > maxX) { posX = maxX; vx = -Math.abs(vx) * 0.55; }
+          if (posY < minY) { posY = minY; vy = Math.abs(vy) * 0.55; }
+          else if (posY > maxY) { posY = maxY; vy = -Math.abs(vy) * 0.55; }
+
+          // Flip sprite horizontally when moving left vs right
+          if (Math.abs(vx) > 0.22) {
+            bot.style.setProperty('--sv-dir', vx < 0 ? '-1' : '1');
+          }
+
+          // Sinusoidal bob & velocity-coupled tilt while moving
+          const isMoving = speed > 0.28 && activity === 'walk' && !isDocked;
+          bot.classList.toggle('is-walking', isMoving);
+          if (speed > 0.18) {
+            bobPhase += dt * (0.14 + speed * 0.045);
+            const bobY = Math.sin(bobPhase) * Math.min(5.5, speed * 1.4);
+            const tiltDeg = Math.max(-9, Math.min(9, vx * 2.1));
+            bot.style.setProperty('--sv-bob', `${bobY.toFixed(2)}px`);
+            bot.style.setProperty('--sv-tilt', `${tiltDeg.toFixed(2)}deg`);
           } else {
-            const damp = Math.pow(DAMPING, dt);
-            vx = (vx + (targetX - posX) * ACCEL * dt) * damp;
-            vy = (vy + (targetY - posY) * ACCEL * dt) * damp;
-
-            const speed = Math.hypot(vx, vy);
-            if (speed > MAX_SPEED) {
-              const scale = MAX_SPEED / speed;
-              vx *= scale;
-              vy *= scale;
-            }
-
-            posX += vx * dt;
-            posY += vy * dt;
-
-            // Softly reflect velocities off viewport boundaries
-            const minX = 10, maxX = Math.max(minX, window.innerWidth - BOT_W - 10);
-            const minY = 72, maxY = Math.max(minY, window.innerHeight - BOT_H - 12);
-            if (posX < minX) { posX = minX; vx = Math.abs(vx) * 0.55; }
-            else if (posX > maxX) { posX = maxX; vx = -Math.abs(vx) * 0.55; }
-            if (posY < minY) { posY = minY; vy = Math.abs(vy) * 0.55; }
-            else if (posY > maxY) { posY = maxY; vy = -Math.abs(vy) * 0.55; }
-
-            // Flip sprite horizontally when moving left vs right
-            if (Math.abs(vx) > 0.22) {
-              bot.style.setProperty('--sv-dir', vx < 0 ? '-1' : '1');
-            }
-
-            // Sinusoidal bob & velocity-coupled tilt while moving
-            const isMoving = speed > 0.28 && activity === 'walk' && !isDocked;
-            bot.classList.toggle('is-walking', isMoving);
-            if (speed > 0.18) {
-              bobPhase += dt * (0.14 + speed * 0.045);
-              const bobY = Math.sin(bobPhase) * Math.min(5.5, speed * 1.4);
-              const tiltDeg = Math.max(-9, Math.min(9, vx * 2.1));
-              bot.style.setProperty('--sv-bob', `${bobY.toFixed(2)}px`);
-              bot.style.setProperty('--sv-tilt', `${tiltDeg.toFixed(2)}deg`);
-            } else {
-              bot.style.setProperty('--sv-bob', '0px');
-              bot.style.setProperty('--sv-tilt', '0deg');
-            }
+            bot.style.setProperty('--sv-bob', '0px');
+            bot.style.setProperty('--sv-tilt', '0deg');
           }
           renderBotFrame();
         }
@@ -5646,7 +5822,7 @@ permalink: /
         let dx = posX - dw - 14;
         if (dx < 10) dx = posX + BOT_W + 14;
         dx = Math.max(10, Math.min(vw - dw - 10, dx));
-        const dy = Math.max(72, Math.min(vh - dh - 12, posY + BOT_H - dh));
+        const dy = Math.max(12, Math.min(vh - dh - 12, posY + BOT_H - dh));
         drawer.style.setProperty('--dx', `${Math.round(dx)}px`);
         drawer.style.setProperty('--dy', `${Math.round(dy)}px`);
       }
@@ -5668,6 +5844,7 @@ permalink: /
       }
 
       function showBubble(text, autoHideMs) {
+        if (!eventsInView && !drawerOpen) return;
         clearTimeout(bubbleTimer);
         clearTimeout(talkTimer);
         bubbleText.textContent = text;
@@ -5725,7 +5902,7 @@ permalink: /
       }
 
       function stepRoam() {
-        if (isDragging || isDocked || drawerOpen || activity !== 'walk') return;
+        if (!eventsInView || isDragging || isDocked || drawerOpen || activity !== 'walk') return;
 
         // Gravitate toward visible event cards if #events is in view
         const eventsEl = document.getElementById('events');
@@ -5757,7 +5934,7 @@ permalink: /
         clearInterval(activityTimer);
         roamTimer = setInterval(stepRoam, 7500);
         activityTimer = setInterval(() => {
-          if (isDragging || drawerOpen || isDocked || activity === 'nap') return;
+          if (!eventsInView || isDragging || drawerOpen || isDocked || activity === 'nap') return;
           const r = Math.random();
           if (r < 0.42) {
             setActivity('walk');
@@ -5886,7 +6063,7 @@ permalink: /
         bot.classList.add('is-dragging');
         bot.classList.remove('is-walking', 'is-landing');
         if (wasNappingOnDown) setActivity('walk');
-        bot.setPointerCapture(e.pointerId);
+        try { bot.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
       bot.addEventListener('pointermove', e => {
@@ -5911,7 +6088,7 @@ permalink: /
         if (!isDragging) return;
         isDragging = false;
         bot.classList.remove('is-dragging');
-        try { bot.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { bot.releasePointerCapture(e.pointerId); } catch (_) { }
 
         if (movedDist < 6) {
           // Quick Tap / Click -> Happy upward velocity hop (vy = -5.5), sparkles + greeting + toggle chat
@@ -6137,7 +6314,9 @@ permalink: /
       display: none;
     }
 
-    #hb-bot.is-dragging #hb-visor-lifted { display: block; }
+    #hb-bot.is-dragging #hb-visor-lifted {
+      display: block;
+    }
 
     #hb-bot[data-activity="coffee"]:not(.is-dragging) #hb-visor-snack,
     #hb-bot[data-activity="eat"]:not(.is-dragging) #hb-visor-snack,
@@ -6146,7 +6325,9 @@ permalink: /
       display: block;
     }
 
-    #hb-bot[data-activity="nap"]:not(.is-dragging) #hb-visor-nap { display: block; }
+    #hb-bot[data-activity="nap"]:not(.is-dragging) #hb-visor-nap {
+      display: block;
+    }
 
     #hb-badge {
       margin-top: 2px;
@@ -6164,23 +6345,130 @@ permalink: /
       white-space: nowrap;
     }
 
-    @keyframes hbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-    @keyframes hbShadow { 0%, 100% { transform: scaleX(1); opacity: 0.42; } 50% { transform: scaleX(0.82); opacity: 0.24; } }
-    @keyframes hbHeadTilt { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes hbFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes hbShadow {
+
+      0%,
+      100% {
+        transform: scaleX(1);
+        opacity: 0.42;
+      }
+
+      50% {
+        transform: scaleX(0.82);
+        opacity: 0.24;
+      }
+    }
+
+    @keyframes hbHeadTilt {
+
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(2deg);
+      }
+    }
+
     @keyframes hbCoatFloat {
-      0%, 100% { transform: skewX(0deg) scaleY(1); }
-      35% { transform: skewX(2.4deg) scaleY(1.015); }
-      70% { transform: skewX(-2.2deg) scaleY(0.99); }
+
+      0%,
+      100% {
+        transform: skewX(0deg) scaleY(1);
+      }
+
+      35% {
+        transform: skewX(2.4deg) scaleY(1.015);
+      }
+
+      70% {
+        transform: skewX(-2.2deg) scaleY(0.99);
+      }
     }
+
     @keyframes hbRibbonSway {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(5deg); }
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      50% {
+        transform: rotate(5deg);
+      }
     }
-    @keyframes hbBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-    @keyframes hbWalk { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
-    @keyframes hbDangle { from { transform: translateY(-4px) rotate(-4deg); } to { transform: translateY(2px) rotate(4deg); } }
-    @keyframes hbPropFloat { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(6deg); } }
-    @keyframes hbNapNod { 0%, 100% { transform: rotate(6deg) translateY(2px); } 50% { transform: rotate(10deg) translateY(5px); } }
+
+    @keyframes hbBlink {
+
+      0%,
+      92%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      95% {
+        transform: scaleY(0.1);
+      }
+    }
+
+    @keyframes hbWalk {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-7px) rotate(3deg);
+      }
+    }
+
+    @keyframes hbDangle {
+      from {
+        transform: translateY(-4px) rotate(-4deg);
+      }
+
+      to {
+        transform: translateY(2px) rotate(4deg);
+      }
+    }
+
+    @keyframes hbPropFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+
+      50% {
+        transform: translateY(-5px) rotate(6deg);
+      }
+    }
+
+    @keyframes hbNapNod {
+
+      0%,
+      100% {
+        transform: rotate(6deg) translateY(2px);
+      }
+
+      50% {
+        transform: rotate(10deg) translateY(5px);
+      }
+    }
 
     /* Edge-Aware Comic Speech Bubble */
     #hb-bubble-wrap {
@@ -6203,9 +6491,17 @@ permalink: /
       transition-delay: 0s;
     }
 
-    #hb-bubble-wrap.tail-top { transform-origin: top center; }
-    #hb-bubble-wrap.tail-left { transform-origin: center left; }
-    #hb-bubble-wrap.tail-right { transform-origin: center right; }
+    #hb-bubble-wrap.tail-top {
+      transform-origin: top center;
+    }
+
+    #hb-bubble-wrap.tail-left {
+      transform-origin: center left;
+    }
+
+    #hb-bubble-wrap.tail-right {
+      transform-origin: center right;
+    }
 
     #hb-bubble {
       position: relative;
@@ -6244,10 +6540,29 @@ permalink: /
       border-bottom: 3px solid #111111;
     }
 
-    #hb-bubble-wrap.tail-bottom #hb-bubble::after { bottom: -9px; left: 50%; transform: translateX(-50%) rotate(45deg); }
-    #hb-bubble-wrap.tail-top #hb-bubble::after { top: -9px; left: 50%; transform: translateX(-50%) rotate(-135deg); }
-    #hb-bubble-wrap.tail-left #hb-bubble::after { left: -9px; top: 50%; transform: translateY(-50%) rotate(135deg); }
-    #hb-bubble-wrap.tail-right #hb-bubble::after { right: -9px; top: 50%; transform: translateY(-50%) rotate(-45deg); }
+    #hb-bubble-wrap.tail-bottom #hb-bubble::after {
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    #hb-bubble-wrap.tail-top #hb-bubble::after {
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-135deg);
+    }
+
+    #hb-bubble-wrap.tail-left #hb-bubble::after {
+      left: -9px;
+      top: 50%;
+      transform: translateY(-50%) rotate(135deg);
+    }
+
+    #hb-bubble-wrap.tail-right #hb-bubble::after {
+      right: -9px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-45deg);
+    }
 
     /* Chat Drawer */
     #hb-drawer {
@@ -6277,14 +6592,34 @@ permalink: /
       box-shadow: 0 26px 60px -14px rgba(0, 0, 0, 0.82);
     }
 
-    #hb-drawer.is-open { display: flex; }
+    #hb-drawer.is-open {
+      display: flex;
+    }
 
-    #hb-fx { position: fixed; inset: 0; pointer-events: none; z-index: 9997; overflow: hidden; }
+    #hb-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9997;
+      overflow: hidden;
+    }
 
     @media (max-width: 639px) {
-      #hb-svg { width: 82px; height: 100px; }
-      #hb-badge { font-size: 8.5px; padding: 2px 8px; }
-      #hb-bubble { width: 210px; font-size: 11px; padding: 10px 12px; }
+      #hb-svg {
+        width: 82px;
+        height: 100px;
+      }
+
+      #hb-badge {
+        font-size: 8.5px;
+        padding: 2px 8px;
+      }
+
+      #hb-bubble {
+        width: 210px;
+        font-size: 11px;
+        padding: 10px 12px;
+      }
     }
   </style>
 
@@ -6292,15 +6627,18 @@ permalink: /
   <div id="hb-layer" aria-label="Mini Hanbok Bot Companion">
     <div id="hb-bubble-wrap" class="tail-bottom" role="dialog" aria-label="Mini Hanbok Bot Message">
       <div id="hb-bubble">
-        <div id="hb-bubble-text">Annyeonghaseyo! I’m Mini Hanbok Bot! Tap me to explore Korean culture &amp; IUB K-Club!</div>
+        <div id="hb-bubble-text">Annyeonghaseyo! I’m Mini Hanbok Bot! Tap me to explore Korean culture &amp; IUB K-Club!
+        </div>
         <div class="sv-bubble-btns">
-          <button id="hb-bubble-chat" type="button" class="sv-bubble-cta" style="background:#4c1d4b;color:#ff85d4;">Chat with Me</button>
+          <button id="hb-bubble-chat" type="button" class="sv-bubble-cta" style="background:#4c1d4b;color:#ff85d4;">Chat
+            with Me</button>
           <button id="hb-bubble-hide" type="button" class="sv-bubble-dismiss">Hide</button>
         </div>
       </div>
     </div>
 
-    <div id="hb-bot" role="button" tabindex="0" aria-label="Mini Hanbok Bot — tap to chat or drag to move" data-activity="walk">
+    <div id="hb-bot" role="button" tabindex="0" aria-label="Mini Hanbok Bot — tap to chat or drag to move"
+      data-activity="walk">
       <div id="hb-rig">
         <div id="hb-prop" aria-hidden="true"><span id="hb-prop-icon" class="text-xl drop-shadow">&#9749;</span></div>
         <div id="hb-flip">
@@ -6339,7 +6677,10 @@ permalink: /
               </radialGradient>
               <filter id="hbPinkGlow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="2.5" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
               </filter>
             </defs>
 
@@ -6352,19 +6693,26 @@ permalink: /
                 <path d="M84 134 C66 164, 48 196, 48 208 C48 220, 172 220, 172 208 C172 196, 154 164, 136 134 Z"
                   fill="url(#hbSkirtGrad)" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round" />
                 <!-- Realistic Vertical Fabric Pleats & Folds -->
-                <path d="M92 136 C82 162, 72 186, 68 207" fill="none" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-                <path d="M104 137 C100 164, 96 188, 94 211" fill="none" stroke="#fbcfe8" stroke-width="2" stroke-linecap="round" opacity="0.45" />
-                <path d="M122 137 C126 164, 132 188, 136 210" fill="none" stroke="#9d174d" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-                <path d="M132 135 C144 160, 154 184, 158 205" fill="none" stroke="#fbcfe8" stroke-width="1.8" stroke-linecap="round" opacity="0.38" />
+                <path d="M92 136 C82 162, 72 186, 68 207" fill="none" stroke="#9d174d" stroke-width="2.2"
+                  stroke-linecap="round" opacity="0.65" />
+                <path d="M104 137 C100 164, 96 188, 94 211" fill="none" stroke="#fbcfe8" stroke-width="2"
+                  stroke-linecap="round" opacity="0.45" />
+                <path d="M122 137 C126 164, 132 188, 136 210" fill="none" stroke="#9d174d" stroke-width="2.2"
+                  stroke-linecap="round" opacity="0.65" />
+                <path d="M132 135 C144 160, 154 184, 158 205" fill="none" stroke="#fbcfe8" stroke-width="1.8"
+                  stroke-linecap="round" opacity="0.38" />
                 <!-- Coat Hem Highlight -->
-                <path d="M58 210 Q110 219 162 210" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+                <path d="M58 210 Q110 219 162 210" fill="none" stroke="#f9a8d4" stroke-width="2" stroke-linecap="round"
+                  opacity="0.45" />
               </g>
 
               <!-- Lime-Green Hanbok Jeogori Jacket + Sleeves -->
               <g id="hb-jeogori">
                 <!-- Left & Right Floating Hanbok Sleeves + Robotic Hands -->
-                <path d="M82 104 C66 110, 58 124, 64 134 C70 139, 80 134, 86 126 Z" fill="url(#hbJeogoriGrad)" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
-                <path d="M138 104 C154 110, 162 124, 156 134 C150 139, 140 134, 134 126 Z" fill="url(#hbJeogoriGrad)" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
+                <path d="M82 104 C66 110, 58 124, 64 134 C70 139, 80 134, 86 126 Z" fill="url(#hbJeogoriGrad)"
+                  stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
+                <path d="M138 104 C154 110, 162 124, 156 134 C150 139, 140 134, 134 126 Z" fill="url(#hbJeogoriGrad)"
+                  stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
                 <circle cx="64" cy="136" r="6" fill="url(#hbWhiteGrad)" stroke="#ec4899" stroke-width="1.8" />
                 <circle cx="156" cy="136" r="6" fill="url(#hbWhiteGrad)" stroke="#ec4899" stroke-width="1.8" />
 
@@ -6372,14 +6720,19 @@ permalink: /
                 <path d="M84 102 C80 116, 80 130, 84 136 C100 140, 120 140, 136 136 C140 130, 140 116, 136 102 Z"
                   fill="url(#hbJeogoriGrad)" stroke="#1e1b2e" stroke-width="2.8" stroke-linejoin="round" />
                 <!-- White Inner Dongjeong Collar -->
-                <path d="M96 98 L110 116 L124 98" fill="#ffffff" stroke="#1e1b2e" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M96 98 L110 116 L124 98" fill="#ffffff" stroke="#1e1b2e" stroke-width="2.4"
+                  stroke-linejoin="round" />
                 <!-- Purple Git Lapel -->
-                <path d="M92 100 L108 122 L128 100 L122 97 L108 114 L98 97 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M92 100 L108 122 L128 100 L122 97 L108 114 L98 97 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e"
+                  stroke-width="2.2" stroke-linejoin="round" />
                 <!-- Purple Goreum Bow & Flowing Ribbons -->
                 <g id="hb-goreum-tails">
-                  <path d="M100 124 L92 168 L99 169 L105 127 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M104 124 L101 162 L107 162 L109 126 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M105 122 C116 116, 124 120, 122 128 C118 132, 108 128, 105 124 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e" stroke-width="2.2" />
+                  <path d="M100 124 L92 168 L99 169 L105 127 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e"
+                    stroke-width="2" stroke-linejoin="round" />
+                  <path d="M104 124 L101 162 L107 162 L109 126 Z" fill="url(#hbPurpleGrad)" stroke="#1e1b2e"
+                    stroke-width="2" stroke-linejoin="round" />
+                  <path d="M105 122 C116 116, 124 120, 122 128 C118 132, 108 128, 105 124 Z" fill="url(#hbPurpleGrad)"
+                    stroke="#1e1b2e" stroke-width="2.2" />
                   <rect x="97" y="119" width="9" height="9" rx="3" fill="#a855f7" stroke="#1e1b2e" stroke-width="2" />
                 </g>
               </g>
@@ -6390,20 +6743,27 @@ permalink: /
               <!-- Glossy White Robot Head with Twin Curved Pigtails -->
               <g id="hb-head">
                 <!-- Left Curved Pigtail + Pink Band -->
-                <path d="M68 42 C48 16, 22 30, 32 62 C36 74, 46 72, 48 62 C44 46, 54 38, 64 48 Z" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <path d="M68 42 C48 16, 22 30, 32 62 C36 74, 46 72, 48 62 C44 46, 54 38, 64 48 Z"
+                  fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
                 <rect x="61" y="36" width="12" height="12" rx="4" transform="rotate(-38 67 42)" fill="#f472b6" />
                 <!-- Right Curved Pigtail + Pink Band -->
-                <path d="M152 42 C172 16, 198 30, 188 62 C184 74, 174 72, 172 62 C176 46, 166 38, 156 48 Z" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
+                <path d="M152 42 C172 16, 198 30, 188 62 C184 74, 174 72, 172 62 C176 46, 166 38, 156 48 Z"
+                  fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
                 <rect x="147" y="36" width="12" height="12" rx="4" transform="rotate(38 153 42)" fill="#f472b6" />
 
                 <!-- Side Ear Pods -->
-                <rect x="52" y="54" width="14" height="24" rx="7" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.2" />
-                <rect x="154" y="54" width="14" height="24" rx="7" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="52" y="54" width="14" height="24" rx="7" fill="url(#hbWhiteGrad)" stroke="#cbd5e1"
+                  stroke-width="1.2" />
+                <rect x="154" y="54" width="14" height="24" rx="7" fill="url(#hbWhiteGrad)" stroke="#cbd5e1"
+                  stroke-width="1.2" />
 
                 <!-- Head Shell & Pink-Rimmed Visor -->
-                <rect x="62" y="30" width="96" height="66" rx="30" fill="url(#hbWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5" />
-                <rect x="69" y="36" width="82" height="54" rx="24" fill="url(#hbVisorGrad)" stroke="#f472b6" stroke-width="3.5" />
-                <path d="M78 44 C85 38, 100 38, 112 38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.22" />
+                <rect x="62" y="30" width="96" height="66" rx="30" fill="url(#hbWhiteGrad)" stroke="#cbd5e1"
+                  stroke-width="1.5" />
+                <rect x="69" y="36" width="82" height="54" rx="24" fill="url(#hbVisorGrad)" stroke="#f472b6"
+                  stroke-width="3.5" />
+                <path d="M78 44 C85 38, 100 38, 112 38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
+                  opacity="0.22" />
 
                 <!-- Glowing Pink Scanline LED Face -->
                 <g id="hb-visor-glow" filter="url(#hbPinkGlow)">
@@ -6419,13 +6779,18 @@ permalink: /
                   </g>
                   <g id="hb-visor-snack">
                     <path d="M92 48 L95 54 L101 54 L96 58 L98 64 L92 60 L86 64 L88 58 L83 54 L89 54 Z" fill="#ff5ec4" />
-                    <path d="M128 48 L131 54 L137 54 L132 58 L134 64 L128 60 L122 64 L124 58 L119 54 L125 54 Z" fill="#ff5ec4" />
-                    <path d="M99 70 Q110 80 121 70" fill="none" stroke="#ff5ec4" stroke-width="3" stroke-linecap="round" />
+                    <path d="M128 48 L131 54 L137 54 L132 58 L134 64 L128 60 L122 64 L124 58 L119 54 L125 54 Z"
+                      fill="#ff5ec4" />
+                    <path d="M99 70 Q110 80 121 70" fill="none" stroke="#ff5ec4" stroke-width="3"
+                      stroke-linecap="round" />
                   </g>
                   <g id="hb-visor-nap">
-                    <path d="M84 56 Q92 62 100 56" fill="none" stroke="#ff5ec4" stroke-width="3" stroke-linecap="round" />
-                    <path d="M120 56 Q128 62 136 56" fill="none" stroke="#ff5ec4" stroke-width="3" stroke-linecap="round" />
-                    <path d="M105 72 Q110 75 115 72" fill="none" stroke="#ff5ec4" stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M84 56 Q92 62 100 56" fill="none" stroke="#ff5ec4" stroke-width="3"
+                      stroke-linecap="round" />
+                    <path d="M120 56 Q128 62 136 56" fill="none" stroke="#ff5ec4" stroke-width="3"
+                      stroke-linecap="round" />
+                    <path d="M105 72 Q110 75 115 72" fill="none" stroke="#ff5ec4" stroke-width="2.4"
+                      stroke-linecap="round" />
                   </g>
                 </g>
               </g>
@@ -6438,17 +6803,23 @@ permalink: /
 
     <!-- Integrated Chat Drawer -->
     <div id="hb-drawer" role="dialog" aria-label="Chat with Mini Hanbok Bot">
-      <div class="sv-drawer-hdr" style="background:linear-gradient(135deg,#2d102b 0%,#4c1d4b 60%,#701a75 100%);border-bottom-color:rgba(255,94,196,0.28);">
+      <div class="sv-drawer-hdr"
+        style="background:linear-gradient(135deg,#2d102b 0%,#4c1d4b 60%,#701a75 100%);border-bottom-color:rgba(255,94,196,0.28);">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="w-7 h-7 rounded-full bg-[#2d102b] border border-[#ff5ec4] grid place-items-center text-[#ff5ec4] text-xs font-black shrink-0">한</span>
+          <span
+            class="w-7 h-7 rounded-full bg-[#2d102b] border border-[#ff5ec4] grid place-items-center text-[#ff5ec4] text-xs font-black shrink-0">한</span>
           <div class="min-w-0">
             <p class="text-sm font-extrabold leading-tight truncate">Mini Hanbok Bot</p>
-            <p class="text-[10px] font-mono text-[#f9a8d4] uppercase tracking-wider truncate">Hanbok &amp; Culture Guide</p>
+            <p class="text-[10px] font-mono text-[#f9a8d4] uppercase tracking-wider truncate">Hanbok &amp; Culture Guide
+            </p>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="hb-dock-toggle" type="button" class="px-2.5 py-1 rounded-full border border-[#ff5ec4]/45 bg-[#ff5ec4]/10 text-[#f9a8d4] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer">Dock</button>
-          <button id="hb-drawer-close" type="button" class="w-7 h-7 rounded-full border border-white/20 bg-white/10 text-white grid place-items-center text-base leading-none cursor-pointer" aria-label="Close chat">&times;</button>
+          <button id="hb-dock-toggle" type="button"
+            class="px-2.5 py-1 rounded-full border border-[#ff5ec4]/45 bg-[#ff5ec4]/10 text-[#f9a8d4] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer">Dock</button>
+          <button id="hb-drawer-close" type="button"
+            class="w-7 h-7 rounded-full border border-white/20 bg-white/10 text-white grid place-items-center text-base leading-none cursor-pointer"
+            aria-label="Close chat">&times;</button>
         </div>
       </div>
 
@@ -6470,7 +6841,8 @@ permalink: /
         <input id="hb-input" type="text" placeholder="Ask about Hanbok, Korean, events..." autocomplete="off"
           class="flex-1 min-w-0 px-3 py-2 rounded-full border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-slate-800 text-xs outline-none" />
         <button id="hb-send" type="submit" aria-label="Send message"
-          class="w-8 h-8 rounded-full border-0 text-white grid place-items-center cursor-pointer shrink-0" style="background:linear-gradient(135deg,#db2777,#9333ea);">
+          class="w-8 h-8 rounded-full border-0 text-white grid place-items-center cursor-pointer shrink-0"
+          style="background:linear-gradient(135deg,#db2777,#9333ea);">
           <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
         </button>
       </form>
@@ -6624,36 +6996,31 @@ permalink: /
       }
 
       /* ---- 60fps requestAnimationFrame Steering Loop ---- */
-      const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function tick(now) {
         const dt = Math.min((now - lastFrame) / 16.667, 2.2);
         lastFrame = now;
         if (!isDragging) {
-          if (REDUCE_MOTION) {
-            posX = targetX; posY = targetY; vx = 0; vy = 0;
+          const damp = Math.pow(0.88, dt);
+          vx = (vx + (targetX - posX) * 0.015 * dt) * damp;
+          vy = (vy + (targetY - posY) * 0.015 * dt) * damp;
+          const spd = Math.hypot(vx, vy);
+          if (spd > 4.4) { vx *= 4.4 / spd; vy *= 4.4 / spd; }
+          posX += vx * dt; posY += vy * dt;
+          const minX = 10, maxX = Math.max(minX, window.innerWidth - BOT_W - 10);
+          const minY = 72, maxY = Math.max(minY, window.innerHeight - BOT_H - 12);
+          if (posX < minX) { posX = minX; vx = Math.abs(vx) * 0.55; }
+          else if (posX > maxX) { posX = maxX; vx = -Math.abs(vx) * 0.55; }
+          if (posY < minY) { posY = minY; vy = Math.abs(vy) * 0.55; }
+          else if (posY > maxY) { posY = maxY; vy = -Math.abs(vy) * 0.55; }
+          if (Math.abs(vx) > 0.22) bot.style.setProperty('--hb-dir', vx < 0 ? '-1' : '1');
+          bot.classList.toggle('is-walking', spd > 0.28 && activity === 'walk' && !isDocked);
+          if (spd > 0.18) {
+            bobPhase += dt * (0.14 + spd * 0.045);
+            bot.style.setProperty('--hb-bob', `${(Math.sin(bobPhase) * Math.min(5.5, spd * 1.4)).toFixed(2)}px`);
+            bot.style.setProperty('--hb-tilt', `${Math.max(-9, Math.min(9, vx * 2.1)).toFixed(2)}deg`);
           } else {
-            const damp = Math.pow(0.88, dt);
-            vx = (vx + (targetX - posX) * 0.015 * dt) * damp;
-            vy = (vy + (targetY - posY) * 0.015 * dt) * damp;
-            const spd = Math.hypot(vx, vy);
-            if (spd > 4.4) { vx *= 4.4 / spd; vy *= 4.4 / spd; }
-            posX += vx * dt; posY += vy * dt;
-            const minX = 10, maxX = Math.max(minX, window.innerWidth - BOT_W - 10);
-            const minY = 72, maxY = Math.max(minY, window.innerHeight - BOT_H - 12);
-            if (posX < minX) { posX = minX; vx = Math.abs(vx) * 0.55; }
-            else if (posX > maxX) { posX = maxX; vx = -Math.abs(vx) * 0.55; }
-            if (posY < minY) { posY = minY; vy = Math.abs(vy) * 0.55; }
-            else if (posY > maxY) { posY = maxY; vy = -Math.abs(vy) * 0.55; }
-            if (Math.abs(vx) > 0.22) bot.style.setProperty('--hb-dir', vx < 0 ? '-1' : '1');
-            bot.classList.toggle('is-walking', spd > 0.28 && activity === 'walk' && !isDocked);
-            if (spd > 0.18) {
-              bobPhase += dt * (0.14 + spd * 0.045);
-              bot.style.setProperty('--hb-bob', `${(Math.sin(bobPhase) * Math.min(5.5, spd * 1.4)).toFixed(2)}px`);
-              bot.style.setProperty('--hb-tilt', `${Math.max(-9, Math.min(9, vx * 2.1)).toFixed(2)}deg`);
-            } else {
-              bot.style.setProperty('--hb-bob', '0px');
-              bot.style.setProperty('--hb-tilt', '0deg');
-            }
+            bot.style.setProperty('--hb-bob', '0px');
+            bot.style.setProperty('--hb-tilt', '0deg');
           }
           renderFrame();
         }
@@ -6662,7 +7029,7 @@ permalink: /
       requestAnimationFrame(tick);
 
       function stepRoam() {
-        if (isDragging || isDocked || drawerOpen || activity !== 'walk') return;
+        if (!eventsInView || isDragging || isDocked || drawerOpen || activity !== 'walk') return;
         setTarget(30 + Math.random() * Math.max(80, window.innerWidth - BOT_W - 60), 90 + Math.random() * Math.max(80, window.innerHeight - BOT_H - 120));
         showBubble(TIPS[tipIdx % TIPS.length], 5200);
         tipIdx++;
@@ -6719,7 +7086,7 @@ permalink: /
         wasNapping = (activity === 'nap');
         bot.classList.add('is-dragging'); bot.classList.remove('is-walking');
         if (wasNapping) setActivity('walk');
-        bot.setPointerCapture(e.pointerId);
+        try { bot.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
       bot.addEventListener('pointermove', e => {
@@ -6738,7 +7105,7 @@ permalink: /
         if (!isDragging) return;
         isDragging = false;
         bot.classList.remove('is-dragging');
-        try { bot.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { bot.releasePointerCapture(e.pointerId); } catch (_) { }
         if (movedDist < 6) {
           setActivity('walk');
           vy = -5.5;
