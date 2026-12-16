@@ -1136,11 +1136,17 @@ permalink: /
       #connect button,
       #connect a[class*="rounded-lg"],
       #magazine-modal a,
-      #magazine-modal button {
+      #magazine-modal button,
+      .advisor-inline-tab,
+      .advisor-back-btn {
         min-height: 44px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+      }
+
+      .former-board-marquee-shell:active .former-board-marquee-track {
+        animation-play-state: paused;
       }
     }
 
@@ -1150,41 +1156,6 @@ permalink: /
       max-height: calc(100dvh - 2rem);
       overflow-y: auto;
       overscroll-behavior: contain;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      #intro,
-      #petals,
-      #glow,
-      .jamo-pop {
-        display: none !important;
-      }
-
-      .dancheong-border-top,
-      .logo-shine::after,
-      .hangul-band .track {
-        animation: none !important;
-      }
-
-      .animate-ticker,
-      .animate-orbit-cw,
-      .animate-orbit-ccw,
-      .animate-float-soft,
-      .animate-badge-pulse,
-      .animate-ping {
-        animation: none !important;
-      }
-
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-
-      html {
-        scroll-behavior: auto !important;
-      }
     }
 
     /* =====================================================================
@@ -1575,20 +1546,6 @@ permalink: /
 
     .former-board-marquee-viewport [role="listitem"]:nth-child(even) {
       border-top-color: #eab308;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .former-board-marquee-viewport {
-        overflow-x: auto;
-      }
-
-      .former-board-marquee-track {
-        animation: none !important;
-      }
-
-      .former-board-marquee-copy {
-        display: none;
-      }
     }
 
     /* ---- Event cards: whole card opens the modal ---- */
@@ -2729,6 +2686,7 @@ permalink: /
     #sadnan-messages {
       flex: 1;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
@@ -2849,8 +2807,8 @@ permalink: /
 
     @media (max-width: 639px) {
       #sadnan-svg {
-        width: 78px;
-        height: 84px;
+        width: 74px;
+        height: 80px;
       }
 
       #sadnan-badge {
@@ -2862,6 +2820,22 @@ permalink: /
         width: 210px;
         font-size: 11px;
         padding: 10px 12px;
+      }
+
+      #sadnan-input {
+        font-size: 16px;
+      }
+
+      #sadnan-drawer {
+        max-height: calc(100vh - 88px);
+        max-height: calc(100dvh - 88px);
+      }
+    }
+
+    @media (max-height: 540px) {
+      #sadnan-drawer {
+        height: calc(100vh - 80px);
+        height: calc(100dvh - 80px);
       }
     }
   </style>
@@ -4823,7 +4797,8 @@ permalink: /
             id: 'ten-years-2025', date: '2025-06-26', category: 'Anniversary', badge: '10 Years', accent: 'gold', glyph: '10주년', title: 'A Decade of Heart, Heritage, and Home! 10 Years of IUB Korean Club',
             summary: 'Tenth-year milestone celebration marking a decade of IUB Korean Club together with existing and newly recruited members.',
             keywords: 'decade heart heritage home 10 years anniversary milestone',
-            posts: [{ label: 'View Post', url: 'https://www.facebook.com/share/p/19NQNeW5Nb/' }, { label: 'View Post', url: 'https://www.facebook.com/share/1DaRUHh4Nv/' }], images: []
+            posts: [{ label: 'View Post', url: 'https://www.facebook.com/share/p/19NQNeW5Nb/' }, { label: 'View Post', url: 'https://www.facebook.com/share/1DaRUHh4Nv/' }],
+            images: [{ src: 'assets/events/ten-years-anniversary-2025.jpg', alt: 'IUB K-Club 10-Year Anniversary Celebration and Magazine Launch', caption: 'A Decade of Heart, Heritage, and Home! 10 Years of IUB Korean Club, 26 June 2025.' }]
           },
           {
             id: 'meet-greet-2025', date: '2025-07-10', category: 'Library Tour', glyph: '도서관', title: 'Meet & Greet 2025 and Visit to Window on Korea', venue: 'IUB Library, Window on Korea corner', tag: '#WINDOWONKOREA',
@@ -6173,6 +6148,26 @@ permalink: /
       pointer-events: none;
       z-index: 9998;
       overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.86) translateY(18px);
+      transition:
+        opacity .5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform .55s cubic-bezier(0.34, 1.56, 0.64, 1),
+        visibility 0s linear .55s;
+    }
+
+    #hb-layer.is-gate-open {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+      transition-delay: 0s;
+    }
+
+    #hb-layer:not(.is-gate-open) #hb-bot,
+    #hb-layer:not(.is-gate-open) #hb-bubble-wrap,
+    #hb-layer:not(.is-gate-open) #hb-drawer {
+      pointer-events: none !important;
     }
 
     #hb-layer * {
@@ -6606,8 +6601,8 @@ permalink: /
 
     @media (max-width: 639px) {
       #hb-svg {
-        width: 82px;
-        height: 100px;
+        width: 76px;
+        height: 94px;
       }
 
       #hb-badge {
@@ -6619,6 +6614,22 @@ permalink: /
         width: 210px;
         font-size: 11px;
         padding: 10px 12px;
+      }
+
+      #hb-input {
+        font-size: 16px;
+      }
+
+      #hb-drawer {
+        max-height: calc(100vh - 88px);
+        max-height: calc(100dvh - 88px);
+      }
+    }
+
+    @media (max-height: 540px) {
+      #hb-drawer {
+        height: calc(100vh - 80px);
+        height: calc(100dvh - 80px);
       }
     }
   </style>
@@ -7029,7 +7040,7 @@ permalink: /
       requestAnimationFrame(tick);
 
       function stepRoam() {
-        if (!eventsInView || isDragging || isDocked || drawerOpen || activity !== 'walk') return;
+        if (!gateOpened || isDragging || isDocked || drawerOpen || activity !== 'walk') return;
         setTarget(30 + Math.random() * Math.max(80, window.innerWidth - BOT_W - 60), 90 + Math.random() * Math.max(80, window.innerHeight - BOT_H - 120));
         showBubble(TIPS[tipIdx % TIPS.length], 5200);
         tipIdx++;
@@ -7037,7 +7048,7 @@ permalink: /
 
       roamTimer = setInterval(stepRoam, 8200);
       activityTimer = setInterval(() => {
-        if (isDragging || drawerOpen || isDocked || activity === 'nap') return;
+        if (!gateOpened || isDragging || drawerOpen || isDocked || activity === 'nap') return;
         const r = Math.random();
         if (r < 0.45) { setActivity('walk'); stepRoam(); }
         else if (r < 0.6) setActivity('coffee');
@@ -7147,7 +7158,30 @@ permalink: /
       }, { passive: true });
 
       renderFrame();
-      setTimeout(() => showBubble('Annyeong! 💖 I’m Mini Hanbok Bot! Tap me or drag me around!', 5500), 1200);
+
+      /* ---- Gate Visibility Timing: stay hidden until #intro doors finish opening ---- */
+      const hbLayer = document.getElementById('hb-layer');
+      const introGate = document.getElementById('intro');
+      const introDoor = introGate ? introGate.querySelector('.door-l') : null;
+      let gateOpened = false;
+
+      function revealAfterGate() {
+        if (gateOpened) return;
+        gateOpened = true;
+        if (hbLayer) hbLayer.classList.add('is-gate-open');
+        setTimeout(() => showBubble('Annyeong! 💖 I’m Mini Hanbok Bot! Tap me or drag me around!', 5500), 450);
+      }
+
+      if (!introGate || getComputedStyle(introGate).display === 'none') {
+        revealAfterGate();
+      } else {
+        if (introDoor) {
+          introDoor.addEventListener('animationend', e => {
+            if (e.animationName === 'doorOpen') revealAfterGate();
+          }, { once: true });
+        }
+        setTimeout(revealAfterGate, 3050);
+      }
     })();
   </script>
 </body>
